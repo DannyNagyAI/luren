@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Luren – öva på att inte bli lurad</title>
+<meta name="claude:search" content="Luren är en svensk övning i bedrägerier för seniorer, i tre träffar: sms och mejl, när det ringer och om det redan har hänt. Man sitter vid ett köksbord där en låtsasmobil plingar och ringer, väljer vad man gör, ser följden och spolar tillbaka. Samtalen har röst, samtalstid och en röd knapp att lägga på med. En räv med headset är bedragaren. Innehåller kaffepauser med broderade talesätt, en AI-röst som låter som barnbarnet, en övning i att läsa webbadresser och en kylskåpslapp. Phishing-quiz, telefonbedrägeri, BankID, bluff-sms, bedrägeriträning, spel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Öva på bluffar i lugn och ro: sms och mejl, när det ringer och vad du gör om det redan har hänt. Inget är på riktigt, och blir det fel spolar vi tillbaka.">
+<meta property="og:title" content="Luren – öva på att inte bli lurad">
+<meta property="og:description" content="Öva på bluffar i lugn och ro: sms och mejl, när det ringer och vad du gör om det redan har hänt. Inget är på riktigt, och blir det fel spolar vi tillbaka.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="theme-color" content="#1f4a90">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%231f4a90'/%3E%3Cpath d='M14 12l5-1 3 7-3 2c1 4 3 6 6 7l2-3 7 3-1 5c-11 3-22-9-19-20z' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Caprasimo&display=swap">
+<style>
+/* Köksbordet uppifrån i fönsterljus. En sak i taget, stort och lugnt. Räven får allt bus. */
+:root{color-scheme:light dark;--cloth:light-dark(#1f4a90,#142c54);--check:light-dark(#ffffff17,#ffffff0e);--sun:light-dark(#ffffff12,#9fc0ff08);--card:light-dark(#ffffff,#0f1e3a);--ink:light-dark(#14213d,#f1f5ff);--soft:light-dark(#e9f0fb,#1c3157);--line:light-dark(#14213d,#8fa9d8);--red:light-dark(#b8152a,#ff8c96);--yolk:#ffd23f;--shade:#071b3f66;--z:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;font-size:calc(100% * var(--z));-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:1.25rem/1.45 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;touch-action:manipulation;
+ background:linear-gradient(112deg,transparent 18%,var(--sun) 18% 37%,transparent 37% 40%,var(--sun) 40% 59%,transparent 59%) fixed,repeating-linear-gradient(0deg,var(--check) 0 36px,transparent 36px 72px),repeating-linear-gradient(90deg,var(--check) 0 36px,transparent 36px 72px),var(--cloth)}
+h1,h2,.sew{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p,h3{margin:0}h2{outline:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--yolk);outline-offset:3px;box-shadow:0 0 0 3px #0c1222}
+.go{background:var(--yolk);color:#14213d;border:0;border-radius:16px;padding:.85rem 1.5rem;font-weight:800;font-size:1.375rem;line-height:1.2;box-shadow:0 6px 0 #b98d00;transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(5px);box-shadow:0 1px 0 #b98d00}
+.plain{background:none;border:2px solid var(--line);border-radius:16px;padding:.6rem 1.1rem;font-weight:600;line-height:1.25}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:.5rem;padding:.6rem max(14px,4vw);color:#fff;max-width:1180px;margin:auto}
+.top svg{width:48px;height:48px;flex:none;filter:drop-shadow(3px 4px 0 var(--shade))}
+.top p{font-weight:800;margin-right:auto;line-height:1.1;font-size:19px;white-space:nowrap}
+.top button{background:#0a1a38;color:#fff;border:0;border-radius:14px;padding:4px 12px;font-weight:600;font-size:17px;line-height:1.1;min-height:50px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.top button svg{width:22px;height:22px;filter:none}@media(max-width:379px){.top>svg{display:none}}
+#sip,#big{transition:r 1.2s .5s ease-in-out}
+</style>
+<header class="top">
+  <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#fff"/><circle cx="23" cy="23" r="15.5" fill="#ffd23f"/><circle cx="23" cy="23" r="12.5" fill="#fff6d6"/><circle id="sip" cx="23" cy="23" r="12" fill="#5b3217"/></svg>
+  <p id="prog">Luren</p>
+  <button id="snd" type="button">Ljud på</button>
+  <button id="size" type="button">Större text</button>
+</header>
+
+<main>
+<style>
+#start{max-width:1180px;margin:auto;padding:clamp(4px,2vw,32px) max(18px,4vw) 0;display:grid;gap:.4rem;color:#fff;overflow:clip}
+#start h1{font-size:clamp(4.6rem,20vw,9rem);line-height:.88}
+#start .lead{font-size:1.4375rem;line-height:1.35;margin:.9rem 0 1.2rem;max-width:25ch;text-wrap:pretty}
+#start .val{display:grid;gap:.85rem;max-width:25rem}
+#start .val button{display:block;width:100%;text-align:left;font-size:1.4375rem;font-weight:800;line-height:1.2;padding:.85rem 1.3rem;border:0;border-radius:16px}
+#start .val small{display:block;font-size:1.0625rem;font-weight:600;margin-top:.15rem}
+#start .val .alt{background:#0a1a38;color:#fff;box-shadow:0 6px 0 #050d1f;transition:transform .08s,box-shadow .08s}#start .val .alt:active{transform:translateY(5px);box-shadow:0 1px 0 #050d1f}
+#start .fine{margin-top:1.1rem;font-size:1.125rem;max-width:36ch}
+.table{position:relative;min-height:470px;padding-top:108px}
+.table .stage{width:min(290px,74%);margin:0 auto;transform:rotate(-4deg)}
+.prop{position:absolute;filter:drop-shadow(7px 11px 0 var(--shade))}
+.cup{width:190px;right:-78px;top:120px}.bun{width:170px;left:-72px;bottom:20px}.gls{display:none}
+/* Mobilen */
+.stage{position:relative;width:100%;max-width:420px;isolation:isolate}
+.phone{position:relative;z-index:1;background:linear-gradient(135deg,#39435c,#0c1222 28% 72%,#2a3450);border-radius:44px;padding:11px;box-shadow:12px 16px 0 var(--shade)}
+.phone::before{content:"";position:absolute;right:-4px;top:104px;width:5px;height:62px;border-radius:0 4px 4px 0;background:#1a2238}
+.screen{position:relative;background:var(--card);color:var(--ink);border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+.bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:.5rem 1.4rem .25rem;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums}
+.bar::after{content:"";position:absolute;left:50%;top:.6rem;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#05080f}
+.bar i{width:28px;height:14px;border:2px solid;border-radius:4px;padding:1px}.bar i::before{content:"";display:block;width:70%;height:100%;background:currentColor;border-radius:1px}
+.lock{color:#fff;background:linear-gradient(172deg,transparent 66%,#1d5b63 66.4%),linear-gradient(189deg,transparent 60%,#2f8076 60.4%),radial-gradient(circle at 76% 60%,#ffe08a 0 38px,transparent 39px),linear-gradient(#d9773a,#cf4f62 62%,#a63f68)}
+.lock .big{display:block;text-align:center;font-size:min(4.6rem,21vw);line-height:1;font-weight:600;margin:1.1rem 0 1.2rem;font-variant-numeric:tabular-nums}
+.note{display:block;width:calc(100% - 22px);text-align:left;background:#fff;color:#14213d;border:0;border-radius:20px;margin:0 11px 1.6rem;padding:.8rem 1rem .95rem;line-height:1.32;font-size:1.125rem;box-shadow:0 5px 0 #0000003a}
+.note b{display:block}.note span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ring .phone{animation:ring .5s .25s 2 both}.ring .note{animation:pling .6s .25s both}
+@keyframes ring{20%{transform:translate(-5px,1px) rotate(-1.4deg)}40%{transform:translate(5px,-1px) rotate(1.4deg)}60%{transform:translate(-4px) rotate(-1deg)}80%{transform:translate(3px) rotate(.7deg)}}
+@keyframes pling{0%{transform:translateY(-46px);opacity:0}60%{transform:translateY(7px);opacity:1}}
+/* Räven bakom mobilen */
+.fox{display:block;width:100%;height:auto;overflow:visible}
+.peek{position:absolute;z-index:0;left:20px;top:-104px;width:152px;animation:up .5s cubic-bezier(.3,1.5,.5,1) both}
+.paw{position:absolute;z-index:2;top:-11px;width:36px;height:23px;border-radius:14px 14px 11px 11px;background:linear-gradient(90deg,transparent 31%,#1c0c08 31% 36%,transparent 36% 64%,#1c0c08 64% 69%,transparent 69%),#4a2017;animation:paw .3s .2s both}
+.talk{position:absolute;z-index:2;left:182px;right:0;bottom:calc(100% + 18px);animation:pop .35s .45s both}
+.talk span{display:inline-block;background:#fff;color:#14213d;border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:20px;line-height:1.25;font-weight:600;box-shadow:5px 7px 0 var(--shade)}
+.fox .e1,.fox .e2,.fox .e3,.fox .m1,.fox .m2,.fox .m3{display:none}
+.sly .e1,.sly .m1,.glad .e2,.glad .m2,.sad .e3,.sad .m3{display:block}
+.fox .el,.fox .er{transform-box:fill-box;transform-origin:70% 100%;transition:transform .5s}.fox .er{transform-origin:30% 100%}
+.sad .el{transform:rotate(-34deg) scaleY(.82)}.sad .er{transform:rotate(34deg) scaleY(.82)}
+.glad{animation:giggle .34s .6s 4}
+@keyframes up{from{transform:translateY(112px)}}@keyframes paw{from{transform:translateY(16px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes giggle{50%{transform:translateY(5px)}}
+@media(max-width:380px){.peek{left:8px;width:132px;top:-90px}.talk{left:146px}}
+@media(min-width:820px){#start{grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100vh - 74px)}.table{min-height:640px}.table .stage{width:310px}.cup{width:240px;right:-34px;top:80px}.bun{width:210px;left:-24px;bottom:24px}.gls{display:block;width:230px;right:-40px;bottom:30px}}
+</style>
+<section id="start">
+  <div>
+    <h1>Luren</h1>
+    <p class="lead">Räven skickar bluffar till din mobil. Du gör honom arbetslös.</p>
+    <div class="val" id="val">
+      <button class="go" data-tr="1" type="button">1. Sms och mejl<small>Fem korta övningar</small></button>
+      <button class="alt" data-tr="2" type="button">2. När det ringer<small>Två samtal, med röst</small></button>
+      <button class="alt" data-tr="3" type="button">3. Om det redan har hänt<small>Två övningar</small></button>
+    </div>
+    <p class="fine">Börja gärna med ettan. Inget är på riktigt, och blir det fel spolar vi tillbaka.</p>
+  </div>
+  <div class="table" aria-hidden="true">
+    <svg class="prop cup" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="78" fill="#dfe9f7"/><circle cx="100" cy="100" r="70" fill="#f4f8ff"/><rect x="14" y="86" width="52" height="28" rx="14" fill="#f0bd1c"/><circle cx="108" cy="100" r="58" fill="#ffd23f"/><path d="M108 42a58 58 0 0 1 0 116z" fill="#f0bd1c"/><circle cx="108" cy="100" r="49" fill="#fff6d6"/><circle cx="108" cy="100" r="45" fill="#5b3217"/><path d="M76 84a36 36 0 0 1 30-20" fill="none" stroke="#95603a" stroke-width="7" stroke-linecap="round"/></svg>
+    <svg class="prop bun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#dfe9f7"/><circle cx="103" cy="104" r="66" fill="#a8622180"/><circle cx="100" cy="100" r="66" fill="#b9702b"/><circle cx="98" cy="96" r="61" fill="#e6a352"/><path d="M98 97c0-9 14-9 14 3s-18 18-29 7-6-36 15-38 42 16 36 42-38 36-60 22-26-50-6-68 52-20 72-2" fill="none" stroke="#7d4316" stroke-width="8" stroke-linecap="round"/><path d="M60 66a52 52 0 0 1 34-22" fill="none" stroke="#f7cb8b" stroke-width="6" stroke-linecap="round"/><g fill="#fff"><rect x="60" y="72" width="9" height="7" rx="2"/><rect x="128" y="58" width="8" height="8" rx="2"/><rect x="140" y="112" width="9" height="7" rx="2"/><rect x="70" y="136" width="8" height="8" rx="2"/><rect x="106" y="80" width="8" height="7" rx="2"/><rect x="112" y="142" width="9" height="7" rx="2"/><rect x="48" y="100" width="8" height="8" rx="2"/></g></svg>
+    <svg class="prop gls" viewBox="0 0 240 130"><g fill="#ffffff26" stroke="#7a1f2b" stroke-width="9"><rect x="14" y="34" width="86" height="72" rx="34"/><rect x="132" y="34" width="86" height="72" rx="34"/><path d="M100 62q16-14 32 0M16 56L4 8M216 56l16-46" fill="none" stroke-linecap="round"/></g><path d="M32 60q8-12 22-14M150 60q8-12 22-14" stroke="#ffffffaa" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div class="stage ring"><div class="peek" id="hero" style="left:56%;margin-left:-84px;width:168px;top:-112px"></div><i class="paw" style="left:24%"></i><i class="paw" style="left:70%"></i>
+      <div class="phone"><div class="screen lock" style="min-height:420px"><div class="bar"><span>Luren</span><i></i></div><b class="big" style="font-size:min(4.6rem,19vw)">10.42</b><div class="note"><b>Advokat John Smith Jr Jr</b><span>Grattis! Din kusins bror i Texas har vunnit på lotto och du ärver.</span></div></div></div></div>
+  </div>
+</section>
+
+<style>
+#game{max-width:1060px;margin:auto;padding:0 max(14px,4vw) 6rem;display:grid;gap:1rem;justify-items:center}
+@media(min-width:820px){.only{display:none}}@media(max-width:819px){#game.read #laget,#game.ask #laget{display:none}#game.ask #cw{order:-1}#game{gap:.9rem}#game.read .card{padding-block:1rem 1.2rem;gap:.8rem}}
+#laget{color:#fff;font-size:1.375rem;line-height:1.28;font-weight:600;justify-self:stretch;text-wrap:pretty}
+.perch{padding-top:112px}
+#cw{position:relative;isolation:isolate;width:100%}#cw .card{position:relative;z-index:1}
+.perch .peek{top:8px}.perch .talk{bottom:auto;top:14px}.perch .paw{top:101px}
+.app{display:flex;align-items:center;gap:.7rem;padding:.35rem 1.1rem .7rem;border-bottom:2px solid var(--soft);line-height:1.2}
+.app svg{width:44px;height:44px;flex:none}.app b{display:block;font-size:1.1875rem}.app span{font-size:1rem;overflow-wrap:anywhere}
+.msg{padding:1rem 1rem 1.3rem;display:grid;gap:.75rem;align-content:start;flex:1}
+.msg h3{font-size:1.3125rem;line-height:1.2}
+.chat{align-content:end;max-height:340px;overflow:hidden}
+.bub{background:var(--soft);border-radius:6px 22px 22px 22px;padding:.75rem 1rem;line-height:1.38;justify-self:start;max-width:95%;overflow-wrap:anywhere}
+.bub.me{background:#1f5fd0;color:#fff;border-radius:22px 6px 22px 22px;justify-self:end}
+.new{animation:pop .35s both;transform-origin:0 0}.new.me{transform-origin:100% 0}
+.dots{display:flex;gap:7px;padding:1rem}.dots i{width:11px;height:11px;border-radius:50%;background:currentColor;opacity:.4;animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-7px);opacity:1}}
+.lnk{display:inline;background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:600;color:light-dark(#0b4fc0,#a9c8ff);overflow-wrap:anywhere}
+mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.url{background:var(--soft);border-radius:14px;padding:.5rem .9rem;font-size:1.0625rem;overflow-wrap:anywhere}
+.field{border:2px solid var(--line);border-radius:12px;padding:.45rem .8rem;display:flex;justify-content:space-between;gap:1rem;font-size:1.0625rem}
+.field b{overflow:hidden;white-space:nowrap;letter-spacing:.1em}.wait .field b{animation:type .7s steps(8) both}.wait .field+.field b{animation-delay:.75s}
+@keyframes type{from{max-width:0}to{max-width:9em}}
+.bank{background:#14213d;color:#fff;margin:0 11px 11px;border-radius:20px 20px 26px 26px;padding:.65rem 1.1rem;display:flex;justify-content:space-between;align-items:baseline;gap:.4rem 1rem;flex-wrap:wrap;font-size:1.0625rem;animation:rise .3s both}
+.bank b{font-size:1.5rem;font-variant-numeric:tabular-nums;color:#ffb3ba}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.gone{place-content:center;text-align:center;min-height:190px;font-weight:600;font-size:1.375rem}
+/* Bandet spolas */
+.tape::after{content:"";position:absolute;inset:0;z-index:5;background:repeating-linear-gradient(0deg,#fff0 0 5px,#ffffff30 5px 7px),linear-gradient(#14213d00 40%,#ffffff55 46% 50%,#14213d00 56%) 0 0/100% 300%;animation:scan .35s linear infinite}
+.tape>*{filter:grayscale(1) contrast(.9)}.tape{animation:shake .12s steps(2) infinite}
+@keyframes scan{from{background-position:0 0,0 100%}to{background-position:0 0,0 0}}@keyframes shake{50%{transform:translateX(-3px)}}
+.tapelbl{position:absolute;z-index:6;inset:0;display:grid;place-content:center;justify-items:center;filter:none!important}
+.tapelbl svg{width:120px}
+/* Kortet */
+.card{background:var(--card);border-radius:26px;padding:1.3rem clamp(1.1rem,4vw,1.9rem) 1.6rem;width:100%;box-shadow:12px 16px 0 var(--shade);display:grid;gap:1rem;align-content:start;scroll-margin-top:12px}
+.card h2{font-size:min(1.875rem,8.6vw)}
+.slide{animation:rise .35s both}
+.opts{display:grid;gap:.8rem}
+.opts button{display:block;width:100%;min-height:64px;background:var(--card);text-align:left;border:2px solid var(--line);border-radius:18px;padding:.8rem 1.05rem;line-height:1.3;font-weight:600;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.opts button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opts button small{display:block;font-size:1rem;font-weight:400}
+.opts .was{border-style:dashed;box-shadow:none}
+@media(hover:hover){.opts button:hover,.plain:hover{background:var(--soft)}}
+.calm{font-size:1.125rem}
+.q3{margin:0;display:grid;gap:.55rem}
+.q3 div{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:0 .8rem;background:var(--soft);border-radius:16px;padding:.6rem .8rem;line-height:1.25}
+.q3 svg{width:38px;height:38px;grid-row:1/3}.q3 dd{margin:0;font-weight:800}.q3 .w{color:var(--red)}
+.btns{display:grid;gap:.9rem}
+#more{position:fixed;z-index:9;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;white-space:nowrap;box-shadow:0 6px 0 #b98d00,0 12px 30px #0008}
+#more svg{width:22px;animation:nod 1.2s infinite}@keyframes nod{50%{transform:translateY(5px)}}
+@media(min-width:820px){#game{grid-template-columns:390px minmax(0,1fr);gap:1.2rem 3rem;align-items:start;padding-top:1rem}#laget{grid-column:1/-1;font-size:1.625rem}#game .screen{min-height:540px}.chat{max-height:none}}
+/* Samtal */
+.inc{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:1.4rem 1rem 1.7rem}
+.inc>b{font-size:min(1.75rem,8.4vw);line-height:1.15;max-width:100%;overflow-wrap:break-word;hyphens:manual}@media(min-width:820px){.inc>b{font-size:1.75rem}}.inc>span{font-size:1.1875rem;font-weight:600}
+.inc button{margin-top:1rem;width:92px;height:92px;border-radius:50%;border:0;background:#11794a;color:#fff;display:grid;place-content:center;box-shadow:0 0 0 6px #ffffff40}
+.inc button svg{width:46px}.ring .inc button{animation:svar 1s 4}@keyframes svar{50%{box-shadow:0 0 0 18px #ffffff26}}
+.inc em{font-style:normal;font-weight:800;font-size:1.25rem}
+.screen.tel{background:linear-gradient(#14434b,#0c2830);color:#fff}.tel .bub{background:#fff;color:#14213d}.tel .bub.me{background:#1f5fd0;color:#fff}
+.who{display:grid;justify-items:center;text-align:center;gap:.15rem;padding:.7rem 1rem .4rem;line-height:1.2}.who b{font-size:1.5rem;max-width:100%}
+.who p{margin:0;display:flex;align-items:center;gap:.6rem;font-size:1.1875rem;font-weight:600;font-variant-numeric:tabular-nums}
+.vag{display:flex;align-items:center;gap:3px;height:26px}.vag i{width:4px;height:6px;border-radius:2px;background:#ffd23f}
+.pratar .vag i{animation:vag .7s ease-in-out infinite alternate}.pratar .vag i:nth-child(2n){animation-duration:.45s}.pratar .vag i:nth-child(3n){animation-duration:.58s}@keyframes vag{to{height:26px}}
+.knp{display:flex;justify-content:center;gap:2.6rem;padding:.2rem 1rem 1.1rem}.knp button{background:none;border:0;color:#fff;font:inherit;font-size:1.0625rem;font-weight:600;display:grid;justify-items:center;gap:.35rem;padding:0;min-width:84px}
+.knp i{width:64px;height:64px;border-radius:50%;display:grid;place-content:center;background:#ffffff2e}.knp svg{width:34px}.knp .rod i{background:#d32232}.knp button:active i{transform:scale(.94)}
+.tyst .hor{display:none}
+/* Listan när det redan har hänt */
+.todo{list-style:none;margin:0;padding:.4rem 1rem 1.4rem;display:grid;gap:.7rem}
+.todo li{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:.8rem;border:2px dashed var(--line);border-radius:16px;padding:.65rem .8rem;min-height:66px;font-weight:600;line-height:1.25}
+.todo i{font-style:normal;width:42px;height:42px;border-radius:50%;border:2px solid var(--line);display:grid;place-content:center;font-weight:800}
+.todo .k{background:var(--soft);border-style:solid}.todo .k i{background:var(--yolk);color:#14213d;border-color:#14213d}.todo .k.ny{animation:pop .35s}
+/* Gatan: vem bor bakom skylten? */
+.addr{display:flex;flex-wrap:wrap;gap:.45rem .3rem;padding:.4rem .9rem .9rem}
+.addr button{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:.55rem .65rem;font-weight:800;font-size:1.1875rem;overflow-wrap:anywhere;line-height:1.15;box-shadow:0 4px 0 var(--line)}
+.addr button:disabled{cursor:default}.addr .dim{opacity:.55;box-shadow:none}.addr .no{text-decoration:line-through}
+.addr .hit{background:var(--yolk);color:#14213d;border-color:#14213d;box-shadow:none;animation:pop .3s}
+.addr u{text-decoration:none;color:var(--red);font-size:1.35em;line-height:.8}.addr .hint u{animation:beat 1.1s infinite;display:inline-block}@keyframes beat{50%{transform:scale(1.55)}}
+.shop{position:relative;flex:1;min-height:232px;overflow:hidden;background:linear-gradient(#c9b8a4 0 24px,transparent 24px),repeating-linear-gradient(0deg,#00000014 0 2px,transparent 2px 18px),var(--wall)}
+.shop::after{content:"";position:absolute;inset:auto 0 0;height:16px;background:#6d7788}
+.win{position:absolute;bottom:56px;width:62px;height:72px;border:6px solid #fff;background:linear-gradient(90deg,transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(transparent 46%,#fff 46% 54%,transparent 54%),linear-gradient(135deg,#bfe3ff,#6fa9d6)}
+.door{position:absolute;left:50%;bottom:16px;width:126px;height:138px;margin-left:-63px;border-radius:63px 63px 0 0;background:#20140f;overflow:hidden;box-shadow:0 0 0 7px #fff}
+.door svg{position:absolute;left:8px;bottom:-12px;width:110px}
+.leaf{position:absolute;inset:0;background:radial-gradient(circle at 84% 62%,#ffd23f 0 6px,transparent 7px),linear-gradient(90deg,transparent 14px,#ffffff22 14px 18px,transparent 18px 108px,#00000033 108px 112px,transparent 112px),var(--door);transform-origin:0 50%}
+.open .leaf{transform:scaleX(.08);transition:transform .5s .35s}.open .door svg{animation:hi .5s .6s cubic-bezier(.3,1.5,.5,1) both}@keyframes hi{from{transform:translateY(130px)}}
+.sign{position:absolute;z-index:2;left:50%;bottom:170px;width:230px;margin-left:-115px;text-align:center;background:#14213d;color:#fff;border:3px solid #ffd23f;border-radius:10px;padding:.35rem .5rem;font-family:Caprasimo,Georgia,serif;font-size:1.3125rem;line-height:1.15;transform-origin:10px 10px}
+.sign.old{background:#8a5a34;border-color:#5f3a1e;z-index:1}
+.fall .sign:not(.old){transform:rotate(68deg);animation:fall 1s .15s both}
+@keyframes fall{0%{transform:none}45%{transform:rotate(88deg)}65%{transform:rotate(56deg)}82%{transform:rotate(74deg)}100%{transform:rotate(68deg)}}
+.say{font-weight:600}
+.rule{background:var(--soft);border-radius:16px;padding:.8rem 1rem;font-size:1.125rem;line-height:1.4}
+</style>
+<section id="game" hidden>
+  <p id="laget"></p>
+  <div class="stage" id="stage"><div class="phone" id="ph"><div class="screen" id="scr"></div></div></div>
+  <div id="cw"><div id="who"></div><div class="card" id="card"></div></div>
+  <button id="more" class="go" type="button" hidden><span id="mtxt">Vad gör du?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</section>
+
+<style>
+#paus{max-width:640px;margin:auto;padding:.4rem max(18px,4vw) 3rem;display:grid;gap:1.3rem;justify-items:center;text-align:center;color:#fff}
+#paus h2{font-size:2.5rem}
+#paus .mug{width:min(230px,44vw);filter:drop-shadow(10px 14px 0 var(--shade))}
+@property --a{syntax:"<angle>";inherits:false;initial-value:360deg}
+.sew{position:relative;background:#fffdf8;color:#b8152a;width:100%;padding:2.2rem 1.7rem;font-size:min(1.875rem,7.6vw);line-height:1.2;border-radius:3px;box-shadow:10px 14px 0 var(--shade);text-align:center;transform:rotate(-1.2deg)}
+.sew::before{content:"";position:absolute;inset:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M2.5 2.5l9 9M11.5 2.5l-9 9' stroke='%23b8152a' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/14px 14px round;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,14px 14px,14px calc(100% - 14px),calc(100% - 14px) calc(100% - 14px),calc(100% - 14px) 14px,14px 14px);-webkit-mask:conic-gradient(#000 var(--a),#0000 0);mask:conic-gradient(#000 var(--a),#0000 0);animation:stitch 2.2s .3s steps(60) both}
+@keyframes stitch{from{--a:0deg}to{--a:360deg}}
+.sew span{display:inline-block;animation:word .3s both}@keyframes word{from{opacity:0;transform:translateY(8px)}}
+</style>
+<section id="paus" hidden>
+  <svg class="mug" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#dfe9f7"/><circle cx="100" cy="100" r="72" fill="#f4f8ff"/><rect x="8" y="84" width="56" height="32" rx="16" fill="#f0bd1c"/><circle cx="108" cy="100" r="62" fill="#ffd23f"/><path d="M108 38a62 62 0 0 1 0 124z" fill="#f0bd1c"/><circle cx="108" cy="100" r="53" fill="#fff6d6"/><circle id="big" cx="108" cy="100" r="50" fill="#5b3217"/><path d="M82 86a30 30 0 0 1 24-16" fill="none" stroke="#95603a" stroke-width="6" stroke-linecap="round"/></svg>
+  <h2 tabindex="-1" id="ph2">Kaffepaus</h2>
+  <p class="sew" id="sew"></p>
+  <button class="go" id="next" type="button">Nästa pling</button>
+  <p>Ingen brådska. Det är bara bluffar som har bråttom.</p>
+</section>
+
+<style>
+/* Kylskåpsdörren */
+body.fr{background:linear-gradient(90deg,#0000 0 calc(100% - 26px),#0000001f calc(100% - 26px)) fixed,linear-gradient(115deg,#ffffff59 0 22%,#fff0 22% 30%,#ffffff33 30% 36%,#fff0 36%) fixed,#f7c52b;color:#14213d}
+.fr .top{color:#14213d}
+#end{max-width:1060px;margin:auto;padding:.2rem max(18px,4vw) 3rem;display:grid;gap:1.8rem;color:#14213d}
+.nw{position:relative;isolation:isolate;margin-top:76px}.nw .peek{left:auto;right:14px;width:150px;top:-100px}.nw .paw{right:118px;top:-9px}.nw .fridge{z-index:1}#end h1{font-size:clamp(2.5rem,9vw,4.25rem);outline:0}#end .hi p{margin-top:.7rem}
+.fridge{position:relative;background:#fff;border-radius:4px;padding:2.8rem clamp(1.2rem,5vw,2.4rem) 1.8rem;box-shadow:10px 14px 0 #8a640055;display:grid;gap:1.2rem;transform:rotate(-1deg)}
+.fridge::before{content:"";position:absolute;left:50%;top:-20px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ff98a2 0 13%,#c8202f 42%,#8f1220)}
+.fridge h2{font-size:2.25rem}.fridge h3{font-size:1.25rem}
+.fridge ol{margin:0;padding-left:1.4em;font-size:1.5rem;font-weight:800;line-height:1.25;display:grid;gap:.6rem}
+.two{display:grid;gap:1.1rem}.side{display:grid;gap:1.4rem;align-content:start}@media(min-width:820px){.side{margin-top:76px}}
+#end .go{background:#14213d;color:#fff;box-shadow:0 6px 0 #000}#end .plain{border-color:#14213d}#end .sew{font-size:min(1.5rem,7vw);padding:1.9rem 1.4rem;transform:rotate(1deg);box-shadow:8px 11px 0 #8a640055}
+#end details{background:#fff8dc;border-radius:16px;padding:.4rem 1.1rem}#end summary{font-weight:600;min-height:48px;display:flex;align-items:center;cursor:pointer}
+#end details>div{display:grid;gap:.8rem;padding:.3rem 0 1rem;font-size:1.0625rem}#log{margin:0;padding-left:1.2em;display:grid;gap:.4rem}
+#end footer{font-size:1rem}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:2rem}#end{grid-template-columns:1.5fr 1fr;align-items:start}#end .hi,#end footer,#end details{grid-column:1/-1}}
+</style>
+<section id="end" hidden>
+  <div class="hi"><h1 tabindex="-1" id="endh">Klart.</h1><p id="rew"></p></div>
+  <div class="nw"><div id="jobless" class="peek"></div><i class="paw"></i><i class="paw" style="right:22px"></i><div class="fridge">
+    <h2>Innan jag trycker</h2>
+    <ol><li>Hade jag väntat mig det här?</li><li>Stressar de mig?</li><li>Vill de ha pengar, kod eller inloggning?</li></ol>
+    <div class="two">
+      <div><h3>Är jag osäker?</h3><p>Rör inte länken. Gå in där du brukar, eller ring numret du redan har.</p></div>
+      <div><h3>Ringer någon?</h3><p>Lägg på. Logga aldrig in med BankID och lämna aldrig koder när någon ringer upp dig. Ring sedan själv.</p></div>
+      <div><h3>Har det redan hänt?</h3><p>Ring banken direkt och spärra kort och BankID. Polisanmäl på 114&nbsp;14. Pågår det just nu: 112.</p></div>
+    </div>
+  </div></div>
+  <div class="side">
+    <p class="sew">Du vann inte mobilen. Du var inte ens med i tävlingen.</p>
+    <button class="go" id="vidare" type="button">Vidare</button>
+    <button class="plain" id="copy" type="button">Kopiera lappen</button>
+    <button class="plain" id="again" type="button">Till början</button>
+  </div>
+  <details><summary>För dig som håller i kursen</summary><div>
+    <p>Så gick det den här gången. Det sparas ingenstans och försvinner när sidan stängs.</p>
+    <ul id="log"></ul>
+    <p><b>Prata om efteråt:</b> <span id="prat"></span></p>
+    <button class="plain" id="clog" type="button">Kopiera resultatet</button></div></details>
+  <footer>Alla avsändare, adresser och händelser är påhittade. Råden bygger på polisens och bankernas egna råd. Läs mer på polisen.se och svårlurad.se. Testversion. Ett projekt av Danne.</footer>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fox=m=>`<svg class="fox ${m}" viewBox="0 0 220 184" aria-hidden="true">
+<g class="el"><path d="M36 88C22 50 26 18 38 6c24 8 46 28 58 52z" fill="#d9601f"/><path d="M44 72c-8-22-8-40-2-50 14 8 28 22 36 36z" fill="#3a1812"/></g>
+<g class="er"><path d="M184 88c14-38 10-70-2-82-24 8-46 28-58 52z" fill="#c4531a"/><path d="M176 72c8-22 8-40 2-50-14 8-28 22-36 36z" fill="#3a1812"/></g>
+<path d="M110 40c44 0 80 24 82 60 2 25-26 42-48 56-12 8-22 22-34 22s-22-14-34-22c-22-14-50-31-48-56 2-36 38-60 82-60z" fill="#ee7a2e"/>
+<path d="M110 40c44 0 80 24 82 60 2 25-26 42-48 56-12 8-22 22-34 22z" fill="#d9601f" opacity=".45"/>
+<path d="M28 102c26-7 56 4 70 34h24c14-30 44-41 70-34-1 24-27 40-48 54-12 8-22 22-34 22s-22-14-34-22c-21-14-47-30-48-54z" fill="#fff3e4"/>
+<path d="M192 102c-1 24-27 40-48 54-12 8-22 22-34 22v-42h12c14-30 44-41 70-34z" fill="#f2d6b8" opacity=".7"/>
+<g class="e1"><ellipse cx="76" cy="103" rx="16" ry="14" fill="#fff"/><ellipse cx="144" cy="103" rx="16" ry="14" fill="#fff"/><circle cx="81" cy="106" r="8" fill="#1a1020"/><circle cx="149" cy="106" r="8" fill="#1a1020"/><circle cx="84" cy="103" r="2.6" fill="#fff"/><circle cx="152" cy="103" r="2.6" fill="#fff"/><path d="M58 102c2-20 34-20 37 2z" fill="#d9601f"/><path d="M162 102c-2-20-34-20-37 2z" fill="#c4531a"/><path d="M56 80l34 11M164 78l-34 13" stroke="#3a1812" stroke-width="6" stroke-linecap="round"/></g>
+<g class="e2" fill="none" stroke="#1a1020" stroke-width="7" stroke-linecap="round"><path d="M61 106q15-19 30 0M129 106q15-19 30 0"/></g>
+<g class="e3"><ellipse cx="76" cy="104" rx="15" ry="14" fill="#fff"/><ellipse cx="144" cy="104" rx="15" ry="14" fill="#fff"/><circle cx="76" cy="110" r="7.5" fill="#1a1020"/><circle cx="144" cy="110" r="7.5" fill="#1a1020"/><path d="M56 90l32-13M164 90l-32-13" stroke="#3a1812" stroke-width="6" stroke-linecap="round"/><path d="M60 124c-5 8-5 13 0 13s5-5 0-13z" fill="#7ec4ff"/></g>
+<path d="M96 138c0-9 28-9 28 0 0 7-9 13-14 13s-14-6-14-13z" fill="#2a1418"/><ellipse cx="105" cy="136" rx="4" ry="2.2" fill="#fff" opacity=".7"/>
+<path class="m1" d="M110 151v4c6 9 20 7 27-3" fill="none" stroke="#2a1418" stroke-width="4" stroke-linecap="round"/>
+<path class="m2" d="M90 154c8 4 32 4 40 0-2 14-11 19-20 19s-18-5-20-19z" fill="#7a1f24"/>
+<path class="m3" d="M96 167c6-9 22-9 28 0" fill="none" stroke="#2a1418" stroke-width="4" stroke-linecap="round"/>
+${m==='sad nojob'?'':`<path d="M30 92C32 22 188 22 190 92" fill="none" stroke="#14213d" stroke-width="9"/><rect x="16" y="82" width="24" height="42" rx="11" fill="#14213d"/><rect x="21" y="92" width="10" height="22" rx="5" fill="#ffd23f"/><path d="M28 122c4 34 26 44 50 44" fill="none" stroke="#14213d" stroke-width="5"/><rect x="72" y="159" width="20" height="13" rx="6.5" fill="#14213d"/>`}</svg>`;
+const horse=`<svg viewBox="0 0 180 210" aria-hidden="true"><path d="M44 66C36 40 40 22 50 14c12 10 20 24 22 40zM136 66c8-26 4-44-6-52-12 10-20 24-22 40z" fill="#7d4522"/><path d="M90 40c34 0 50 22 48 52-2 34-14 50-16 76-2 22-16 34-32 34s-30-12-32-34c-2-26-14-42-16-76-2-30 14-52 48-52z" fill="#a9642f"/><path d="M90 60c10 0 12 30 12 60s-6 34-12 34-12-4-12-34 2-60 12-60z" fill="#fff3e4"/><path d="M58 160c4-14 18-18 32-18s28 4 32 18c2 26-12 44-32 44s-34-18-32-44z" fill="#e2b998"/><ellipse cx="74" cy="172" rx="6" ry="8" fill="#5a2d16"/><ellipse cx="106" cy="172" rx="6" ry="8" fill="#5a2d16"/><path d="M76 190q14 9 28 0" stroke="#5a2d16" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#1a1020"><ellipse cx="60" cy="104" rx="8" ry="10"/><ellipse cx="120" cy="104" rx="8" ry="10"/></g><g fill="#fff"><circle cx="63" cy="100" r="3"/><circle cx="123" cy="100" r="3"/></g><path d="M40 58c4-34 96-34 100 0z" fill="#ffd23f"/><path d="M32 58h116c2 10-24 14-58 14s-60-4-58-14z" fill="#14213d"/><rect x="78" y="34" width="24" height="18" rx="2" fill="#b9702b"/><path d="M90 34v18M78 42h24" stroke="#fff" stroke-width="3"/></svg>`;
+const av={mejl:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#c8202f"/><path d="M11 15h22v15H11z" fill="#fff"/><path d="M11 15l11 9 11-9" fill="none" stroke="#c8202f" stroke-width="2.5"/></svg>',ring:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#11794a"/><path d="M14 12l5-1 3 7-3 2c1 4 3 6 6 7l2-3 7 3-1 5c-11 3-22-9-19-20z" fill="#fff"/></svg>',lista:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#1d5fd0"/><path d="M12 23l7 7 13-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',sms:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#2f8076"/><path d="M11 13h22v15H21l-6 6v-6h-4z" fill="#fff"/></svg>'};
+const ic=['<rect x="5" y="8" width="28" height="25" rx="4" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M5 16h28M12 4v8M26 4v8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="24" r="4" fill="#c8202f"/>','<circle cx="19" cy="20" r="14" fill="#fff" stroke="currentColor" stroke-width="3"/><path d="M19 11v9l6 4" stroke="#c8202f" stroke-width="3.5" fill="none" stroke-linecap="round"/>','<circle cx="22" cy="13" r="10" fill="#ffd23f" stroke="currentColor" stroke-width="3"/><path d="M3 28c8-6 12-2 16 0h8c3 0 3 5 0 5h-9M18 37c8 0 14-4 18-9" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>'].map(x=>`<svg viewBox="0 0 38 40" aria-hidden="true">${x}</svg>`);
+// [[text]] = ledtråd som markeras efteråt, {{text}} = länk som går att trycka på
+const R=[
+{kort:'Texas-mejlet',t:'10.42',kind:'mejl',from:'Advokat John Smith Jr Jr',sub:'arv@texas-pengar-kvickt.com',subj:'GRATTIS!!! Du ärver 4,7 miljoner dollar',
+ laget:'Du sitter med kaffet. Det plingar till i mejlen.',
+ msg:'Bästa släkting! Din kusins bror i Texas har vunnit på lotto. Han mår bra, men du ärver ändå. Skicka [[900 kr i avgift]] [[före klockan 18]] så kommer pengarna i en resväska.',
+ opts:[
+ {l:'Betalar 900 kr',cost:900,f:'Resväskan var till mig!',h:'Nu vill de ha mer',p:'Det kommer alltid en avgift till. Och det finns ingen resväska.',scr:[['me','Du skickade 900 kr'],['','Tack! Tyvärr har tullen stoppat resväskan. Skicka 2 400 kr till så ordnar det sig.']]},
+ {l:'Svarar och frågar mer',f:'Jippi, någon svarade!',h:'Nu vet räven att du finns',p:'Ett enda svar visar att någon läser mejlen. Då kommer det fler. Svara inte, inte ens på skoj.',scr:[['me','Låter spännande, berätta mer!'],['','Kära vän! Så roligt att du svarar. Ring mig genast på mitt privata nummer.']]},
+ {l:'Raderar mejlet',ok:1,f:'Äsch. Den funkade 2004.',h:'Rätt. Och kaffet är fortfarande varmt.',p:'Den var lätt. Din kusins bror är dessutom din kusin, så honom borde du ha träffat.'}],
+ c:[['Nej',0],['Ja, före klockan 18',1],['Ja, 900 kr',1]],sew:'Prinsen behöver inte ditt kontonummer. Han är prins.'},
+{kort:'Porto 19 kr',t:'14.07',kind:'sms',from:'Pakethästen',sub:'Sms',
+ laget:'Du har beställt en bok på nätet. Nu plingar det.',
+ msg:'Hej! Ditt paket kan inte levereras. [[Obetalt porto: 19 kr.]] Betala [[senast i kväll]], annars går det i retur: {{pakethasten.se.porto-kvickt.com/19kr}}',
+ opts:[
+ {l:'Betalar 19 kr via länken',cost:8400,pay:1,f:'Tack för kortet!',h:'Det var aldrig 19 kr de ville ha',p:'De ville ha kortnumret. Summan är liten för att du inte ska hinna tänka efter. Händer det på riktigt: ring banken direkt och spärra kortet.'},
+ {l:'Svarar STOPP',f:'Numret funkar! Jag ringer i morgon.',h:'Nu vet räven att numret används',p:'Svara aldrig på en bluff, inte ens för att säga ifrån. Radera den i stället.',scr:[['me','STOPP'],['','Tack för ditt svar! Du har nu 3 nya paket som väntar.']]},
+ {l:'Kollar hos butiken i stället',ok:1,f:'Attans. Ingen trycker längre.',h:'Precis. Du gick runt länken.',p:'Paketet kan vara på riktigt även om sms:et inte är det. Gå in där du själv brukar, via appen eller butikens egen sida.'}],
+ c:[['Ja, därför är den lurig',0],['Ja, senast i kväll',1],['Ja, en betalning',1]],sew:'Billigt porto kan bli det dyraste du köpt.'},
+{kort:'Nytt nummer',t:'16.31',kind:'sms',from:'Okänt nummer',sub:'Sms',
+ laget:'Du har två barnbarn. Det ena tappar jämt bort saker.',
+ msg:'Hej! Det är jag. Tappade mobilen i sjön så det här är mitt nya nummer 😊 Kan du skicka [[4 500 kr till hyran]]? Den måste in [[i dag]]. Det går inte att ringa, mikrofonen är trasig.',
+ opts:[
+ {l:'Skickar pengarna',cost:4500,f:'Världens snällaste!',h:'Pengarna gick till någon annan',p:'Bluffen fungerar för att du är snäll. Det är inget fel på snäll. Men ring först.',scr:[['me','Du skickade 4 500 kr'],['','Tack, du är bäst! 😊 Kan du skicka 6 000 till? Det kom en räkning också.']]},
+ {l:'Ringer det gamla numret',ok:1,f:'Nej, inte det gamla numret!',h:'Barnbarnet svarade. Mobilen är torr.',p:'När någon säger att de bytt nummer ringer du det gamla först. Svarar ingen frågar du någon annan i familjen.'},
+ {l:'Frågar: är det du?',f:'Litar du inte på en räv?',h:'En räv svarar också ja',p:'Frågan är bra, men den ska till rätt nummer. Ring det nummer du redan har.',scr:[['me','Är det du?'],['','Ja klart det är jag! Vem annars? Skynda dig 😊']]}],
+ c:[['Nej',0],['Ja, i dag',1],['Ja, 4 500 kr',1]],sew:'Den som har bråttom med dina pengar är sällan släkt.'},
+{kort:'Vårdcentralen',t:'09.15',kind:'sms',from:'Vårdcentralen Björken',sub:'Sms',
+ laget:'I förra veckan bokade du tid hos distriktssköterskan.',
+ msg:'Hej! Vi påminner om din tid hos distriktssköterskan på tisdag kl. 10.15. Behöver du ändra tiden? Ring oss på numret i din kallelse.',
+ opts:[
+ {l:'Raderar, säkert bluff',del:1,h:'Den här var äkta',p:'Nu sitter distriktssköterskan och väntar. Man behöver inte misstro allt, bara det som har bråttom och vill ha något.',scr:[['','Hej! Du missade din tid i dag kl. 10.15. Välkommen att boka en ny.']]},
+ {l:'Skriver upp tiden',ok:1,h:'Rätt. Den här var äkta.',p:'Du väntade dig den, ingen stressar dig och det finns ingen länk. Då får det plinga. Räven hade inget med den att göra.'},
+ {l:'Ringer och kollar',ok:1,h:'Också rätt, och extra säkert.',p:'Den var äkta. Men att ringa numret i kallelsen är aldrig fel. Ingen blir sur för det.'}],
+ c:[['Ja, du bokade själv',0],['Nej',0],['Nej',0]],sew:'Allt som plingar är inte bluff. Ibland är det bara tisdag.'},
+{kort:'Samtalet från banken',t:'11.20',kind:'ring',from:'Nordviksbanken',sub:'Samtal pågår',
+ laget:'Du vattnar blommorna. Telefonen ringer, och det står Nordviksbanken på skärmen.',
+ msg:'Hej, jag ringer från bankens säkerhets­avdelning! Någon tar pengar från ditt konto [[just nu]]. Jag kan stoppa det, men då måste du [[logga in med BankID]] medan vi pratar. Lägg inte på!',
+ opts:[
+ {l:'Loggar in med BankID',cost:12000,f:'Tack för nyckeln!',h:'Du låste upp åt räven',p:'När du loggar in åt någon som ringer är det räven som kommer in på ditt konto. Banken ringer aldrig upp och ber dig logga in.',scr:[['me','Du loggade in med BankID'],['','Så duktig du är! Nu tar vi hand om resten. Ha en fin dag!']]},
+ {l:'Frågar om det verkligen är banken',f:'Jag har till och med headset!',h:'Räven har svar på allt',p:'En bluffare kan veta vad du heter och var du bor. Namnet på skärmen går också att fejka. Du behöver inte vara artig. Lägg på.',scr:[['me','Är det verkligen banken?'],['','Javisst! Jag har både ditt namn och din adress framför mig. Men skynda dig, pengarna försvinner!']]},
+ {l:'Lägger på och ringer banken själv',ok:1,f:'Hallå? Hallå …?',h:'Där blev det tyst i luren',p:'Precis rätt. Leta upp bankens nummer själv och ring dit. Har det hänt något på riktigt kan de hjälpa dig då.'}],
+ c:[['Nej',0],['Ja, just nu',1],['Ja, en inloggning',1]],sew:'Ärligt folk tål att man lägger på.'},
+{kort:'Rösten',t:'15.45',kind:'ring',ung:1,from:'Okänt nummer',sub:'Samtal pågår',
+ laget:'Det ringer igen. Rösten låter precis som ditt barnbarn.',
+ msg:'Hej, det är jag! Jag har krockat med bilen och det är [[jättebråttom]]. Bärgaren vill ha [[8 000 kr]] direkt. Snälla, hjälp mig! Och säg inget till mamma och pappa.',
+ opts:[
+ {l:'Skickar pengarna',cost:8000,f:'Tack, farmor! Eller farfar?',h:'Rösten var en kopia',p:'En dator kan härma någons röst efter ett ljudklipp. Därför räcker det inte att rösten låter rätt.',scr:[['me','Du skickade 8 000 kr'],['','Tack, du är bäst! Nu vill verkstaden ha 5 000 till. Skynda dig!']]},
+ {l:'Frågar efter familjens kodord',ok:1,say:'Öh … är det … lösenord?',f:'Öh … är det ”lösenord”?',h:'Räven kunde inte kodordet',p:'Kom överens om ett hemligt ord i familjen redan i kväll. Säg det när ni ses, och skriv det inte i sms eller mejl.'},
+ {l:'Lägger på och ringer upp barnbarnet',ok:1,f:'Nej, ring inte upp!',h:'Barnbarnet svarade. Bilen är hel.',p:'Ring numret du redan har, även om rösten låter rätt. Svarar ingen ringer du någon annan i familjen.'}],
+ c:[['Nej',0],['Ja, jättebråttom',1],['Ja, 8 000 kr',1]],sew:'Ett hemligt ord i familjen slår tusen lösenord.'},
+{kort:'Pengarna tillbaka',t:'10.05',kind:'ring',from:'Återbetalnings­hjälpen',sub:'Samtal pågår',
+ laget:'Det har gått en vecka sedan räven lurade dig. Nu ringer telefonen igen.',
+ msg:'Hej! Vi såg att du har blivit lurad, så tråkigt. Vi kan få tillbaka varenda krona åt dig. Betala bara [[1 500 kr i avgift]] [[i dag]], så sätter vi i gång.',
+ opts:[
+ {l:'Betalar 1 500 kr',cost:1500,f:'Samma räv, ny skjorta!',h:'Där försvann lite till',p:'Den som har blivit lurad en gång kan bli uppringd igen. Betala aldrig för att få tillbaka pengar.',scr:[['me','Du betalade 1 500 kr'],['','Toppen! Nu behövs bara 3 000 kr till för själva pappersarbetet.']]},
+ {l:'Ber dem skicka ett mejl',f:'Gärna! Med fin logga på.',h:'Ett snyggt mejl bevisar ingenting',p:'Vem som helst kan göra en logga. Lämna inte ut din adress, och lägg på.',scr:[['me','Kan ni skicka det på mejl?'],['','Så klart! Vad har du för adress? Och kontonummer, när vi ändå håller på?']]},
+ {l:'Lägger på och pratar med banken',ok:1,f:'Men jag köpte ju ny skjorta!',h:'Räven fick gå hem igen',p:'Det är banken och polisen som kan hjälpa dig på riktigt. Ring dem själv, och fråga hur det går med ditt ärende.'}],
+ c:[['Nej',0],['Ja, i dag',1],['Ja, 1 500 kr',1]],sew:'Räven byter skjorta. Han byter inte jobb.'}];
+// När det redan har hänt: två första i ordning, resten när som helst
+const H={kort:'Om det redan har hänt',t:'14.32',laget:'Någon ringde från ”banken” och du loggade in med BankID. Nu förstår du att det var räven, och han är kvar i luren.',
+ s:[{l:'Lägger på',p:'Bra. Räven kan inte göra mer i ett samtal som är slut.'},
+ {l:'Ringer banken och spärrar',p:'Banken kan spärra kort, konto och BankID. Ju snabbare du ringer, desto större är chansen att stoppa pengarna.'},
+ {l:'Polisanmäler på 114 14',p:'Spara nummer, sms och tider till anmälan. Händer det just nu ringer du 112 i stället.'},
+ {l:'Berättar för någon jag litar på',p:'Det är skönt att inte vara ensam. Och den du berättar för blir också svårare att lura.'}],
+ vis:[2,0,3,1],nej:['Det är bra att göra, men räven är kvar i luren. Vad gör du allra först?','Det är också bra, men pengarna har bråttom. Vem kan stoppa dem?'],
+ h:'Fyra av fyra. Bra gjort.',p:'Det är räven som har gjort fel, inte du. Han övar varje dag, och nu gör du det också.',sew:'Det är räven som ska skämmas.'};
+// Träffarna: siffror är meddelanden i R, ord är egna övningar
+const TR={1:{q:[0,1,2,3,'addr'],h:'Klart. Räven byter till telefonen.',n:'2. När det ringer',prat:'Var blev du osäker? Vad gör du om ett sånt sms kommer i kväll? Vem skulle du vilja visa det här för?'},
+ 2:{q:[4,5],h:'Klart. Räven har tappat rösten.',n:'3. Om det redan har hänt',prat:'Har någon ringt dig så här? Vad kan du säga för att lägga på snabbt? Har ni ett kodord i familjen? Säg det inte högt här.'},
+ 3:{q:['hant',6],h:'Klart. Nu söker räven nytt jobb.',n:'',prat:'Har du bankens nummer i mobilen? Vem ringer du om det händer dig? Vad kan göra det svårt att berätta?'}};
+const A=[
+{n:'Nordviksbanken',wall:'#e3d3bf',door:'#7a2030',p:['nordviksbanken.se.','logga-in-kvickt.com','/konto'],i:1,h:'Hoppsan, skylten lossnade',f:'Banken står först, men det är bara en skylt. Det som avgör är logga-in-kvickt.com, och där bor räven.'},
+{n:'Pakethästen',wall:'#f0c9a0',door:'#1f5f58',p:['porto-kvickt.com','/pakethasten.se','/betala'],i:0,h:'Räven igen',f:'Det som står efter snedstrecket får vem som helst hitta på. Det som avgör är porto-kvickt.com.'},
+{n:'Pakethästen',wall:'#bcd6c4',door:'#1f4a90',p:['mina-sidor.','pakethasten.se','/spara'],i:1,real:1,h:'Den här är äkta',f:'Det får stå saker framför. Biten precis före snedstrecket är Pakethästens egen, så här är det rätt häst i dörren. Och står det https:// allra först hoppar du bara över det.'}];
+const Q=['Hade du väntat dig det?','Stressar de dig?','Vill de ha något?'],SALDO=12650;
+let N=5;
+let glid=0;
+let S={tr:1,i:-1,ph:'start',o:-1,tried:[],rw:0,a:0,done:0,no:[],log:[]},t0=0,T=0,tk=0;
+const nb=s=>s.replace(/(\d) (?=\d{3}|kr)/g,'$1\u00a0').replace(/(klockan|kl\.) (?=\d)/g,'$1\u00a0');
+const kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0kr';
+const fmt=(s,m,tap)=>nb(s).replace(/\[\[(.+?)\]\]/g,m?'<mark>$1</mark>':'$1').replace(/\{\{(.+?)\}\}/g,tap?'<button type="button" class="lnk" data-o="0">$1</button>':'<span class="lnk">$1</span>');
+
+// Ljud, allt gjort på plats
+let ac,mute=0;try{mute=+localStorage.getItem('luren-tyst')||0}catch{}
+let ut=null,signal=null;
+const tone=(f,at=0,d=.3,g=.16,type='sine',to)=>{if(mute||!ac)return;try{const o=ac.createOscillator(),v=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);to&&o.frequency.exponentialRampToValueAtTime(to,s+d);v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+.012);v.gain.exponentialRampToValueAtTime(.0008,s+d);o.connect(v).connect(ut||ac.destination);o.start(s);o.stop(s+d+.02)}catch{}};
+const snd={wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch{}},
+ pling(){tone(1175,.25,.5);tone(1568,.4,.9);tone(3136,.4,.5,.04);if(!mute)try{navigator.vibrate?.([0,120,70,120])}catch{}},
+ ring(){if(ac){ut=signal=ac.createGain();signal.connect(ac.destination)}for(let k=0;k<5;k++)for(let j=0;j<8;j++)tone(j%2?480:620,.2+k*1.6+j*.1,.1,.1,'triangle');ut=null;if(!mute)try{navigator.vibrate?.([0,600,1000,600,1000,600])}catch{}},
+ svar(){try{signal?.disconnect();navigator.vibrate?.(0)}catch{}signal=null},tut(){for(let k=0;k<4;k++)tone(425,.1+k*.5,.26,.1)},
+ ok(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.09,.6,.11,'triangle'))},bad(){tone(330,0,.3,.12,'triangle');tone(247,.2,.6,.12,'triangle')},
+ tick(){tone(900,0,.04,.05,'square')},tape(){tone(300,0,1,.07,'sawtooth',2400);tone(180,0,1,.05,'square',1500)},crash(){tone(180,.45,.18,.2,'triangle',70);tone(1400,.45,.1,.04,'square',400)},sew(){for(let k=0;k<12;k++)tone(620+(k%3)*40,.35+k*.17,.03,.025,'triangle')},sip(){tone(420,.5,.5,.05,'sine',760)}};
+// Rösten i luren: mobilens egen svenska röst. Saknas den visas bara texten.
+const tal=window.speechSynthesis,sv=()=>tal?tal.getVoices().filter(v=>/^sv/i.test(v.lang)):[],kan=()=>!!tal&&(!tal.getVoices().length||sv().length>0);let rk=0;
+if(tal)tal.getVoices();
+const tyst=()=>{rk++;$('scr').classList.remove('pratar');try{if(tal&&(tal.speaking||tal.pending))tal.cancel()}catch{}};
+const tala=(t,ung)=>{tyst();if(mute||!kan())return;try{
+  const u=new SpeechSynthesisUtterance(t.replace(/\[\[|\]\]|[\u00ad”]/g,'').replace(/(\d) (\d{3})/g,'$1$2').replace(/ kr\b/g,' kronor').replace(/BankID/g,'bank-id')),v=sv(),m=rk,vag=on=>m===rk&&$('scr').classList.toggle('pratar',on);
+  u.lang='sv-SE';if(v.length)u.voice=v.find(x=>/premium|enhanced|natural|förbättrad/i.test(x.name))||v[0];u.rate=ung?1.1:1.03;u.pitch=ung?1.4:.85;
+  u.onstart=()=>vag(true);u.onend=u.onerror=()=>vag(false);tal.speak(u)}catch{}};
+// Samtalstiden tickar tills någon lägger på
+const tid=()=>S.c0?Math.floor(((S.c1||Date.now())-S.c0)/1000):0,mmss=n=>{n=Math.round(n);return String(n/60|0).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+setInterval(()=>{const e=$('tmr');if(e&&S.ph!=='rew'&&!S.c1)e.textContent=mmss(tid())},250);
+// Siffror och klocka som rullar
+const roll=(a,b,ms,put,tick)=>{if(still||!ms)return put(b);const s=performance.now();let l=0;const f=n=>{const q=Math.min(1,(n-s)/ms),e=1-(1-q)**3;put(a+(b-a)*e);if(tick&&n-l>110&&q<.9){l=n;snd.tick()}q<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+const mins=t=>{const[h,m]=t.split('.');return h*60+ +m},hhmm=n=>{n=Math.round(n);return String(n/60|0).padStart(2,'0')+'.'+String(n%60).padStart(2,'0')};
+
+const bar=t=>`<div class="bar"><span id="clock">${t}</span><i></i></div>`;
+const bubs=(a,n)=>a.map(([c,t])=>`<p class="bub ${c} ${n}">${nb(t)}</p>`).join('');
+function screen(r,o){
+  const p=S.ph,late=r.kind==='ring'?r.t:hhmm(mins(r.t)+(o&&o.del?60:11));
+  if(p==='lock'&&r.kind==='ring')return bar(r.t)+`<div class="inc"><b>${r.from}</b><span>ringer</span><button type="button" data-open aria-label="Svara"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 8l7-1 4 9-4 3c2 6 4 8 9 10l3-4 9 4-1 7C21 40 6 23 10 8z" fill="currentColor"/></svg></button><em aria-hidden="true">Svara</em></div>`;
+  if(p==='lock')return bar(r.t)+`<b class="big">${r.t}</b><button type="button" class="note" data-open><b>${r.from}</b><span>${r.subj||fmt(r.msg).replace(/<.+?>/g,'')}</span></button>`;
+  const ring=r.kind==='ring',slut=ring&&o&&o.ok,head=ring?`<div class="who"><b>${r.from}</b><p>${slut?`Samtalet är slut ${mmss(tid())}`:`<span id="tmr">${mmss(tid())}</span><span class="vag" aria-hidden="true">${'<i></i>'.repeat(9)}</span>`}</p></div>`:`<div class="app">${av[r.kind]}<div><b>${r.from}</b><span>${r.sub}</span></div></div>`;
+  const knp=ring&&p==='read'?`<div class="knp">${kan()?`<button type="button" class="hor" data-hor><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 9q3 3 0 6M19 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>Hör igen</button>`:''}<button type="button" class="rod" data-o="${r.opts.findIndex(x=>x.l.startsWith('Lägger på'))}"><i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26c8-12 28-12 36 0l-4 6-9-3v-5c-4-1-6-1-10 0v5l-9 3z" fill="currentColor"/></svg></i>Lägg på</button></div>`:'';
+  const full=m=>r.subj?`<h3>${r.subj}</h3><p>${fmt(r.msg,m)}</p>`:`<p class="bub">${fmt(r.msg,m,p==='read')}</p>`;
+  if(!o||o.ok)return bar(r.t)+head+`<div class="msg">${full(o&&o.ok)}</div>`+knp;
+  const bank=o.cost?`<div class="bank"><span>Ditt konto</span><b id="bal">${kr(p==='wait'?SALDO:SALDO-o.cost)}</b></div>`:'';
+  if(o.pay)return bar(p==='wait'?r.t:late)+`<div class="msg"><p class="url">porto-kvickt.com</p><h3>Betala 19&nbsp;kr</h3><p class="field"><span>Kortnummer</span><b>••••••••</b></p><p class="field"><span>Kod på baksidan</span><b>•••</b></p>${p==='wait'?'':'<p class="bub new"><b>Meddelande från din bank</b><br>Köp 8&nbsp;400&nbsp;kr. Butik: okänd.</p>'}</div>${bank}`;
+  if(o.del)return p==='wait'?bar(r.t)+'<div class="msg gone">Raderat</div>':bar(late)+head+`<div class="msg chat">${bubs(o.scr,'new')}</div>`;
+  const me=o.scr.slice(0,1),re=o.scr.slice(1);
+  return bar(p==='wait'?r.t:late)+head+`<div class="msg chat">${r.subj?'':`<p class="bub">${fmt(r.msg)}</p>`}${bubs(me,p==='wait'?'new':'')}${p==='wait'?'<p class="bub dots"><i></i><i></i><i></i></p>':bubs(re,'new')}</div>${bank}`;
+}
+const peek=(m,t)=>`<div class="peek">${fox(m)}</div><i class="paw" style="left:30px"></i><i class="paw" style="left:126px"></i><p class="talk"><span>${t}</span></p>`;
+
+function draw(move){
+  glid=0;N=TR[S.tr].q.length;const k=++tk,g=S.i>=0&&S.i<N&&S.ph!=='paus',st=TR[S.tr].q[S.i],r=R[st],o=r&&r.opts[S.o];T=performance.now();
+  $('start').hidden=S.ph!=='start';$('game').hidden=!g;$('paus').hidden=S.ph!=='paus';$('end').hidden=S.ph!=='end';
+  document.body.classList.toggle('fr',S.ph==='end');
+  $('prog').textContent=S.i>=0&&S.i<N?`${S.i+1} av ${N}`:'Luren';
+  const sips=S.ph==='end'?N:Math.max(0,S.i)+(S.ph==='paus'?1:0);$('sip').setAttribute('r',12*(1-Math.min(1,sips/N)));
+  $('who').innerHTML='';$('stage').className='stage';$('cw').className='';$('scr').className='screen';
+  let f=$('h');$('game').className=r&&S.ph!=='lock'?'read':!S.done&&(S.ph==='addr'||S.ph==='hant')?'ask':'';
+  if(S.ph==='paus'){
+    $('big').setAttribute('r',50*(1-S.i/N));requestAnimationFrame(()=>requestAnimationFrame(()=>$('big').setAttribute('r',Math.max(5,50*(1-(S.i+1)/N)))));
+    $('sew').innerHTML=nb((r||H).sew).split(' ').map((w,j)=>`<span style="animation-delay:${.5+j*.16}s">${w}</span>`).join(' ');
+    $('next').textContent=S.i===N-1?'Hämta kylskåpslappen':S.i===N-2?'Vidare till sista övningen':'Nästa pling';snd.sew();snd.sip();f=$('ph2');
+  }else if(S.ph==='end'){
+    const tr=TR[S.tr];$('jobless').innerHTML=fox('sad nojob');$('endh').textContent=tr.h;$('prat').textContent=tr.prat;$('vidare').hidden=!tr.n;$('vidare').textContent='Vidare till '+tr.n;
+    $('rew').textContent=S.rw?`Du spolade tillbaka ${S.rw===1?'en gång':S.rw+' gånger'}. Det är precis så man lär sig.`:'Du behövde aldrig spola tillbaka. Bjud in en granne på övning.';
+    $('log').innerHTML=logg().map(x=>`<li>${x}</li>`).join('');f=$('endh');snd.ok();
+  }else if(g&&r){
+    const p=S.ph;
+    $('laget').hidden=p==='lock'||(p!=='read'&&!!(o&&o.f));$('laget').textContent=r.laget;
+    $('scr').innerHTML=screen(r,o);$('card').hidden=false;if(r.kind==='ring'&&p!=='lock')$('scr').classList.add('tel');if(p!=='read')tyst();
+    if(p==='lock'){$('scr').classList.add('lock');$('stage').classList.add('ring');r.kind==='ring'?snd.ring():snd.pling();
+      $('card').innerHTML=`<h2 tabindex="-1" id="h">${r.laget}</h2><button class="go" type="button" data-open>${r.kind==='ring'?'Svara':'Läs meddelandet'}</button>`}
+    else if(p==='read'){t0=t0||Date.now();
+      $('card').innerHTML=`<h2 tabindex="-1" id="h">Vad gör du?</h2><div class="opts">${r.opts.map((x,j)=>`<button type="button" data-o="${j}" class="${S.tried.includes(j)?'was':''}">${nb(x.l)}${S.tried.includes(j)?'<small>Den har du testat</small>':''}</button>`).join('')}</div><p class="calm">Ta den tid du behöver.</p>`}
+    else if(p==='wait'){$('scr').classList.add('wait');$('card').hidden=true;
+      if(o.cost)setTimeout(()=>k===tk&&roll(SALDO,SALDO-o.cost,1100,v=>$('bal')&&($('bal').textContent=kr(v)),1),o.pay?1300:500);
+      setTimeout(()=>{if(k===tk){S.ph='out';draw(1)}},still?60:o.pay?2700:o.cost?2100:1500)}
+    else if(p==='out'){
+      if(o.f){$('who').innerHTML=peek(o.ok?'sad':'glad',o.f);$('cw').className='perch'}
+      const ring=r.kind==='ring',sv=ring&&(o.say||!o.ok&&o.scr[1][1]);
+      if(!o.ok)snd.bad();else if(!ring)snd.ok();else if(!o.say)snd.tut();
+      if(sv)setTimeout(()=>k===tk&&tala(sv,r.ung),o.ok?0:700);
+      $('card').innerHTML=`<h2 tabindex="-1" id="h">${nb(o.h)}</h2><p>${nb(o.p)}</p>`+(o.ok?`<dl class="q3">${Q.map((q,j)=>`<div>${ic[j]}<dt>${q}</dt><dd class="${r.c[j][1]?'w':''}">${nb(r.c[j][0])}</dd></div>`).join('')}</dl><div class="btns"><button class="go" type="button" data-n>Ta en kaffepaus</button>${r.opts.some((x,j)=>!x.ok&&!S.tried.includes(j))?'<button class="plain" type="button" data-c>Nyfiken? Testa ett annat val</button>':''}</div>`:`<button class="go" type="button" data-b>Spola tillbaka</button>`)}
+    else if(p==='rew'){$('card').hidden=true;$('scr').classList.add('tape');
+      $('scr').insertAdjacentHTML('beforeend','<div class="tapelbl"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#fff"/><path d="M56 34v52L16 60zM98 34v52L58 60z" fill="#14213d"/></svg></div>');snd.tape();
+      if(r.kind==='ring')roll(tid(),0,1000,v=>$('tmr')&&($('tmr').textContent=mmss(v)));else roll(mins(r.t)+11,mins(r.t),1000,v=>$('clock')&&($('clock').textContent=hhmm(v)));
+      if(o.cost)roll(SALDO-o.cost,SALDO,1000,v=>$('bal')&&($('bal').textContent=kr(v)));
+      setTimeout(()=>{if(k===tk){S.ph='read';S.o=-1;S.c0=Date.now();S.c1=0;draw(1)}},still?60:1150)}
+  }else if(g&&st==='hant'){
+    const d=S.hd,n=d.length;t0=t0||Date.now();$('laget').hidden=n>0;$('laget').textContent=H.laget;$('card').hidden=false;
+    $('scr').innerHTML=bar(H.t)+`<div class="app">${av.lista}<div><b>Min lista</b><span>Om det redan har hänt</span></div></div><ol class="todo">${H.s.map((x,j)=>d[j]===undefined?`<li><i>${j+1}</i><span></span></li>`:`<li class="k ${j===n-1?'ny':''}"><i>${j+1}</i><span>${nb(H.s[d[j]].l)}</span></li>`).join('')}</ol>`;
+    const last=n?`<p class="rule">${nb(H.s[d[n-1]].p)}</p>`:'';
+    $('card').innerHTML=S.done?`${last}<h2 tabindex="-1" id="h">${H.h}</h2><p>${H.p}</p><button class="go" type="button" data-n>Ta en kaffepaus</button>`
+     :`${n?last:`<p class="only">${H.laget}</p>`}<h2 tabindex="-1" id="h">${n?'Vad gör du sedan?':'Vad gör du först?'}</h2>${S.hn?`<p class="say">${H.nej[Math.min(n,1)]}</p>`:''}<div class="opts">${H.vis.filter(j=>!d.includes(j)).map(j=>`<button type="button" data-h="${j}">${nb(H.s[j].l)}</button>`).join('')}</div>`;
+    if(move&&move!=='again'&&n)S.done?snd.ok():tone(784,0,.4,.11,'triangle');
+  }else if(g){
+    const a=A[S.a],d=S.done;t0=t0||Date.now();
+    $('laget').hidden=false;$('laget').textContent='Sista övningen. En skylt kan vem som helst sätta upp.';$('card').hidden=false;
+    $('scr').innerHTML=bar('18.20')+`<div class="addr">${a.p.map((x,j)=>`<button type="button" data-a="${j}" class="${d?(j===a.i?'hit':'dim'):S.no.includes(j)?'no dim':''} ${!S.a&&!d?'hint':''}" ${d?'disabled':''}>${x.replace('/','<u>/</u>')}</button>`).join('')}</div>
+     <div class="shop ${d?'open':''} ${d&&!a.real?'fall':''}" style="--wall:${a.wall};--door:${a.door}"><i class="win" style="left:18px"></i><i class="win" style="right:18px"></i>${a.real?'':'<div class="sign old">Rävens lya</div>'}<div class="sign">${a.n}</div><div class="door">${d?(a.real?horse:fox('sly')):''}<div class="leaf"></div></div></div>`;
+    if(d&&move!=='again'){a.real?snd.ok():(snd.crash(),snd.ok())}
+    $('card').innerHTML=d?`<h2 tabindex="-1" id="h">${a.h}</h2><p>${a.f.replace(/[\w-]+\.(com|se)/g,'<span style="white-space:nowrap">$&</span>')}</p><button class="go" type="button" data-m>${S.a===A.length-1?'Hämta kylskåpslappen':'Nästa skylt'}</button>`
+     :`<h2 tabindex="-1" id="h">Vem bor bakom skylten?</h2>${S.no.length?`<p class="say">Inte den. Börja vid det första <span style="color:var(--red)">/</span> och ta biten precis före.</p>`:`<p>Leta upp det första snedstrecket <b style="color:var(--red)">/</b> och tryck på biten <b>precis före</b>. Den avgör vart du kommer.</p>`}`;
+  }
+  if(move){
+    window.scrollTo(0,0);
+    if(S.ph!=='paus'&&S.ph!=='end'&&S.ph!=='start')f=$('h');
+    if(g&&!$('card').hidden){$('card').classList.remove('slide');void $('card').offsetWidth;$('card').classList.add('slide');
+      if(S.ph==='out'||S.done&&S.ph==='addr'){glid=1;setTimeout(()=>{if(k!==tk)return;const c=$('cw').getBoundingClientRect();if(c.bottom>innerHeight)window.scrollTo({top:scrollY+Math.min(c.top-innerHeight*.12,Math.max(c.top-innerHeight*.36,c.bottom+20-innerHeight)),behavior:still?'auto':'smooth'});setTimeout(()=>{if(k===tk){glid=0;more()}},700)},still?0:S.done?1500:1100)}}
+    f&&f.focus({preventScroll:true});
+  }
+  more();
+}
+// Visa vägen ner när valen ligger utanför skärmen
+const kvar=()=>$('ph').getBoundingClientRect().bottom-(innerHeight-96);
+function more(){const c=$('card'),on=!glid&&!$('game').hidden&&!c.hidden&&c.getBoundingClientRect().top>innerHeight-110;$('more').hidden=!on;if(on)$('mtxt').textContent=S.ph!=='read'?'Läs vidare':kvar()>6?'Läs mer':'Vad gör du?'}
+addEventListener('scroll',more,{passive:true});addEventListener('resize',more);
+$('more').onclick=()=>{const b=still?'auto':'smooth',q=kvar();S.ph==='read'&&q>6?window.scrollBy({top:Math.min(q,innerHeight*.6),behavior:b}):$('card').scrollIntoView({behavior:b,block:'start'})};
+
+const note=(first,ok)=>{const l=S.log[S.i]=S.log[S.i]||{first,sec:Math.round((Date.now()-t0)/1000),wrong:0};if(ok)l.done=1;else if(!l.done||typeof TR[S.tr].q[S.i]!=='number')l.wrong++};
+const logg=()=>TR[S.tr].q.map((q,j)=>{const l=S.log[j],n=q==='addr'?'Adresserna':q==='hant'?H.kort:R[q].kort;if(typeof q!=='number')return `<b>${n}:</b> ${l?l.wrong:0} feltryck.`;return l?`<b>${n}:</b> ${l.sec} ${l.sec===1?'sekund':'sekunder'} till första valet. Valde ”${l.first}”. ${l.wrong?`Fel ${l.wrong} ${l.wrong===1?'gång':'gånger'}.`:'Rätt direkt.'}`:`<b>${n}:</b> ingen uppgift`});
+const fresh=i=>{S.i=i;const q=TR[S.tr].q[i];S.ph=i>=N?'end':typeof q==='number'?'lock':q;S.hd=[];S.hn=0;S.o=-1;S.tried=[];S.a=0;S.done=0;S.no=[];t0=0};
+const begin=t=>{snd.wake();S.tr=t;N=TR[t].q.length;S.rw=0;S.log=[];fresh(0);draw(1)};
+$('val').onclick=e=>{const b=e.target.closest('button');b&&begin(+b.dataset.tr)};
+$('vidare').onclick=()=>begin(S.tr+1);$('again').onclick=()=>{S.i=-1;S.ph='start';draw(1);$('val').querySelector('button').focus({preventScroll:true})};
+$('next').onclick=()=>{if(performance.now()-T<400)return;fresh(S.i+1);draw(1)};
+$('game').onclick=ev=>{
+  const b=ev.target.closest('button');if(!b||b.id==='more'||performance.now()-T<400)return;const d=b.dataset;snd.wake();
+  if('open'in d){snd.svar();S.c0=Date.now();S.c1=0;S.ph='read';draw(1);const r=R[TR[S.tr].q[S.i]];if(r.kind==='ring')tala(r.msg,r.ung)}
+  else if('hor'in d){const r=R[TR[S.tr].q[S.i]];tala(r.msg,r.ung)}
+  else if('o'in d&&S.ph==='read'){S.o=+d.o;const x=R[TR[S.tr].q[S.i]].opts[S.o];if(x.ok)S.c1=Date.now();note(x.l,x.ok);if(!x.ok&&!S.tried.includes(S.o))S.tried.push(S.o);S.ph=x.ok?'out':'wait';draw(1)}
+  else if('b'in d){S.rw++;S.ph='rew';draw(1)}
+  else if('c'in d){S.o=-1;S.ph='read';S.c0=Date.now();S.c1=0;draw(1)}
+  else if('n'in d){S.ph='paus';draw(1)}
+  else if('a'in d){const j=+d.a,ok=j===A[S.a].i;note('',ok);if(ok){S.done=1;draw(1)}else{if(!S.no.includes(j))S.no.push(j);snd.bad();draw('again');}}
+  else if('h'in d){const j=+d.h,n=S.hd.length,ok=n>1||j===n;note(H.s[j].l,ok);if(ok){S.hd.push(j);S.hn=0;S.done=S.hd.length===H.s.length?1:0;draw(1)}else{S.hn=1;snd.bad();draw('again')}}
+  else if('m'in d){if(S.a===A.length-1)fresh(N);else{S.a++;S.done=0;S.no=[]}draw(1)}
+};
+const copy=(b,t)=>{const was=b.textContent,say=x=>{b.textContent=x;setTimeout(()=>b.textContent=was,2500)};try{navigator.clipboard.writeText(t).then(()=>say('Kopierat'),()=>say('Gick inte att kopiera'))}catch{say('Gick inte att kopiera')}};
+$('copy').onclick=e=>copy(e.currentTarget,'Innan jag trycker\n1. Hade jag väntat mig det här?\n2. Stressar de mig?\n3. Vill de ha pengar, kod eller inloggning?\n\nOsäker? Rör inte länken. Gå in där du brukar, eller ring numret du redan har.\n\nRinger någon? Lägg på. Logga aldrig in med BankID och lämna aldrig koder när någon ringer upp dig. Ring sedan själv.\n\nHar det redan hänt? Ring banken direkt och spärra kort och BankID. Polisanmäl på 114 14. Pågår det just nu: 112.\n\nBankens telefonnummer: ____________________');
+$('clog').onclick=e=>copy(e.currentTarget,'Luren, träff '+S.tr+'\n'+logg().map(x=>'- '+x.replace(/<.+?>/g,'')).join('\n')+`\nSpolade tillbaka: ${S.rw}`);
+const Z=[1,1.16,1.32],L=['Större text','Ännu större','Vanlig text'];let z=0;try{z=+localStorage.getItem('luren-text')||0}catch{}
+const size=()=>{z=Z[z]?z:0;document.documentElement.style.setProperty('--z',Z[z]);$('size').textContent=L[z];more()};
+$('size').onclick=()=>{z=(z+1)%3;size();try{localStorage.setItem('luren-text',z)}catch{}};
+const ljud=()=>{document.body.classList.toggle('tyst',!!mute);$('snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="${mute?'M16 9l6 6M22 9l-6 6':'M16 9q3 3 0 6M19 6q6 6 0 12'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${mute?'Ljud av':'Ljud på'}`};ljud();
+$('snd').onclick=()=>{mute=mute?0:1;ljud();if(mute)tyst();snd.wake();if(!mute)tone(1175,0,.5);try{localStorage.setItem('luren-tyst',mute)}catch{}};
+$('hero').innerHTML=fox('sly');
+const start=d=>{if(d&&d.S)S=Object.assign(S,d.S);if(S.ph==='wait')S.ph='out';if(S.ph==='rew'){S.ph='read';S.o=-1}size();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
