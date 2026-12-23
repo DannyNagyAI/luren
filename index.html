@@ -160,7 +160,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-hig
 .app{display:flex;align-items:center;gap:.7rem;padding:.35rem 1.1rem .7rem;border-bottom:2px solid var(--soft);line-height:1.2}
 .app svg{width:44px;height:44px;flex:none}.app b{display:block;font-size:1.1875rem}.app span{font-size:1rem;overflow-wrap:anywhere}
 .msg{padding:1rem 1rem 1.3rem;display:grid;gap:.75rem;align-content:start;flex:1}
-.msg h3{font-size:1.3125rem;line-height:1.2}
+.msg .rub{font-weight:700;font-size:1.3125rem;line-height:1.2}
 .chat{align-content:end;max-height:340px;overflow:hidden}
 .bub{background:var(--soft);border-radius:6px 22px 22px 22px;padding:.75rem 1rem;line-height:1.38;justify-self:start;max-width:95%;overflow-wrap:anywhere}
 .bub.me{background:#1f5fd0;color:#fff;border-radius:22px 6px 22px 22px;justify-self:end}
@@ -463,10 +463,10 @@ function screen(r,o){
   if(p==='lock')return bar(r.t)+`<b class="big">${r.t}</b><button type="button" class="note" data-open><b>${r.from}</b><span>${r.subj||fmt(r.msg).replace(/<.+?>/g,'')}</span></button>`;
   const ring=r.kind==='ring',slut=ring&&o&&o.ok,head=ring?`<div class="who"><b>${r.from}</b><p>${slut?`Samtalet är slut ${mmss(tid())}`:`<span id="tmr">${mmss(tid())}</span><span class="vag" aria-hidden="true">${'<i></i>'.repeat(9)}</span>`}</p></div>`:`<div class="app">${av[r.kind]}<div><b>${r.from}</b><span>${r.sub}</span></div></div>`;
   const knp=ring&&p==='read'?`<div class="knp"><button type="button" class="hor" data-hor><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 9q3 3 0 6M19 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>Hör igen</button><button type="button" class="rod" data-o="${r.opts.findIndex(x=>x.l.startsWith('Lägger på'))}"><i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26c8-12 28-12 36 0l-4 6-9-3v-5c-4-1-6-1-10 0v5l-9 3z" fill="currentColor"/></svg></i>Lägg på</button></div>`:'';
-  const full=m=>r.subj?`<h3>${r.subj}</h3><p>${fmt(r.msg,m)}</p>`:`<p class="bub">${fmt(r.msg,m,p==='read')}</p>`;
+  const full=m=>r.subj?`<p class="rub">${r.subj}</p><p>${fmt(r.msg,m)}</p>`:`<p class="bub">${fmt(r.msg,m,p==='read')}</p>`;
   if(!o||o.ok)return bar(r.t)+head+`<div class="msg">${full(o&&o.ok)}</div>`+knp;
   const bank=o.cost?`<div class="bank"><span>Ditt konto</span><b id="bal">${kr(p==='wait'?SALDO:SALDO-o.cost)}</b></div>`:'';
-  if(o.pay)return bar(p==='wait'?r.t:late)+`<div class="msg"><p class="url">porto-kvickt.com</p><h3 class="org">Betala 19&nbsp;kr</h3><p class="field org"><span>Kortnummer</span><b>••••••••</b></p><p class="field org"><span>Kod på baksidan</span><b>•••</b></p>${p==='wait'?'':'<p class="bub new"><b>Meddelande från din bank</b><br>Köp 8&nbsp;400&nbsp;kr. Butik: okänd.</p>'}</div>${bank}`;
+  if(o.pay)return bar(p==='wait'?r.t:late)+`<div class="msg"><p class="url">porto-kvickt.com</p><p class="rub org">Betala 19&nbsp;kr</p><p class="field org"><span>Kortnummer</span><b>••••••••</b></p><p class="field org"><span>Kod på baksidan</span><b>•••</b></p>${p==='wait'?'':'<p class="bub new"><b>Meddelande från din bank</b><br>Köp 8&nbsp;400&nbsp;kr. Butik: okänd.</p>'}</div>${bank}`;
   if(o.del)return p==='wait'?bar(r.t)+'<div class="msg gone">Raderat</div>':bar(late)+head+`<div class="msg chat">${bubs(o.scr,'new')}</div>`;
   const me=o.scr.slice(0,1),re=o.scr.slice(1);
   return bar(p==='wait'?r.t:late)+head+`<div class="msg chat">${r.subj?'':`<p class="bub org">${fmt(r.msg)}</p>`}${bubs(me,p==='wait'?'new':'')}${p==='wait'?'<p class="bub dots"><i></i><i></i><i></i></p>':bubs(re,'new')}</div>${bank}`;
