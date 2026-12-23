@@ -9,11 +9,21 @@
 <meta property="og:title" content="Luren – öva på att inte bli lurad">
 <meta property="og:description" content="Öva på bluffar i lugn och ro: sms och mejl, när det ringer och vad du gör om det redan har hänt. Inget är på riktigt, och blir det fel spolar vi tillbaka.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://luren-gamma.vercel.app/">
+<meta property="og:image" content="https://luren-gamma.vercel.app/delning.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Luren: öva på att inte bli lurad. En räv med headset ringer till en mobil på ett köksbord.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://luren-gamma.vercel.app/">
 <meta property="og:locale" content="sv_SE">
 <meta name="theme-color" content="#1f4a90">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='22' fill='%231f4a90'/%3E%3Cpath d='M14 12l5-1 3 7-3 2c1 4 3 6 6 7l2-3 7 3-1 5c-11 3-22-9-19-20z' fill='%23ffd23f'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&family=Caprasimo&display=swap">
+<link rel="preload" href="typsnitt/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="typsnitt/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(typsnitt/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Caprasimo;src:url(typsnitt/caprasimo.woff2) format("woff2");font-display:swap}
 /* Köksbordet uppifrån i fönsterljus. En sak i taget, stort och lugnt. Räven får allt bus. */
 :root{color-scheme:light dark;--cloth:light-dark(#1f4a90,#142c54);--check:light-dark(#ffffff17,#ffffff0e);--sun:light-dark(#ffffff12,#9fc0ff08);--card:light-dark(#ffffff,#0f1e3a);--ink:light-dark(#14213d,#f1f5ff);--soft:light-dark(#e9f0fb,#1c3157);--line:light-dark(#14213d,#8fa9d8);--red:light-dark(#b8152a,#ff8c96);--yolk:#ffd23f;--shade:#071b3f66;--z:1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -25,6 +35,7 @@ h1,h2,.sew{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;li
 p,h3{margin:0}h2{outline:0}
 button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:4px solid var(--yolk);outline-offset:3px;box-shadow:0 0 0 3px #0c1222}
+[tabindex="-1"]:focus-visible{outline:0;box-shadow:none}
 .go{background:var(--yolk);color:#14213d;border:0;border-radius:16px;padding:.85rem 1.5rem;font-weight:800;font-size:1.375rem;line-height:1.2;box-shadow:0 6px 0 #b98d00;transition:transform .08s,box-shadow .08s}
 .go:active{transform:translateY(5px);box-shadow:0 1px 0 #b98d00}
 .plain{background:none;border:2px solid var(--line);border-radius:16px;padding:.6rem 1.1rem;font-weight:600;line-height:1.25}
@@ -233,6 +244,7 @@ mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-deco
 .rule{background:var(--soft);border-radius:16px;padding:.8rem 1rem;font-size:1.125rem;line-height:1.4}
 </style>
 <section id="game" hidden>
+  <h1 class="vh">Luren</h1>
   <p id="laget"></p>
   <div class="stage" id="stage"><div class="phone" id="ph"><div class="screen" id="scr"></div></div></div>
   <div id="cw"><div id="dom"></div><div id="who"></div><div class="card" id="card"></div></div>
@@ -252,6 +264,7 @@ mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-deco
 .sew span{display:inline-block;animation:word .3s both}@keyframes word{from{opacity:0;transform:translateY(8px)}}
 </style>
 <section id="paus" hidden>
+  <h1 class="vh">Luren</h1>
   <svg class="mug" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#dfe9f7"/><circle cx="100" cy="100" r="72" fill="#f4f8ff"/><rect x="8" y="84" width="56" height="32" rx="16" fill="#f0bd1c"/><circle cx="108" cy="100" r="62" fill="#ffd23f"/><path d="M108 38a62 62 0 0 1 0 124z" fill="#f0bd1c"/><circle cx="108" cy="100" r="53" fill="#fff6d6"/><circle id="big" cx="108" cy="100" r="50" fill="#5b3217"/><path d="M82 86a30 30 0 0 1 24-16" fill="none" stroke="#95603a" stroke-width="6" stroke-linecap="round"/></svg>
   <h2 tabindex="-1" id="ph2">Kaffepaus</h2>
   <p class="sew" id="sew"></p>
@@ -361,7 +374,7 @@ const R=[
  {l:'Skriver upp tiden',ok:1,h:'Den här var äkta',p:'Du väntade dig den, ingen stressar dig och det finns ingen länk. Då får det plinga. Räven hade inget med den att göra.'},
  {l:'Ringer och kollar',ok:1,h:'Det är extra säkert',p:'Den var äkta. Men att ringa numret i kallelsen är aldrig fel. Ingen blir sur för det.'}],
  c:[['Ja, du bokade själv',0],['Nej',0],['Nej',0]],sew:'Allt som plingar är inte bluff. Ibland är det bara tisdag.'},
-{kort:'Samtalet från banken',t:'11.20',kind:'ring',from:'Nordviksbanken',sub:'Samtal pågår',
+{kort:'Samtalet från banken',t:'11.20',kind:'ring',ljud:'bank',from:'Nordviksbanken',sub:'Samtal pågår',
  laget:'Du vattnar blommorna. Telefonen ringer, och det står Nordviksbanken på skärmen.',
  msg:'Hej, jag ringer från bankens säkerhets­avdelning! Någon tar pengar från ditt konto [[just nu]]. Jag kan stoppa det, men då måste du [[logga in med BankID]] medan vi pratar. Lägg inte på!',
  opts:[
@@ -369,7 +382,7 @@ const R=[
  {l:'Frågar om det verkligen är banken',f:'Jag har till och med headset!',h:'Räven har svar på allt',p:'En bluffare kan veta vad du heter och var du bor. Namnet på skärmen går också att fejka. Du behöver inte vara artig. Lägg på.',scr:[['me','Är det verkligen banken?'],['','Javisst! Jag har både ditt namn och din adress framför mig. Men skynda dig, pengarna försvinner!']]},
  {l:'Lägger på och ringer banken själv',ok:1,f:'Hallå? Attans!',h:'Där blev det tyst i luren',p:'Leta upp bankens nummer själv och ring dit. Har det hänt något på riktigt kan de hjälpa dig då.'}],
  c:[['Nej',0],['Ja, just nu',1],['Ja, en inloggning',1]],sew:'Ärligt folk tål att man lägger på.'},
-{kort:'Rösten',t:'15.45',kind:'ring',ung:1,from:'Okänt nummer',sub:'Samtal pågår',
+{kort:'Rösten',t:'15.45',kind:'ring',ljud:'rosten',ung:1,from:'Okänt nummer',sub:'Samtal pågår',
  laget:'Det ringer igen. Rösten låter precis som ditt barnbarn.',
  msg:'Hej, det är jag! Jag har krockat med bilen och det är [[jättebråttom]]. Bärgaren vill ha [[8 000 kr]] direkt. Snälla, hjälp mig! Och säg inget till mamma och pappa.',
  opts:[
@@ -377,7 +390,7 @@ const R=[
  {l:'Frågar efter familjens kodord',ok:1,say:'Öh … är det … lösenord?',f:'Öh … är det ”lösenord”?',h:'Räven kunde inte kodordet',p:'Kom överens om ett hemligt ord i familjen redan i kväll. Säg det när ni ses, och skriv det inte i sms eller mejl.'},
  {l:'Lägger på och ringer upp barnbarnet',ok:1,f:'Där sprack min plan!',h:'Barnbarnet svarade. Bilen är hel.',p:'Ring numret du redan har, även om rösten låter rätt. Svarar ingen ringer du någon annan i familjen.'}],
  c:[['Nej',0],['Ja, jättebråttom',1],['Ja, 8 000 kr',1]],sew:'Ett hemligt ord i familjen slår tusen lösenord.'},
-{kort:'Pengarna tillbaka',t:'10.05',kind:'ring',from:'Återbetalnings­hjälpen',sub:'Samtal pågår',
+{kort:'Pengarna tillbaka',t:'10.05',kind:'ring',ljud:'pengar',from:'Återbetalnings­hjälpen',sub:'Samtal pågår',
  laget:'Det har gått en vecka sedan räven lurade dig. Nu ringer telefonen igen.',
  msg:'Hej! Vi såg att du har blivit lurad, så tråkigt. Vi kan få tillbaka varenda krona åt dig. Betala bara [[1 500 kr i avgift]] [[i dag]], så sätter vi i gång.',
  opts:[
@@ -422,11 +435,16 @@ const snd={wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext
  svar(){try{signal?.disconnect();navigator.vibrate?.(0)}catch{}signal=null},
  ok(){[523,659,784,1047].forEach((f,k)=>tone(f,k*.09,.6,.11,'triangle'))},bad(){tone(330,0,.3,.12,'triangle');tone(247,.2,.6,.12,'triangle')},
  tick(){tone(900,0,.04,.05,'square')},tape(){tone(300,0,1,.07,'sawtooth',2400);tone(180,0,1,.05,'square',1500)},crash(){tone(180,.45,.18,.2,'triangle',70);tone(1400,.45,.1,.04,'square',400)},sew(){for(let k=0;k<12;k++)tone(620+(k%3)*40,.35+k*.17,.03,.025,'triangle')},sip(){tone(420,.5,.5,.05,'sine',760)}};
-// Rösten i luren: mobilens egen svenska röst. Saknas den visas bara texten.
-const tal=window.speechSynthesis,sv=()=>tal?tal.getVoices().filter(v=>/^sv/i.test(v.lang)):[],kan=()=>!!tal&&(!tal.getVoices().length||sv().length>0);let rk=0;
+// Rösten i luren: inspelad. Går den inte att spela tar mobilens egen svenska röst över, och texten syns alltid.
+const spelare=new Audio();
+const tal=window.speechSynthesis,sv=()=>tal?tal.getVoices().filter(v=>/^sv/i.test(v.lang)):[],kan=()=>!!tal&&(!tal.getVoices().length||sv().length>0),fil=n=>`ljud/${n}.mp3`,hamta=r=>r.ljud&&['','-0','-1'].forEach(x=>fetch(fil(r.ljud+x)).catch(()=>{}));let rk=0;
 if(tal)tal.getVoices();
-const tyst=()=>{rk++;$('scr').classList.remove('pratar');try{if(tal&&(tal.speaking||tal.pending))tal.cancel()}catch{}};
-const tala=(t,ung)=>{tyst();if(mute||!kan())return;try{
+const tyst=()=>{rk++;$('scr').classList.remove('pratar');spelare.pause();try{if(tal&&(tal.speaking||tal.pending))tal.cancel()}catch{}};
+const tala=(t,ung,namn)=>{tyst();if(mute)return;const m=rk,vag=on=>m===rk&&$('scr').classList.toggle('pratar',on),reserv=()=>{if(m===rk){rk++;las(t,ung)}};
+  spelare.onplaying=()=>vag(true);spelare.onended=()=>vag(false);spelare.onerror=reserv;spelare.src=fil(namn);
+  // Avbruten uppspelning (AbortError) är någon som lade på, inget fel
+  spelare.play().catch(e=>e.name!=='AbortError'&&reserv())};
+const las=(t,ung)=>{if(mute||!kan())return;try{
   const u=new SpeechSynthesisUtterance(t.replace(/\[\[|\]\]|[\u00ad”]/g,'').replace(/(\d) (\d{3})/g,'$1$2').replace(/ kr\b/g,' kronor').replace(/BankID/g,'bank-id')),v=sv(),m=rk,vag=on=>m===rk&&$('scr').classList.toggle('pratar',on);
   u.lang='sv-SE';if(v.length)u.voice=v.find(x=>/premium|enhanced|natural|förbättrad/i.test(x.name))||v[0];u.rate=ung?1.1:1.03;u.pitch=ung?1.4:.85;
   u.onstart=()=>vag(true);u.onend=u.onerror=()=>vag(false);tal.speak(u)}catch{}};
@@ -444,7 +462,7 @@ function screen(r,o){
   if(p==='lock'&&r.kind==='ring')return bar(r.t)+`<div class="inc"><b>${r.from}</b><span>ringer</span><button type="button" data-open aria-label="Svara"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 8l7-1 4 9-4 3c2 6 4 8 9 10l3-4 9 4-1 7C21 40 6 23 10 8z" fill="currentColor"/></svg></button><em aria-hidden="true">Svara</em></div>`;
   if(p==='lock')return bar(r.t)+`<b class="big">${r.t}</b><button type="button" class="note" data-open><b>${r.from}</b><span>${r.subj||fmt(r.msg).replace(/<.+?>/g,'')}</span></button>`;
   const ring=r.kind==='ring',slut=ring&&o&&o.ok,head=ring?`<div class="who"><b>${r.from}</b><p>${slut?`Samtalet är slut ${mmss(tid())}`:`<span id="tmr">${mmss(tid())}</span><span class="vag" aria-hidden="true">${'<i></i>'.repeat(9)}</span>`}</p></div>`:`<div class="app">${av[r.kind]}<div><b>${r.from}</b><span>${r.sub}</span></div></div>`;
-  const knp=ring&&p==='read'?`<div class="knp">${kan()?`<button type="button" class="hor" data-hor><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 9q3 3 0 6M19 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>Hör igen</button>`:''}<button type="button" class="rod" data-o="${r.opts.findIndex(x=>x.l.startsWith('Lägger på'))}"><i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26c8-12 28-12 36 0l-4 6-9-3v-5c-4-1-6-1-10 0v5l-9 3z" fill="currentColor"/></svg></i>Lägg på</button></div>`:'';
+  const knp=ring&&p==='read'?`<div class="knp"><button type="button" class="hor" data-hor><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="M16 9q3 3 0 6M19 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>Hör igen</button><button type="button" class="rod" data-o="${r.opts.findIndex(x=>x.l.startsWith('Lägger på'))}"><i><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 26c8-12 28-12 36 0l-4 6-9-3v-5c-4-1-6-1-10 0v5l-9 3z" fill="currentColor"/></svg></i>Lägg på</button></div>`:'';
   const full=m=>r.subj?`<h3>${r.subj}</h3><p>${fmt(r.msg,m)}</p>`:`<p class="bub">${fmt(r.msg,m,p==='read')}</p>`;
   if(!o||o.ok)return bar(r.t)+head+`<div class="msg">${full(o&&o.ok)}</div>`+knp;
   const bank=o.cost?`<div class="bank"><span>Ditt konto</span><b id="bal">${kr(p==='wait'?SALDO:SALDO-o.cost)}</b></div>`:'';
@@ -483,7 +501,7 @@ function draw(move){
     const p=S.ph;
     $('laget').hidden=p==='lock'||(p!=='read'&&!!(o&&o.f));$('laget').textContent=r.laget;
     $('scr').innerHTML=screen(r,o);$('card').hidden=false;if(r.kind==='ring'&&p!=='lock')$('scr').classList.add('tel');if(p!=='read')tyst();
-    if(p==='lock'){$('scr').classList.add('lock');$('stage').classList.add('ring');r.kind==='ring'?snd.ring():snd.pling();
+    if(p==='lock'){$('scr').classList.add('lock');$('stage').classList.add('ring');r.kind==='ring'?(snd.ring(),hamta(r)):snd.pling();
       $('card').innerHTML=`<h2 tabindex="-1" id="h">${r.laget}</h2>${S.i?'':'<p>Mobilen här är på låtsas, så tryck utan att vara orolig.</p>'}<button class="go" type="button" data-open>${r.kind==='ring'?'Svara':'Läs meddelandet'}</button>`}
     else if(p==='read'){t0=t0||Date.now();if(move)$('scr').classList.add('oppna');
       $('card').innerHTML=`<h2 tabindex="-1" id="h">Vad gör du?</h2><div class="opts">${r.opts.map((x,j)=>`<button type="button" data-o="${j}" class="${S.tried.includes(j)?'was':''}">${nb(x.l)}${S.tried.includes(j)?'<small>Den har du testat</small>':''}</button>`).join('')}</div><p class="calm">Ta den tid du behöver.</p>`}
@@ -494,7 +512,7 @@ function draw(move){
       if(o.f){$('who').innerHTML=peek(o.ok?'sad':'glad',o.f);$('cw').className='perch'}
       const ring=r.kind==='ring',sv=ring&&(o.say||!o.ok&&o.scr[1][1]);
       o.ok?snd.ok():snd.bad();
-      if(sv)setTimeout(()=>k===tk&&tala(sv,r.ung),o.ok?1200:700);
+      if(sv)setTimeout(()=>k===tk&&tala(sv,r.ung,r.ljud+'-'+r.opts.indexOf(o)),o.ok?1200:700);
       $('card').innerHTML=`<h2 tabindex="-1" id="h">${nb(o.h)}</h2><p>${nb(o.p)}</p>`+(o.ok?`<p class="sa">${r.c[1][1]?'Så avslöjar du bluffen:':'Därför kunde du lita på den:'}</p><dl class="q3">${Q.map((q,j)=>`<div>${ic[j]}<dt>${q}</dt><dd>${r.c[j][1]?`<mark>${nb(r.c[j][0])}</mark>`:nb(r.c[j][0])}</dd></div>`).join('')}</dl><div class="btns"><button class="go" type="button" data-n>Ta en kaffepaus</button>${r.opts.some((x,j)=>!x.ok&&!S.tried.includes(j))?'<button class="plain" type="button" data-c>Nyfiken? Testa ett annat val</button>':''}</div>`:`<button class="go" type="button" data-b>Spola tillbaka</button>`);dom(o.ok,o.ok?'Bra val!':'Prova igen',o.ok&&nb(o.l))}
     else if(p==='rew'){$('card').hidden=true;$('scr').classList.add('tape');
       $('scr').insertAdjacentHTML('beforeend','<div class="tapelbl"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#fff"/><path d="M56 34v52L16 60zM98 34v52L58 60z" fill="#14213d"/></svg></div>');snd.tape();
@@ -547,8 +565,8 @@ $('vidare').onclick=()=>begin(S.tr+1);$('again').onclick=hem;
 $('next').onclick=()=>{if(performance.now()-T<400)return;fresh(S.i+1);draw(1)};
 $('game').onclick=ev=>{
   const b=ev.target.closest('button');if(!b||b.id==='more'||performance.now()-T<400)return;const d=b.dataset;snd.wake();
-  if('open'in d){snd.svar();S.c0=Date.now();S.c1=0;S.ph='read';draw(1);const r=R[TR[S.tr].q[S.i]];if(r.kind==='ring')tala(r.msg,r.ung)}
-  else if('hor'in d){const r=R[TR[S.tr].q[S.i]];tala(r.msg,r.ung)}
+  if('open'in d){snd.svar();S.c0=Date.now();S.c1=0;S.ph='read';draw(1);const r=R[TR[S.tr].q[S.i]];if(r.kind==='ring')tala(r.msg,r.ung,r.ljud)}
+  else if('hor'in d){const r=R[TR[S.tr].q[S.i]];tala(r.msg,r.ung,r.ljud)}
   else if('o'in d&&S.ph==='read'){S.o=+d.o;const x=R[TR[S.tr].q[S.i]].opts[S.o];if(x.ok)S.c1=Date.now();note(x.l,x.ok);if(!x.ok&&!S.tried.includes(S.o))S.tried.push(S.o);S.ph=x.ok?'out':'wait';draw(1)}
   else if('b'in d){S.rw++;S.ph='rew';draw(1)}
   else if('c'in d){S.o=-1;S.ph='read';S.c0=Date.now();S.c1=0;draw(1)}

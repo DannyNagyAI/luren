@@ -14,11 +14,11 @@ Inget är på riktigt. Alla avsändare, adresser och händelser är påhittade. 
 
 Varje träff slutar med en kylskåpslapp, samtalsfrågor och en logg under "För dig som håller i kursen". Loggen stannar i webbläsaren och skickas ingenstans.
 
-Samtalen läses upp med enhetens egen svenska röst. Saknas en sådan visas bara texten.
+Rösterna i samtalen är inspelade med AI-röster från ElevenLabs. Går ljudet inte att spela läser enhetens egen svenska röst i stället, och texten visas alltid.
 
 ## Teknik
 
-En enda fil, `index.html`, utan byggsteg. Öppna den i en webbläsare.
+Allt ligger i `index.html`, utan byggsteg. Bredvid ligger rösterna i `ljud/`, typsnitten i `typsnitt/` (SIL Open Font License) och delningsbilden `delning.png`. Inget hämtas från andra webbplatser.
 
 Råden bygger på polisens och bankernas egna råd: [polisen.se](https://polisen.se) och [svårlurad.se](https://svarlurad.se).
 
