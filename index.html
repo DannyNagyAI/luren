@@ -35,11 +35,13 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-hig
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:.5rem;padding:.6rem max(14px,4vw);color:#fff;max-width:1180px;margin:auto}
+.top{display:flex;align-items:center;gap:.5rem;padding:.6rem max(14px,4vw);color:#fff;max-width:1120px;margin:auto}
 .top svg{width:48px;height:48px;flex:none;filter:drop-shadow(3px 4px 0 var(--shade))}
 .top p{font-weight:800;margin-right:auto;line-height:1.1;font-size:19px;white-space:nowrap}
-.top button{background:#0a1a38;color:#fff;border:0;border-radius:14px;padding:4px 12px;font-weight:600;font-size:17px;line-height:1.1;min-height:50px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.top button{background:#143468;color:#fff;border:0;border-radius:14px;padding:4px 12px;font-weight:600;font-size:17px;line-height:1.1;min-height:50px;display:flex;align-items:center;gap:7px;white-space:nowrap}
 .top button svg{width:22px;height:22px;filter:none}@media(max-width:379px){.top>svg{display:none}}
+.fr .top button{background:#14213d}
+.pips{display:flex;gap:4px;margin-top:6px}.pips i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffffb0}.pips .k{background:#fff;box-shadow:none}.pips .nu{width:20px;border-radius:6px;background:var(--yolk);box-shadow:none}
 #sip,#big{transition:r 1.2s .5s ease-in-out}
 </style>
 <header class="top">
@@ -51,15 +53,20 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-hig
 
 <main>
 <style>
-#start{max-width:1180px;margin:auto;padding:clamp(4px,2vw,32px) max(18px,4vw) 0;display:grid;gap:.4rem;color:#fff;overflow:clip}
+#start{max-width:1120px;margin:auto;padding:clamp(4px,2vw,32px) max(18px,4vw) 0;display:grid;gap:.4rem;color:#fff;overflow:clip}
 #start h1{font-size:clamp(4.6rem,20vw,9rem);line-height:.88}
 #start .lead{font-size:1.4375rem;line-height:1.35;margin:.9rem 0 1.2rem;max-width:25ch;text-wrap:pretty}
 #start .val{display:grid;gap:.85rem;max-width:25rem}
 #start .val button{display:block;width:100%;text-align:left;font-size:1.4375rem;font-weight:800;line-height:1.2;padding:.85rem 1.3rem;border:0;border-radius:16px}
 #start .val small{display:block;font-size:1.0625rem;font-weight:600;margin-top:.15rem}
 #start .val .alt{background:#0a1a38;color:#fff;box-shadow:0 6px 0 #050d1f;transition:transform .08s,box-shadow .08s}#start .val .alt:active{transform:translateY(5px);box-shadow:0 1px 0 #050d1f}
+#start .lead{font-weight:800;font-size:1.625rem;margin-bottom:0!important}#start .hur{font-size:1.25rem;line-height:1.4;max-width:34ch;margin:.5rem 0 1.3rem;text-wrap:pretty}@media(max-width:819px){#start .hur{margin-bottom:0}}
 #start .fine{margin-top:1.1rem;font-size:1.125rem;max-width:36ch}
-.table{position:relative;min-height:470px;padding-top:108px}
+#start .val{position:relative;isolation:isolate}#start .val button{position:relative;z-index:1;scroll-margin-top:120px}
+#start .val button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 .8rem}#start .val small{grid-column:1}#start .val svg.klar{grid-column:2;grid-row:1/3;width:40px;height:40px}
+#start .om{color:#fff;background:none;border:0;padding:0;min-height:48px;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:1.125rem}
+.table{position:relative;min-height:170px}
+@media(max-width:819px){#start h1{font-size:clamp(4.6rem,24vw,8rem)}#start .lead{margin:.6rem 0 0}#start .val{margin-top:122px}.table .stage{display:none}.table .cup{top:14px;right:-64px}.table .bun{left:-60px;top:34px;bottom:auto}}
 .table .stage{width:min(290px,74%);margin:0 auto;transform:rotate(-4deg)}
 .prop{position:absolute;filter:drop-shadow(7px 11px 0 var(--shade))}
 .cup{width:190px;right:-78px;top:120px}.bun{width:170px;left:-72px;bottom:20px}.gls{display:none}
@@ -72,7 +79,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-hig
 .bar::after{content:"";position:absolute;left:50%;top:.6rem;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:#05080f}
 .bar i{width:28px;height:14px;border:2px solid;border-radius:4px;padding:1px}.bar i::before{content:"";display:block;width:70%;height:100%;background:currentColor;border-radius:1px}
 .lock{color:#fff;background:linear-gradient(172deg,transparent 66%,#1d5b63 66.4%),linear-gradient(189deg,transparent 60%,#2f8076 60.4%),radial-gradient(circle at 76% 60%,#ffe08a 0 38px,transparent 39px),linear-gradient(#d9773a,#cf4f62 62%,#a63f68)}
-.lock .big{display:block;text-align:center;font-size:min(4.6rem,21vw);line-height:1;font-weight:600;margin:1.1rem 0 1.2rem;font-variant-numeric:tabular-nums}
+.lock .big{display:block;text-align:center;font:400 min(5.2rem,23vw)/1 Caprasimo,"Cooper Black",Georgia,serif;margin:1.3rem 0 1.5rem}
 .note{display:block;width:calc(100% - 22px);text-align:left;background:#fff;color:#14213d;border:0;border-radius:20px;margin:0 11px 1.6rem;padding:.8rem 1rem .95rem;line-height:1.32;font-size:1.125rem;box-shadow:0 5px 0 #0000003a}
 .note b{display:block}.note span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ring .phone{animation:ring .5s .25s 2 both}.ring .note{animation:pling .6s .25s both}
@@ -90,32 +97,42 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:56px;-webkit-tap-hig
 .sad .el{transform:rotate(-34deg) scaleY(.82)}.sad .er{transform:rotate(34deg) scaleY(.82)}
 .glad{animation:giggle .34s .6s 4}
 @keyframes up{from{transform:translateY(112px)}}@keyframes paw{from{transform:translateY(16px);opacity:0}}@keyframes pop{from{transform:scale(.6);opacity:0}}@keyframes giggle{50%{transform:translateY(5px)}}
-@media(max-width:380px){.peek{left:8px;width:132px;top:-90px}.talk{left:146px}}
-@media(min-width:820px){#start{grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100vh - 74px)}.table{min-height:640px}.table .stage{width:310px}.cup{width:240px;right:-34px;top:80px}.bun{width:210px;left:-24px;bottom:24px}.gls{display:block;width:230px;right:-40px;bottom:30px}}
+@media(max-width:380px){.peek{left:8px;width:132px;top:-90px}.talk{left:146px}.hej .paw,#who .paw{left:14px!important}.hej .paw~.paw,#who .paw~.paw{left:98px!important}}
+@media(min-width:820px) and (max-width:999px){#start h1{font-size:6.6rem!important}#start .table .stage{width:280px}}
+@media(min-width:820px){#start{grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100vh - 74px)}.hej{display:none}.table{min-height:640px;padding-top:108px}.table .stage{width:310px}.cup{width:240px;right:-34px;top:80px}.bun{width:210px;left:-24px;bottom:24px}.gls{display:block;width:230px;right:-40px;bottom:30px}}
 </style>
 <section id="start">
   <div>
     <h1>Luren</h1>
-    <p class="lead">Räven skickar bluffar till din mobil. Du gör honom arbetslös.</p>
+    <p class="lead">Öva på att inte bli lurad</p>
+    <p class="hur">Räven försöker lura dig med låtsade sms, mejl och samtal. Du väljer vad du gör och ser vad som händer. Inga riktiga pengar, och du kan alltid göra om.</p>
     <div class="val" id="val">
-      <button class="go" data-tr="1" type="button">1. Sms och mejl<small>Fem korta övningar</small></button>
-      <button class="alt" data-tr="2" type="button">2. När det ringer<small>Två samtal, med röst</small></button>
-      <button class="alt" data-tr="3" type="button">3. Om det redan har hänt<small>Två övningar</small></button>
+      <div class="hej" aria-hidden="true"><div class="peek" id="hej"></div><i class="paw" style="left:30px"></i><i class="paw" style="left:126px"></i><p class="talk"><span>Grattis! Du har vunnit en resväska!</span></p></div>
+      <div id="tr" style="display:contents"></div>
     </div>
-    <p class="fine">Börja gärna med ettan. Inget är på riktigt, och blir det fel spolar vi tillbaka.</p>
+    <p class="fine" id="fine"></p>
+    <button class="om" id="om" type="button" hidden>Glöm vad jag har gjort</button>
   </div>
   <div class="table" aria-hidden="true">
     <svg class="prop cup" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="78" fill="#dfe9f7"/><circle cx="100" cy="100" r="70" fill="#f4f8ff"/><rect x="14" y="86" width="52" height="28" rx="14" fill="#f0bd1c"/><circle cx="108" cy="100" r="58" fill="#ffd23f"/><path d="M108 42a58 58 0 0 1 0 116z" fill="#f0bd1c"/><circle cx="108" cy="100" r="49" fill="#fff6d6"/><circle cx="108" cy="100" r="45" fill="#5b3217"/><path d="M76 84a36 36 0 0 1 30-20" fill="none" stroke="#95603a" stroke-width="7" stroke-linecap="round"/></svg>
     <svg class="prop bun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fff"/><circle cx="100" cy="100" r="80" fill="#dfe9f7"/><circle cx="103" cy="104" r="66" fill="#a8622180"/><circle cx="100" cy="100" r="66" fill="#b9702b"/><circle cx="98" cy="96" r="61" fill="#e6a352"/><path d="M98 97c0-9 14-9 14 3s-18 18-29 7-6-36 15-38 42 16 36 42-38 36-60 22-26-50-6-68 52-20 72-2" fill="none" stroke="#7d4316" stroke-width="8" stroke-linecap="round"/><path d="M60 66a52 52 0 0 1 34-22" fill="none" stroke="#f7cb8b" stroke-width="6" stroke-linecap="round"/><g fill="#fff"><rect x="60" y="72" width="9" height="7" rx="2"/><rect x="128" y="58" width="8" height="8" rx="2"/><rect x="140" y="112" width="9" height="7" rx="2"/><rect x="70" y="136" width="8" height="8" rx="2"/><rect x="106" y="80" width="8" height="7" rx="2"/><rect x="112" y="142" width="9" height="7" rx="2"/><rect x="48" y="100" width="8" height="8" rx="2"/></g></svg>
     <svg class="prop gls" viewBox="0 0 240 130"><g fill="#ffffff26" stroke="#7a1f2b" stroke-width="9"><rect x="14" y="34" width="86" height="72" rx="34"/><rect x="132" y="34" width="86" height="72" rx="34"/><path d="M100 62q16-14 32 0M16 56L4 8M216 56l16-46" fill="none" stroke-linecap="round"/></g><path d="M32 60q8-12 22-14M150 60q8-12 22-14" stroke="#ffffffaa" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
     <div class="stage ring"><div class="peek" id="hero" style="left:56%;margin-left:-84px;width:168px;top:-112px"></div><i class="paw" style="left:24%"></i><i class="paw" style="left:70%"></i>
-      <div class="phone"><div class="screen lock" style="min-height:420px"><div class="bar"><span>Luren</span><i></i></div><b class="big" style="font-size:min(4.6rem,19vw)">10.42</b><div class="note"><b>Advokat John Smith Jr Jr</b><span>Grattis! Din kusins bror i Texas har vunnit på lotto och du ärver.</span></div></div></div></div>
+      <div class="phone"><div class="screen lock" style="min-height:420px"><div class="bar"><span>Luren</span><i></i></div><b class="big" style="font-size:4.6rem">10.42</b><div class="note"><b>Advokat John Smith Jr Jr</b><span>Grattis! Din kusins bror i Texas har vunnit på lotto och du ärver.</span></div></div></div></div>
   </div>
 </section>
 
 <style>
-#game{max-width:1060px;margin:auto;padding:0 max(14px,4vw) 6rem;display:grid;gap:1rem;justify-items:center}
+#game{max-width:1060px;margin:auto;padding:0 max(14px,4vw) 3.5rem;display:grid;gap:1rem;justify-items:center}
 @media(min-width:820px){.only{display:none}}@media(max-width:819px){#game.read #laget,#game.ask #laget{display:none}#game.ask #cw{order:-1}#game{gap:.9rem}#game.read .card{padding-block:1rem 1.2rem;gap:.8rem}}
+.hem{grid-column:1/-1;justify-self:center;display:flex;align-items:center;gap:.5rem;background:none;border:0;color:#fff;font-weight:600;font-size:1.125rem;padding:.3rem 1rem;border-radius:14px;margin-top:.4rem}.hem svg{width:20px}
+.las .card h2{font-size:min(1.625rem,7.6vw);line-height:1.18}
+.oppna>:not(.bar):not(.bank){animation:oppna .32s cubic-bezier(.2,.9,.3,1) both;transform-origin:50% 40%}@keyframes oppna{from{transform:scale(.9);opacity:0}}
+.gor{display:flex;align-items:center;gap:.9rem;padding-left:4px;text-wrap:wrap}.gor::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--yolk);box-shadow:0 0 0 3px var(--ink);animation:blink 1s infinite}@keyframes blink{50%{opacity:.25}}
+.steg{display:flex;gap:.45rem;margin:0}.steg i{flex:1;height:10px;border-radius:5px;background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}.steg .k{background:#0f7a46;box-shadow:none}
+@media(max-width:819px){#game.las .screen{min-height:min(410px,50vh)}#game.las .inc{flex:1;align-content:center}
+ #game.ok #cw{order:-1}#game.bad .org{display:none}#game.bad .chat{max-height:none}#game.ut{gap:1rem}
+ #game.ut .dom{padding:.5rem .9rem;border-width:3px;border-radius:20px}#game.ut .dom svg{width:46px;height:46px}#game.ut .dom p{font-size:min(1.875rem,8vw)}#game.ut .q3{gap:.4rem}#game.ut .q3 div{padding:.45rem .7rem}#game.ut .card{gap:.75rem}}
 #laget{color:#fff;font-size:1.375rem;line-height:1.28;font-weight:600;justify-self:stretch;text-wrap:pretty}
 /* Beskedet: alltid först, räven får klaga efteråt */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -172,7 +189,10 @@ mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-deco
 .btns{display:grid;gap:.9rem}
 #more{position:fixed;z-index:9;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:.6rem;white-space:nowrap;box-shadow:0 6px 0 #b98d00,0 12px 30px #0008}
 #more svg{width:22px;animation:nod 1.2s infinite}@keyframes nod{50%{transform:translateY(5px)}}
-@media(min-width:820px){#game{grid-template-columns:390px minmax(0,1fr);gap:1.2rem 3rem;align-items:start;padding-top:1rem}#laget{grid-column:1/-1;font-size:1.625rem}#game .screen{min-height:540px}.chat{max-height:none}}
+@media(min-width:820px){#game{max-width:1120px;grid-template-columns:390px minmax(0,1fr);gap:1.2rem 3.5rem;align-items:start;align-content:center;min-height:calc(100vh - 74px);padding-block:.5rem 1.5rem}#game.las,#game.val{align-items:center}#game.las .card{padding:2rem 2.2rem 2.3rem;gap:1.5rem}#game.las .card h2{font-size:2.25rem}#game.las .go{justify-self:start;padding-inline:2.4rem}}
+@media(min-width:820px) and (max-width:999px){#game{grid-template-columns:350px minmax(0,1fr);column-gap:2rem}}
+@media(min-width:1000px){#game.ut .q3{grid-template-columns:repeat(3,1fr)}#game.ut .q3 div{grid-template-columns:1fr;align-content:start;gap:.3rem;font-size:1.0625rem;padding:.8rem}#game.ut .q3 svg{grid-row:auto}}
+@media(min-width:820px){#game.ut .btns{display:flex;flex-wrap:wrap}#game.ut .btns>*{flex:1 1 auto}#laget{grid-column:1/-1;font-size:1.625rem}#game .screen{min-height:540px}.chat{max-height:none}}
 /* Samtal */
 .inc{display:grid;justify-items:center;gap:.5rem;text-align:center;padding:1.4rem 1rem 1.7rem}
 .inc>b{font-size:min(1.75rem,8.4vw);line-height:1.15;max-width:100%;overflow-wrap:break-word;hyphens:manual}@media(min-width:820px){.inc>b{font-size:1.75rem}}.inc>span{font-size:1.1875rem;font-weight:600}
@@ -216,10 +236,12 @@ mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-deco
   <p id="laget"></p>
   <div class="stage" id="stage"><div class="phone" id="ph"><div class="screen" id="scr"></div></div></div>
   <div id="cw"><div id="dom"></div><div id="who"></div><div class="card" id="card"></div></div>
+  <button class="hem" type="button" data-hem><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Till början</button>
   <button id="more" class="go" type="button" hidden><span id="mtxt">Vad gör du?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </section>
 
 <style>
+.deko{display:none}@media(min-width:1000px) and (min-height:640px){body:not(.fr):not(.hemma) .deko{display:block;position:fixed;z-index:-1;filter:drop-shadow(7px 11px 0 var(--shade))}.deko.a{width:270px;right:-110px;bottom:-70px}.deko.b{width:220px;left:-120px;bottom:40px}#paus{align-content:center;min-height:calc(100vh - 74px)}}
 #paus{max-width:640px;margin:auto;padding:.4rem max(18px,4vw) 3rem;display:grid;gap:1.3rem;justify-items:center;text-align:center;color:#fff}
 #paus h2{font-size:2.5rem}
 #paus .mug{width:min(230px,44vw);filter:drop-shadow(10px 14px 0 var(--shade))}
@@ -235,6 +257,7 @@ mark{background:#ffd23f;color:#14213d;border-radius:4px;padding:0 .15em;box-deco
   <p class="sew" id="sew"></p>
   <button class="go" id="next" type="button">Nästa pling</button>
   <p>Ingen brådska. Det är bara bluffar som har bråttom.</p>
+  <button class="hem" type="button" data-hem><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Till början</button>
 </section>
 
 <style>
@@ -244,14 +267,15 @@ body.fr{background:linear-gradient(90deg,#0000 0 calc(100% - 26px),#0000001f cal
 #end{max-width:1060px;margin:auto;padding:.2rem max(18px,4vw) 3rem;display:grid;gap:1.8rem;color:#14213d}
 .nw{position:relative;isolation:isolate;margin-top:76px}.nw .peek{left:auto;right:14px;width:150px;top:-100px}.nw .paw{right:118px;top:-9px}.nw .fridge{z-index:1}#end h1{font-size:clamp(2.5rem,9vw,4.25rem);outline:0}#end .hi p{margin-top:.7rem}
 .fridge{position:relative;background:#fff;border-radius:4px;padding:2.8rem clamp(1.2rem,5vw,2.4rem) 1.8rem;box-shadow:10px 14px 0 #8a640055;display:grid;gap:1.2rem;transform:rotate(-1deg)}
-.fridge::before{content:"";position:absolute;left:50%;top:-20px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ff98a2 0 13%,#c8202f 42%,#8f1220)}
+.fridge::before{content:"";position:absolute;left:24%;top:-20px;width:50px;height:50px;margin-left:-25px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#ff98a2 0 13%,#c8202f 42%,#8f1220)}
 .fridge h2{font-size:2.25rem}.fridge h3{font-size:1.25rem}
 .fridge ol{margin:0;padding-left:1.4em;font-size:1.5rem;font-weight:800;line-height:1.25;display:grid;gap:.6rem}
 .two{display:grid;gap:1.1rem}.side{display:grid;gap:1.4rem;align-content:start}@media(min-width:820px){.side{margin-top:76px}}
 #end .go{background:#14213d;color:#fff;box-shadow:0 6px 0 #000}#end .plain{border-color:#14213d}#end .sew{font-size:min(1.5rem,7vw);padding:1.9rem 1.4rem;transform:rotate(1deg);box-shadow:8px 11px 0 #8a640055}
 #end details{background:#fff8dc;border-radius:16px;padding:.4rem 1.1rem}#end summary{font-weight:600;min-height:48px;display:flex;align-items:center;cursor:pointer}
 #end details>div{display:grid;gap:.8rem;padding:.3rem 0 1rem;font-size:1.0625rem}#log{margin:0;padding-left:1.2em;display:grid;gap:.4rem}
-#end footer{font-size:1rem}
+#end footer{font-size:1rem}.rad{display:none}
+@media print{@page{margin:18mm}:root{color-scheme:light;--z:1}body,body.fr{background:#fff}.top,.hi,.side,#jobless,.nw .paw,#end details,#end footer,.deko{display:none!important}#end,.nw{display:block;margin:0;padding:0;max-width:none}.fridge{transform:none;box-shadow:none;border:3px solid #14213d;border-radius:14px;padding:12mm}.fridge::before{display:none}.two{grid-template-columns:1fr 1fr;gap:6mm}.rad{display:grid;gap:9mm;margin-top:6mm;font-weight:800}.rad p{border-bottom:2px solid #14213d;padding-bottom:2mm}}
 @media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:2rem}#end{grid-template-columns:1.5fr 1fr;align-items:start}#end .hi,#end footer,#end details{grid-column:1/-1}}
 </style>
 <section id="end" hidden>
@@ -264,15 +288,17 @@ body.fr{background:linear-gradient(90deg,#0000 0 calc(100% - 26px),#0000001f cal
       <div><h3>Ringer någon?</h3><p>Lägg på. Logga aldrig in med BankID och lämna aldrig koder när någon ringer upp dig. Ring sedan själv.</p></div>
       <div><h3>Har det redan hänt?</h3><p>Ring banken direkt och spärra kort och BankID. Polisanmäl på 114&nbsp;14. Pågår det just nu: 112.</p></div>
     </div>
+    <div class="rad"><p>Bankens nummer:</p><p>Någon jag litar på:</p></div>
   </div></div>
   <div class="side">
     <p class="sew">Du vann inte mobilen. Du var inte ens med i tävlingen.</p>
     <button class="go" id="vidare" type="button">Vidare</button>
+    <button class="plain" id="print" type="button">Skriv ut lappen</button>
     <button class="plain" id="copy" type="button">Kopiera lappen</button>
     <button class="plain" id="again" type="button">Till början</button>
   </div>
   <details><summary>För dig som håller i kursen</summary><div>
-    <p>Så gick det den här gången. Det sparas ingenstans och försvinner när sidan stängs.</p>
+    <p>Så gick det den här gången. Svaren sparas ingenstans och försvinner när sidan stängs. Bara vilka träffar som är klara ligger kvar i webbläsaren.</p>
     <ul id="log"></ul>
     <p><b>Prata om efteråt:</b> <span id="prat"></span></p>
     <button class="plain" id="clog" type="button">Kopiera resultatet</button></div></details>
@@ -360,7 +386,7 @@ const R=[
  {l:'Lägger på och pratar med banken',ok:1,f:'Attans! Skjortan var ju ny.',h:'Räven fick gå hem igen',p:'Det är banken och polisen som kan hjälpa dig på riktigt. Ring dem själv, och fråga hur det går med ditt ärende.'}],
  c:[['Nej',0],['Ja, i dag',1],['Ja, 1 500 kr',1]],sew:'Räven byter skjorta. Han byter inte jobb.'}];
 // När det redan har hänt: två första i ordning, resten när som helst
-const H={kort:'Om det redan har hänt',t:'14.32',laget:'Någon ringde från ”banken” och du loggade in med BankID. Nu förstår du att det var räven, och han är kvar i luren.',
+const H={kort:'Om du har blivit lurad',t:'14.32',laget:'Någon ringde från ”banken” och du loggade in med BankID. Nu förstår du att det var räven, och han är kvar i luren.',
  s:[{l:'Lägger på',p:'Bra. Räven kan inte göra mer i ett samtal som är slut.'},
  {l:'Ringer banken och spärrar',p:'Banken kan spärra kort, konto och BankID. Ju snabbare du ringer, desto större är chansen att stoppa pengarna.'},
  {l:'Polisanmäler på 114 14',p:'Spara nummer, sms och tider till anmälan. Händer det just nu ringer du 112 i stället.'},
@@ -369,7 +395,7 @@ const H={kort:'Om det redan har hänt',t:'14.32',laget:'Någon ringde från ”b
  h:'Fyra av fyra',p:'Det är räven som har gjort fel, inte du. Han övar varje dag, och nu gör du det också.',sew:'Det är räven som ska skämmas.'};
 // Träffarna: siffror är meddelanden i R, ord är egna övningar
 const TR={1:{q:[0,1,2,3,'addr'],h:'Klart. Räven byter till telefonen.',n:'2. När det ringer',prat:'Var blev du osäker? Vad gör du om ett sånt sms kommer i kväll? Vem skulle du vilja visa det här för?'},
- 2:{q:[4,5],h:'Klart. Räven har tappat rösten.',n:'3. Om det redan har hänt',prat:'Har någon ringt dig så här? Vad kan du säga för att lägga på snabbt? Har ni ett kodord i familjen? Säg det inte högt här.'},
+ 2:{q:[4,5],h:'Klart. Räven har tappat rösten.',n:'3. Om du har blivit lurad',prat:'Har någon ringt dig så här? Vad kan du säga för att lägga på snabbt? Har ni ett kodord i familjen? Säg det inte högt här.'},
  3:{q:['hant',6],h:'Klart. Nu söker räven nytt jobb.',n:'',prat:'Har du bankens nummer i mobilen? Vem ringer du om det händer dig? Vad kan göra det svårt att berätta?'}};
 const A=[
 {n:'Nordviksbanken',wall:'#e3d3bf',door:'#7a2030',p:['nordviksbanken.se.','logga-in-kvickt.com','/konto'],i:1,h:'Hoppsan, skylten lossnade',f:'Banken står först, men det är bara en skylt. Det som avgör är logga-in-kvickt.com, och där bor räven.'},
@@ -378,6 +404,9 @@ const A=[
 const Q=['Hade du väntat dig det?','Stressar de dig?','Vill de ha något?'],SALDO=12650;
 let N=5;
 let glid=0;
+// Bara plats och klara träffar sparas, aldrig svaren
+let M={k:[]};try{M=Object.assign(M,JSON.parse(localStorage.getItem('luren-plats')||'{}'))}catch{}
+const spara=()=>{try{localStorage.setItem('luren-plats',JSON.stringify(M))}catch{}};
 let S={tr:1,i:-1,ph:'start',o:-1,tried:[],rw:0,a:0,done:0,no:[],log:[]},t0=0,T=0,tk=0;
 const nb=s=>s.replace(/(\d) (?=\d{3}|kr)/g,'$1\u00a0').replace(/(klockan|kl\.) (?=\d)/g,'$1\u00a0');
 const kr=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0kr';
@@ -419,22 +448,29 @@ function screen(r,o){
   const full=m=>r.subj?`<h3>${r.subj}</h3><p>${fmt(r.msg,m)}</p>`:`<p class="bub">${fmt(r.msg,m,p==='read')}</p>`;
   if(!o||o.ok)return bar(r.t)+head+`<div class="msg">${full(o&&o.ok)}</div>`+knp;
   const bank=o.cost?`<div class="bank"><span>Ditt konto</span><b id="bal">${kr(p==='wait'?SALDO:SALDO-o.cost)}</b></div>`:'';
-  if(o.pay)return bar(p==='wait'?r.t:late)+`<div class="msg"><p class="url">porto-kvickt.com</p><h3>Betala 19&nbsp;kr</h3><p class="field"><span>Kortnummer</span><b>••••••••</b></p><p class="field"><span>Kod på baksidan</span><b>•••</b></p>${p==='wait'?'':'<p class="bub new"><b>Meddelande från din bank</b><br>Köp 8&nbsp;400&nbsp;kr. Butik: okänd.</p>'}</div>${bank}`;
+  if(o.pay)return bar(p==='wait'?r.t:late)+`<div class="msg"><p class="url">porto-kvickt.com</p><h3 class="org">Betala 19&nbsp;kr</h3><p class="field org"><span>Kortnummer</span><b>••••••••</b></p><p class="field org"><span>Kod på baksidan</span><b>•••</b></p>${p==='wait'?'':'<p class="bub new"><b>Meddelande från din bank</b><br>Köp 8&nbsp;400&nbsp;kr. Butik: okänd.</p>'}</div>${bank}`;
   if(o.del)return p==='wait'?bar(r.t)+'<div class="msg gone">Raderat</div>':bar(late)+head+`<div class="msg chat">${bubs(o.scr,'new')}</div>`;
   const me=o.scr.slice(0,1),re=o.scr.slice(1);
-  return bar(p==='wait'?r.t:late)+head+`<div class="msg chat">${r.subj?'':`<p class="bub">${fmt(r.msg)}</p>`}${bubs(me,p==='wait'?'new':'')}${p==='wait'?'<p class="bub dots"><i></i><i></i><i></i></p>':bubs(re,'new')}</div>${bank}`;
+  return bar(p==='wait'?r.t:late)+head+`<div class="msg chat">${r.subj?'':`<p class="bub org">${fmt(r.msg)}</p>`}${bubs(me,p==='wait'?'new':'')}${p==='wait'?'<p class="bub dots"><i></i><i></i><i></i></p>':bubs(re,'new')}</div>${bank}`;
 }
 const peek=(m,t)=>`<div class="peek">${fox(m)}</div><i class="paw" style="left:30px"></i><i class="paw" style="left:126px"></i><p class="talk"><span><b>Räven:</b> ${t}</span></p>`;
 const dom=(ja,t,l)=>{$('dom').outerHTML=`<div id="dom" class="dom ${ja?'ja':'oj'}" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="29" fill="#fff"/>${ja?'<path d="M15 31l11 11 20-23" fill="none" stroke="#0f7a46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M29 17v26L11 30zM49 17v26L31 30z" fill="#b8152a"/>'}</svg><p>${t}${l?`<small>Du ${l[0].toLowerCase()+l.slice(1)}.</small>`:''}</p></div>`;$('h')?.insertAdjacentHTML('afterbegin',`<span class="vh">${t} </span>`)};
 
+const VAL=[['Sms och mejl','Fem korta övningar'],['När det ringer','Två samtal, med röst'],['Om du har blivit lurad','Två övningar']];
+const valen=()=>{const nu=M.i?M.tr:[1,2,3].find(t=>!M.k.includes(t))||0;
+  $('tr').innerHTML=VAL.map(([a,b],j)=>{const t=j+1,p=M.i&&M.tr===t,n=TR[t].q.length,k=M.k.includes(t);return `<button class="${t===nu?'go':'alt'}" data-tr="${t}" type="button"><span>${t}. ${a}</span><small>${p?(M.i<n?`Fortsätt med övning ${M.i+1} av ${n}`:'Hämta kylskåpslappen'):k?'Klar. Öva gärna igen':b}</small>${k?'<svg class="klar" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M11 21l7 7 12-15" fill="none" stroke="#0f7a46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`}).join('');
+  $('om').hidden=!M.i&&!M.k.length;$('fine').hidden=!M.k.length&&!!M.i||M.k.length>0&&M.k.length<3;$('fine').textContent=M.k.length===3?'Alla tre klara. Räven söker nytt jobb.':M.i||M.k.length?'':'Börja gärna med ettan.'};
+const hem=()=>{tyst();snd.svar();S.i=-1;S.ph='start';draw(1);$('tr').querySelector('.go,button').focus({preventScroll:true})};
 function draw(move){
   glid=0;N=TR[S.tr].q.length;const k=++tk,g=S.i>=0&&S.i<N&&S.ph!=='paus',st=TR[S.tr].q[S.i],r=R[st],o=r&&r.opts[S.o];T=performance.now();
   $('start').hidden=S.ph!=='start';$('game').hidden=!g;$('paus').hidden=S.ph!=='paus';$('end').hidden=S.ph!=='end';
   document.body.classList.toggle('fr',S.ph==='end');
-  $('prog').textContent=S.i>=0&&S.i<N?`${S.i+1} av ${N}`:'Luren';
+  $('prog').innerHTML=S.i>=0&&S.i<N?`${S.i+1} av ${N}<span class="pips" aria-hidden="true">${TR[S.tr].q.map((_,j)=>`<i class="${j<S.i||j===S.i&&S.ph==='paus'?'k':j===S.i?'nu':''}"></i>`).join('')}</span>`:S.ph==='start'?'':'Luren';
+  document.body.classList.toggle('hemma',S.ph==='start');
+  if(S.ph==='start')valen();else if(S.ph==='end'){if(!M.k.includes(S.tr))M.k.push(S.tr);M.i=0;spara()}else{M.tr=S.tr;M.i=S.i+(S.ph==='paus'?1:0);M.rw=S.rw;spara()}
   const sips=S.ph==='end'?N:Math.max(0,S.i)+(S.ph==='paus'?1:0);$('sip').setAttribute('r',12*(1-Math.min(1,sips/N)));
   $('dom').outerHTML='<div id="dom"></div>';$('who').innerHTML='';$('stage').className='stage';$('cw').className='';$('scr').className='screen';
-  let f=$('h');$('game').className=r&&S.ph!=='lock'?'read':!S.done&&(S.ph==='addr'||S.ph==='hant')?'ask':'';
+  let f=$('h');$('game').className=r?S.ph==='lock'?'las':'read'+(S.ph==='out'?o.ok?' ut ok':' ut bad':S.ph==='read'?' val':''):!S.done&&(S.ph==='addr'||S.ph==='hant')?'ask':S.done?S.ph==='addr'?'read':'ok':'';
   if(S.ph==='paus'){
     $('big').setAttribute('r',50*(1-S.i/N));requestAnimationFrame(()=>requestAnimationFrame(()=>$('big').setAttribute('r',Math.max(5,50*(1-(S.i+1)/N)))));
     $('sew').innerHTML=nb((r||H).sew).split(' ').map((w,j)=>`<span style="animation-delay:${.5+j*.16}s">${w}</span>`).join(' ');
@@ -448,10 +484,10 @@ function draw(move){
     $('laget').hidden=p==='lock'||(p!=='read'&&!!(o&&o.f));$('laget').textContent=r.laget;
     $('scr').innerHTML=screen(r,o);$('card').hidden=false;if(r.kind==='ring'&&p!=='lock')$('scr').classList.add('tel');if(p!=='read')tyst();
     if(p==='lock'){$('scr').classList.add('lock');$('stage').classList.add('ring');r.kind==='ring'?snd.ring():snd.pling();
-      $('card').innerHTML=`<h2 tabindex="-1" id="h">${r.laget}</h2><button class="go" type="button" data-open>${r.kind==='ring'?'Svara':'Läs meddelandet'}</button>`}
-    else if(p==='read'){t0=t0||Date.now();
+      $('card').innerHTML=`<h2 tabindex="-1" id="h">${r.laget}</h2>${S.i?'':'<p>Mobilen här är på låtsas, så tryck utan att vara orolig.</p>'}<button class="go" type="button" data-open>${r.kind==='ring'?'Svara':'Läs meddelandet'}</button>`}
+    else if(p==='read'){t0=t0||Date.now();if(move)$('scr').classList.add('oppna');
       $('card').innerHTML=`<h2 tabindex="-1" id="h">Vad gör du?</h2><div class="opts">${r.opts.map((x,j)=>`<button type="button" data-o="${j}" class="${S.tried.includes(j)?'was':''}">${nb(x.l)}${S.tried.includes(j)?'<small>Den har du testat</small>':''}</button>`).join('')}</div><p class="calm">Ta den tid du behöver.</p>`}
-    else if(p==='wait'){$('scr').classList.add('wait');$('card').hidden=true;
+    else if(p==='wait'){$('scr').classList.add('wait');$('card').innerHTML=`<h2 tabindex="-1" id="h" class="gor">Du ${nb(o.l[0].toLowerCase()+o.l.slice(1)).replace(/[.?]$/,'')}</h2>`;
       if(o.cost)setTimeout(()=>k===tk&&roll(SALDO,SALDO-o.cost,1100,v=>$('bal')&&($('bal').textContent=kr(v)),1),o.pay?1300:500);
       setTimeout(()=>{if(k===tk){S.ph='out';draw(1)}},still?60:o.pay?2700:o.cost?2100:1500)}
     else if(p==='out'){
@@ -467,8 +503,8 @@ function draw(move){
       setTimeout(()=>{if(k===tk){S.ph='read';S.o=-1;S.c0=Date.now();S.c1=0;draw(1)}},still?60:1150)}
   }else if(g&&st==='hant'){
     const d=S.hd,n=d.length;t0=t0||Date.now();$('laget').hidden=n>0;$('laget').textContent=H.laget;$('card').hidden=false;
-    $('scr').innerHTML=bar(H.t)+`<div class="app">${av.lista}<div><b>Min lista</b><span>Om det redan har hänt</span></div></div><ol class="todo">${H.s.map((x,j)=>d[j]===undefined?`<li><i>${j+1}</i><span></span></li>`:`<li class="k ${j===n-1?'ny':''}"><i>${j+1}</i><span>${nb(H.s[d[j]].l)}</span></li>`).join('')}</ol>`;
-    const last=n?`<p class="rule">${nb(H.s[d[n-1]].p)}</p>`:'';
+    $('scr').innerHTML=bar(H.t)+`<div class="app">${av.lista}<div><b>Min lista</b><span>Om du har blivit lurad</span></div></div><ol class="todo">${H.s.map((x,j)=>d[j]===undefined?`<li><i>${j+1}</i><span></span></li>`:`<li class="k ${j===n-1?'ny':''}"><i>${j+1}</i><span>${nb(H.s[d[j]].l)}</span></li>`).join('')}</ol>`;
+    const last=n?`<p class="steg" role="img" aria-label="${n} av 4 klara">${H.s.map((_,j)=>`<i class="${j<n?'k':''}"></i>`).join('')}</p><p class="rule">${nb(H.s[d[n-1]].p)}</p>`:'';
     $('card').innerHTML=S.done?`${last}<h2 tabindex="-1" id="h">${H.h}</h2><p>${H.p}</p><button class="go" type="button" data-n>Ta en kaffepaus</button>`
      :`${n?last:`<p class="only">${H.laget}</p>`}<h2 tabindex="-1" id="h">${n?'Vad gör du sedan?':'Vad gör du först?'}</h2>${S.hn?`<p class="say">${H.nej[Math.min(n,1)]}</p>`:''}<div class="opts">${H.vis.filter(j=>!d.includes(j)).map(j=>`<button type="button" data-h="${j}">${nb(H.s[j].l)}</button>`).join('')}</div>`;
     if(S.done)dom(1,'Bra gjort!');else if(S.hn)dom(0,'Prova igen');else if(n)dom(1,'Bra val!');
@@ -494,16 +530,20 @@ function draw(move){
 }
 // Visa vägen ner när valen ligger utanför skärmen
 const kvar=()=>$('ph').getBoundingClientRect().bottom-(innerHeight-96);
-function more(){const c=$('card'),on=!glid&&!$('game').hidden&&!c.hidden&&c.getBoundingClientRect().top>innerHeight-110;$('more').hidden=!on;if(on)$('mtxt').textContent=S.ph!=='read'?'Läs vidare':kvar()>6?'Läs mer':'Vad gör du?'}
+function more(){const c=$('card'),on=!glid&&S.ph!=='wait'&&!$('game').hidden&&!c.hidden&&c.getBoundingClientRect().top>innerHeight-110;$('more').hidden=!on;if(on)$('mtxt').textContent=S.ph!=='read'?'Läs vidare':kvar()>6?'Läs mer':'Vad gör du?'}
 addEventListener('scroll',more,{passive:true});addEventListener('resize',more);
 $('more').onclick=()=>{const b=still?'auto':'smooth',q=kvar();S.ph==='read'&&q>6?window.scrollBy({top:Math.min(q,innerHeight*.6),behavior:b}):$('card').scrollIntoView({behavior:b,block:'start'})};
 
 const note=(first,ok)=>{const l=S.log[S.i]=S.log[S.i]||{first,sec:Math.round((Date.now()-t0)/1000),wrong:0};if(ok)l.done=1;else if(!l.done||typeof TR[S.tr].q[S.i]!=='number')l.wrong++};
 const logg=()=>TR[S.tr].q.map((q,j)=>{const l=S.log[j],n=q==='addr'?'Adresserna':q==='hant'?H.kort:R[q].kort;if(typeof q!=='number')return `<b>${n}:</b> ${l?l.wrong:0} feltryck.`;return l?`<b>${n}:</b> ${l.sec} ${l.sec===1?'sekund':'sekunder'} till första valet. Valde ”${l.first}”. ${l.wrong?`Fel ${l.wrong} ${l.wrong===1?'gång':'gånger'}.`:'Rätt direkt.'}`:`<b>${n}:</b> ingen uppgift`});
 const fresh=i=>{S.i=i;const q=TR[S.tr].q[i];S.ph=i>=N?'end':typeof q==='number'?'lock':q;S.hd=[];S.hn=0;S.o=-1;S.tried=[];S.a=0;S.done=0;S.no=[];t0=0};
-const begin=t=>{snd.wake();S.tr=t;N=TR[t].q.length;S.rw=0;S.log=[];fresh(0);draw(1)};
+const begin=t=>{snd.wake();S.tr=t;N=TR[t].q.length;const i=M.tr===t&&M.i||0;S.rw=i&&M.rw||0;S.log=[];fresh(i);try{history.state?.luren||history.pushState({luren:1},'')}catch{}draw(1)};
 $('val').onclick=e=>{const b=e.target.closest('button');b&&begin(+b.dataset.tr)};
-$('vidare').onclick=()=>begin(S.tr+1);$('again').onclick=()=>{S.i=-1;S.ph='start';draw(1);$('val').querySelector('button').focus({preventScroll:true})};
+$('om').onclick=()=>{M={k:[]};spara();valen();$('tr').querySelector('button').focus({preventScroll:true})};
+document.querySelectorAll('[data-hem]').forEach(b=>b.onclick=e=>{e.stopPropagation();hem()});
+addEventListener('popstate',()=>{if(S.ph!=='start')hem()});
+$('print').hidden=self!==top;$('print').onclick=()=>window.print();
+$('vidare').onclick=()=>begin(S.tr+1);$('again').onclick=hem;
 $('next').onclick=()=>{if(performance.now()-T<400)return;fresh(S.i+1);draw(1)};
 $('game').onclick=ev=>{
   const b=ev.target.closest('button');if(!b||b.id==='more'||performance.now()-T<400)return;const d=b.dataset;snd.wake();
@@ -525,7 +565,8 @@ const size=()=>{z=Z[z]?z:0;document.documentElement.style.setProperty('--z',Z[z]
 $('size').onclick=()=>{z=(z+1)%3;size();try{localStorage.setItem('luren-text',z)}catch{}};
 const ljud=()=>{document.body.classList.toggle('tyst',!!mute);$('snd').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/><path d="${mute?'M16 9l6 6M22 9l-6 6':'M16 9q3 3 0 6M19 6q6 6 0 12'}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>${mute?'Ljud av':'Ljud på'}`};ljud();
 $('snd').onclick=()=>{mute=mute?0:1;ljud();if(mute)tyst();snd.wake();if(!mute)tone(1175,0,.5);try{localStorage.setItem('luren-tyst',mute)}catch{}};
-$('hero').innerHTML=fox('sly');
+$('hero').innerHTML=$('hej').innerHTML=fox('sly');
+[['cup','a'],['bun','b']].forEach(([c,n])=>{const e=document.querySelector('.prop.'+c).cloneNode(true);e.setAttribute('class','deko '+n);e.setAttribute('aria-hidden','true');document.body.append(e)});
 const start=d=>{if(d&&d.S)S=Object.assign(S,d.S);if(S.ph==='wait')S.ph='out';if(S.ph==='rew'){S.ph='read';S.o=-1}size();draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data??{});
 }
