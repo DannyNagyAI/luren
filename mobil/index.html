@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><title>Luren i mobilen</title><meta name="description" content="Det ringer. Är det på riktigt? Öva på samtal, sms och mejl i en låtsad mobil. En del är bluff, en del är äkta, och inget kan gå fel på riktigt."><meta property="og:title" content="Luren – det ringer, är det på riktigt?"><meta property="og:description" content="Det ringer. Är det på riktigt? Öva på samtal, sms och mejl i en låtsad mobil. En del är bluff, en del är äkta, och inget kan gå fel på riktigt."><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE"><meta property="og:url" content="https://luren-gamma.vercel.app/mobil/"><meta property="og:image" content="https://luren-gamma.vercel.app/mobil/delning.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="En räv med headset tittar fram bakom en mobil där ett okänt nummer ringer."><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Luren i mobilen är en svensk övning i att känna igen bluffar. En låtsad mobil ringer och plingar: samtal med röst, sms och mejl, både äkta och falska. Man svarar, lägger på eller väljer vad man gör och får veta hur man märker det. Ren, ljus design med en räv som dyker upp när bluffen är avslöjad. Bedrägeriträning, phishing, vishing, seniorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--dim:light-dark(#5f5f64,#a6a6ad);--card:light-dark(#fff,#1c1c1e);--soft:light-dark(#f2f2f5,#2c2c2e);--blue:light-dark(#0066d6,#2f8fff);--green:#1c8a43;--red:#e5352b;--amb:#b85c00;font-size:16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.stor{font-size:19px}:root.stor #spel{min-height:880px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}h1,h2,b{letter-spacing:-.022em}[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}h2:focus{outline:0}
+.pill{min-height:56px;padding:0 2rem;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:1.1875rem;transition:transform .15s}.pill:active,.val button:active{transform:scale(.97)}
+:root .pill{color:#fff}.pill.grey{background:var(--soft);color:var(--ink)}
+.fox{display:block;width:100%;overflow:visible}
+.fox .e1,.fox .e2,.fox .e3,.fox .m1,.fox .m2,.fox .m3{display:none}
+.sly .e1,.sly .m1,.glad .e2,.glad .m2,.sad .e3,.sad .m3{display:block}
+.fox .el,.fox .er{transform-box:fill-box;transform-origin:70% 100%}.fox .er{transform-origin:30% 100%}
+.sad .el{transform:rotate(-34deg) scaleY(.82)}.sad .er{transform:rotate(34deg) scaleY(.82)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Mobilen */
+.tel{position:relative;background:#0b0b0d;border-radius:54px;padding:10px;box-shadow:0 0 0 1.5px #3b3b40,0 0 0 4px #17171a,0 30px 60px -20px #0006}
+.sk{position:relative;height:100%;border-radius:44px;overflow:hidden;background:#17343f;color:#fff;isolation:isolate}
+.wall{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.sb{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;height:46px;padding:4px 26px 0;font-weight:600;font-size:15px}
+.sb svg{height:13px}.sb.ink{color:var(--ink)}
+.sk::after{content:"";position:absolute;z-index:9;top:11px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000}
+</style></head><body>
+<style>
+#start{min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,6vh,64px) 20px 0;overflow:hidden}
+#start h1{font-size:clamp(4rem,17vw,7.5rem);font-weight:700;line-height:.95;letter-spacing:-.05em}
+#start .un{font-size:clamp(1.5rem,5.4vw,2.25rem);font-weight:600;letter-spacing:-.025em;line-height:1.15;margin:.6rem 0 1.5rem}
+#start small{font-size:.9375rem;color:var(--dim);margin-top:.9rem;max-width:34ch;text-wrap:balance}
+.hero{position:relative;width:min(330px,80vw);margin-top:clamp(96px,17vh,150px);flex:1;min-height:320px}
+.hero .fox{position:absolute;left:16%;width:68%;top:-98px;animation:titt 1s .5s cubic-bezier(.2,1.3,.4,1) both}
+.hero .tel{height:660px;margin-bottom:-340px}
+@keyframes titt{from{transform:translateY(105px)}}
+.inc{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:9%}
+.inc b{font-size:2.125rem;font-weight:600;line-height:1.1;padding:0 16px}.inc span{font-size:1.125rem;opacity:.85;margin-top:.4rem}
+.hero .inc{padding-top:26px}.vag{width:96px;height:96px;margin-top:34px;border-radius:50%;background:#fff3;display:grid;place-items:center;animation:puls 1.6s infinite}
+.vag svg{width:44px}@keyframes puls{0%{box-shadow:0 0 0 0 #ffffff59}80%,100%{box-shadow:0 0 0 44px #fff0}}
+</style>
+<main id="start">
+ <h1>Luren</h1>
+ <p class="un">Det ringer. Är det på riktigt?</p>
+ <p class="upp"><b>Akta dig för räven.</b> Han vill åt dina pengar. Kan du avslöja honom?</p>
+ <div class="starta"><button class="pill" id="go" type="button">Börja öva</button><button class="stortext" id="aa0" type="button" aria-pressed="false" aria-label="Större text">Aa</button></div>
+ <small>Allt är påhittat. Sätt på ljudet.</small>
+ <div class="hero" aria-hidden="true"><div id="hf"></div><div class="tel"><div class="sk"><img class="wall" src="bild/morgon.jpg" alt=""><div class="sb"><span>09:41</span><svg viewBox="0 0 68 13"><path d="M0 9h3v4H0zM5 6h3v7H5zM10 3h3v10h-3zM15 0h3v13h-3z" fill="currentColor"/><path d="M29.500 12.800l2.300-2.700a3.400 3.400 0 0 0-4.600 0zM24 6.600l1.500 1.700a6 6 0 0 1 8 0L35 6.600a8.300 8.300 0 0 0-11 0zM21 3.200l1.500 1.700a10.500 10.500 0 0 1 14 0L38 3.200a12.800 12.800 0 0 0-17 0z" fill="currentColor"/><rect x="43" y=".7" width="21" height="11.6" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M65.500 4.500v4q1.500-.5 1.500-2t-1.500-2z" fill="currentColor" opacity=".5"/><rect x="45" y="2.7" width="15" height="7.6" rx="2" fill="currentColor"/></svg></div><div class="inc"><b>Okänt nummer</b><span>ringer dig</span><i class="vag"><svg viewBox="0 0 44 44"><path d="M12 11C11 22 22 33 33 32" fill="none" stroke="#fff" stroke-width="6"/><path d="M13.500 11.500l2.500 5M27.500 28l5 2.500" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></i></div></div></div></div>
+</main>
+<style>
+#spel{height:100%;min-height:720px;display:grid;grid-template:auto 1fr/minmax(0,1fr);gap:12px;padding:12px 12px 14px;max-width:460px;margin:auto}
+.topp{display:grid;gap:8px;padding:0 6px}
+.rad{display:flex;align-items:center;gap:8px}
+#prick{display:flex;gap:6px;flex:1}#prick i{height:6px;flex:1;max-width:44px;border-radius:9px;background:var(--soft)}#prick i.nu{background:var(--ink)}#prick i.ja{background:var(--green)}#prick i.nej{background:#e08a1e}
+.lit{min-width:46px;height:44px;border-radius:22px;background:var(--soft);display:grid;place-items:center;font-weight:600}.lit svg{width:22px}
+#laget{font-size:1.1875rem;font-weight:600;line-height:1.28;letter-spacing:-.015em;text-wrap:balance}
+.vy{position:absolute;inset:0;display:flex;flex-direction:column}
+.klocka{text-align:center;font-weight:600;font-size:5.4rem;letter-spacing:-.05em;line-height:1;margin-top:20px}
+.dag{text-align:center;font-size:1.125rem;font-weight:500;margin-top:18px}
+.not{display:grid;grid-template-columns:46px 1fr;gap:2px 12px;align-items:center;text-align:left;margin:34px 12px 0;padding:14px;border-radius:26px;background:#f7f7f9f2;color:#1d1d1f;box-shadow:0 10px 30px #0004;animation:ner .6s .5s cubic-bezier(.2,1.2,.4,1) both}
+.not i{grid-row:span 2;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#27a745}.not i.mejl{background:#1673e6}.not svg{width:28px}
+.not b{font-size:1.0625rem}.not span{font-size:1rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tips{margin:14px auto 0;font-size:1rem;font-weight:500;opacity:0;animation:in .5s 1.4s forwards}@media(prefers-reduced-motion:reduce){.tips{opacity:.95}}@keyframes in{to{opacity:.95}}
+@keyframes ner{from{transform:translateY(-90px) scale(.94);opacity:0}}
+.knap{margin-top:auto;display:flex;justify-content:space-around;padding:0 26px 38px}
+.knap button{display:grid;justify-items:center;gap:8px;font-weight:500;font-size:1.0625rem}
+.rund{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--red)}.rund svg{width:42px}.rund.g{background:#2aa84a;animation:puls 1.6s infinite}
+.mork{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a1a20b8,#0a1013f2)}
+.sam{padding-top:4px;text-align:center}.sam b{display:block;font-size:1.75rem;font-weight:600;line-height:1.15}.sam span{font-variant-numeric:tabular-nums;opacity:.85}
+.ljud{display:flex;gap:5px;justify-content:center;align-items:center;height:44px;margin:4px 0}.ljud i{width:5px;height:8px;border-radius:9px;background:#fff}.pratar .ljud i{animation:vagor .7s infinite alternate}
+.ljud i:nth-child(2n){animation-delay:.18s!important}.ljud i:nth-child(3n){animation-delay:.37s!important}@keyframes vagor{to{height:36px}}
+.ord{flex:1;overflow-y:auto;padding:4px 22px 10px;font-size:1.4375rem;line-height:1.32;font-weight:600;letter-spacing:-.015em}.ord p{margin-bottom:.6em}.ord p.me{font-size:1.125rem;opacity:.75}.ord u{text-decoration:none;opacity:.22;transition:opacity .25s}.ord u.p{opacity:1}
+.val{display:grid;gap:8px;padding:6px 14px}.val button{min-height:54px;padding:9px 16px;border-radius:20px;background:#ffffff2e;font-weight:600;line-height:1.2;transition:transform .15s,opacity .3s}
+.sam-ned{padding:8px 0 20px;display:grid;justify-items:center;gap:4px;font-weight:600}.sam-ned .rund{width:70px;height:70px}
+.med{background:var(--card);color:var(--ink)}
+.huv{padding:4px 18px 12px;text-align:center;border-bottom:1px solid light-dark(#0002,#fff2)}.huv b{display:block;font-size:1.1875rem;line-height:1.2}.huv span{font-size:.9375rem;color:var(--dim);overflow-wrap:anywhere}
+.trad{flex:1;overflow-y:auto;padding:16px 14px}.trad h3{font-size:1.4375rem;line-height:1.18;margin:0 0 12px;letter-spacing:-.02em}
+.bub{max-width:88%;padding:11px 16px;border-radius:22px 22px 22px 6px;background:var(--soft);font-size:1.1875rem;line-height:1.38;margin-bottom:10px;width:fit-content;animation:upp .3s both;overflow-wrap:anywhere}.bub.me{margin-left:auto;border-radius:22px 22px 6px;background:#1b7f3b;color:#fff}.mejl .bub:not(.me){max-width:none;background:none;padding:0}.mejl .bub.me{background:#1062c4}
+.bub button{color:var(--blue);text-decoration:underline;text-align:left;font-weight:600}
+@keyframes upp{from{transform:translateY(12px);opacity:0}}
+.med .val{padding:10px 14px 24px;border-top:1px solid light-dark(#0002,#fff2)}.med .val button{background:var(--soft);color:light-dark(#0057b8,#6fb4ff)}
+/* Beskedet */
+.duk{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;justify-content:flex-end;background:#0007;animation:ton .3s both}@keyframes ton{from{background:#0000}}
+.rav{position:relative;height:104px;margin:auto 0 0 14px;width:136px;flex:none;animation:titt .6s .35s cubic-bezier(.2,1.4,.4,1) both}
+.rav p{position:absolute;left:142px;bottom:26px;width:max-content;max-width:min(186px,calc(100vw - 212px));background:#fff;color:#1d1d1f;padding:9px 14px;border-radius:18px 18px 18px 4px;font-weight:600;font-size:1.0625rem;line-height:1.25;animation:upp .3s .8s both}
+.ark{position:relative;background:var(--card);color:var(--ink);border-radius:34px 34px 44px 44px;padding:22px 20px 18px;max-height:calc(100% - 120px);display:flex;flex-direction:column;animation:ark .5s cubic-bezier(.2,.9,.3,1) backwards}@keyframes ark{from{transform:translateY(100%)}}
+.ark.utan{max-height:calc(100% - 54px)}
+.rull{overflow-y:auto;flex:1}
+.dom{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.25rem;color:var(--dc);margin-bottom:10px}.dom svg{width:46px;flex:none;animation:pop .5s .3s cubic-bezier(.2,1.7,.4,1) both}@keyframes pop{from{transform:scale(0)}}
+.ja{--dc:light-dark(#1c8a43,#4cd471)}.oj{--dc:light-dark(#b85c00,#ffa23e)}
+.ark h2{font-size:1.625rem;line-height:1.12;margin-bottom:8px}.ark .p{font-size:1.125rem}
+.teck{list-style:none;margin:16px 0 4px;padding:4px 16px;background:var(--soft);border-radius:20px}.teck li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:1rem;line-height:1.25}.teck li+li{border-top:1px solid light-dark(#0001,#fff1)}.teck b{text-align:right;flex:none;max-width:52%;color:light-dark(#1c7a3c,#4cd471)}.teck b.n{color:var(--ink)}.teck b.r{color:light-dark(#c4261d,#ff7a70)}
+#spel{height:100dvh;min-height:0}:root.stor #spel{min-height:0}
+@media(max-height:740px){#spel{padding-block:8px;gap:8px}.rund,.sam-ned .rund{width:64px;height:64px}.knap{padding-bottom:16px}.not{margin-top:16px}.klocka{font-size:3.5rem;margin-top:8px}.dag{margin-top:6px}.ljud{display:none}.ord{font-size:1.25rem}.sam b{font-size:1.375rem}.sam-ned{display:flex;justify-content:center;align-items:center;gap:10px;padding:6px 0 10px}.sam-ned .rund{width:48px;height:48px}.val button{min-height:48px}.inc{padding-top:2%}}
+@media(max-height:620px){.ark{padding:16px 18px 14px;max-height:calc(100% - 48px)!important}.rav{display:none}}
+@media(max-height:500px) and (orientation:landscape){#spel{max-width:none;grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,440px);gap:20px;min-height:0!important}#spel .tel{height:100%;min-height:0;border-radius:34px}.sk{border-radius:26px}.sk::after{display:none}.topp{align-content:center}#laget{font-size:1.5rem}.inc span{margin:0}.inc b{font-size:1.5rem}}
+.fot{display:flex;gap:8px;padding-top:14px}.fot .pill{flex:1;padding:0 6px;white-space:nowrap}
+@media(min-width:900px){#spel{max-width:1060px;grid-template:1fr/1fr 410px;gap:7vw;align-items:center;padding:24px 32px}.topp{gap:28px;align-content:center}#laget{font-size:2.75rem;line-height:1.08;letter-spacing:-.035em}#spel .tel{height:min(860px,calc(100dvh - 48px))}.rav p{max-width:200px}}
+</style>
+<main id="spel" hidden>
+ <div class="topp"><div class="rad"><b id="antal"></b><div id="prick" role="img"></div><button class="lit" id="aa" type="button" aria-label="Större text" aria-pressed="false">Aa</button><button class="lit" id="mu" type="button" aria-label="Ljud" aria-pressed="true"></button></div><p id="laget" aria-live="polite"></p></div>
+ <div class="tel"><div class="sk" id="sk"></div></div>
+</main>
+<style>
+#slut{max-width:640px;margin:auto;padding:36px 20px 56px;text-align:center}
+#slut .fx{width:150px;margin:0 auto 6px}#slut h2{font-size:clamp(2.5rem,10vw,4rem);line-height:1;font-weight:700;letter-spacing:-.04em}
+#slut>p{font-size:1.25rem;margin:14px auto 0;max-width:34ch}
+.tre{display:grid;gap:2px;margin:34px 0;font-size:clamp(2.2rem,9.5vw,3.6rem);font-weight:700;line-height:1.08;letter-spacing:-.04em}.tre small{font-size:1.0625rem;font-weight:400;letter-spacing:0;line-height:1.4;color:var(--dim);margin-bottom:14px}
+#hur{list-style:none;padding:6px 20px;margin:0 0 14px;background:var(--soft);border-radius:26px;text-align:left}#hur li{display:flex;justify-content:space-between;gap:12px;padding:13px 0}#hur li+li{border-top:1px solid light-dark(#0001,#fff1)}#hur b{color:light-dark(#1c7a3c,#4cd471)}#hur b.r{color:light-dark(#a85300,#ffa23e)}
+.hjalp{background:#b3231b;color:#fff;border-radius:26px;padding:20px 22px;text-align:left;margin-bottom:26px}.hjalp b{font-size:1.375rem;display:block;margin-bottom:4px}
+</style>
+<style>/*1*/
+.av>:not(.sam,.huv,.sb){opacity:0;transition:opacity .3s}
+.av b{position:relative;white-space:nowrap;transform:translateY(90px) scale(1.15);transition:transform .7s cubic-bezier(.3,0,.1,1)}.av .huv{border-color:#0000}
+.av b i{display:inline-block;font-style:normal;animation:fall .7s calc(.25s + var(--i)*30ms) cubic-bezier(.5,0,.9,.5) both}
+.av b em{position:absolute;inset:0;font-style:normal;color:#ee7a2e;animation:fram .5s .95s cubic-bezier(.2,1.4,.4,1) both}
+.av .sam span,.av .huv span{display:block;transform:translateY(116px);opacity:0;animation:in .4s 1.7s forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(var(--r));opacity:0}}
+@keyframes fram{from{transform:scale(.6);opacity:0}to{transform:scale(1.6)}}
+/*2*/
+.lager{position:absolute;inset:0;isolation:isolate}
+.lager.in{animation:tona .3s .1s backwards}.lager.in.zoom{transform-origin:50% 46%;animation:zoom .45s cubic-bezier(.2,.9,.3,1) backwards}
+.ut *{animation:none!important}.ut .av{display:none!important}.ut>.vy,.ut>.duk{opacity:0;transition:opacity .12s}
+@starting-style{.ut>.vy,.ut>.duk{opacity:1}}
+@keyframes tona{from{opacity:0}}@keyframes zoom{from{transform:scale(.8);opacity:0}}
+/*4*/
+.duk{background:none;animation:none}.duk::before{content:"";position:absolute;inset:0;background:#070d11f2;animation:tona .3s backwards}
+.teck li{animation:upp .4s both}.teck li:nth-child(1){animation-delay:.7s}.teck li:nth-child(2){animation-delay:.95s}.teck li:nth-child(3){animation-delay:1.2s}
+.ark{max-height:calc(100% - 104px)}.dom svg{width:36px}.teck{margin-top:12px}
+/*5*/
+.mork{background:linear-gradient(#12303cf5,#081318 75%)}
+#v .val{min-height:128px;align-content:end}
+#v .val button{animation:upp .4s both}#v .val button+button{animation-delay:.09s}
+.ord{mask:linear-gradient(#0000,#000 16px);padding-top:16px}
+.ljud i{height:36px;transform:scaleY(.2)}@keyframes vagor{to{transform:scaleY(1)}}
+.vag,.rund.g{position:relative;animation:none}.vag::after,.rund.g::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#fff6;animation:ring 1.6s infinite}
+@keyframes ring{80%,to{transform:scale(1.8);opacity:0}}
+/*6*/
+.tips{margin:auto auto 40px}@media(prefers-reduced-motion:reduce){.tips{opacity:.95}}
+/*7*/
+#hur button{display:flex;justify-content:space-between;width:100%;min-height:52px;align-items:center;text-align:left}#hur li{padding:0;display:block}
+</style>
+<style>
+.pill:not(.grey){background:#0066d6}
+.leghuv{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1875rem;line-height:1.2;margin-bottom:16px}.leghuv svg{width:46px;flex:none}.leghuv small{display:block;font-size:1rem;font-weight:400;color:var(--dim)}
+.leg dl{margin:14px 0 4px;padding:4px 16px;background:var(--soft);border-radius:20px}.leg dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;line-height:1.25}.leg dl div+div{border-top:1px solid light-dark(#0001,#fff1)}.leg dt{color:var(--dim);flex:none}@media(max-height:680px){.leg dl{margin-top:8px;padding:2px 14px;font-size:1rem}.leg dl div{padding:7px 0}.leg .leghuv{margin-bottom:8px}.leg .leghuv svg{width:36px}.leg .ark{max-height:calc(100% - 16px)!important}}.leg dd{margin:0;font-weight:700;text-align:right}
+.stortext{min-height:44px;padding:0 16px;margin-top:6px;color:light-dark(#0057b8,#6fb4ff);font-weight:600}
+#start small{font-size:1.0625rem;color:var(--ink);margin-top:.3rem}
+.tips{background:#000b;padding:9px 18px;border-radius:99px}@media(prefers-reduced-motion:reduce){.tips{opacity:1!important}}
+.inc span{opacity:1;text-shadow:0 1px 4px #000a}.bub button{color:light-dark(#0057b8,#6fb4ff)}
+.vy b:focus,.vy p:focus{outline:0}
+#antal{font-weight:600;font-size:1rem;white-space:nowrap;margin-right:4px}
+.fraga{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin:0;padding:0 20px;font-weight:600;line-height:1.25}.med .fraga{padding:0 6px;min-height:30px;color:var(--dim)}
+.fraga button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:#ffffff2e}
+.med .val .stark{background:#0066d6;color:#fff}
+.sam-ned[hidden]{display:block!important;visibility:hidden}
+.ring{background:light-dark(#fff1e4,#33200f);border-radius:32px;padding:26px 22px;margin:30px 0 8px;font-size:1.125rem}.ring h3{font-size:clamp(2rem,8.5vw,3rem);line-height:1.04;letter-spacing:-.04em;margin:6px 0 18px;text-wrap:balance}.ring blockquote{margin:0 auto 14px;max-width:24em;background:#1b7f3b;color:#fff;border-radius:24px 24px 6px;padding:14px 18px;font-size:1.25rem;font-weight:600;line-height:1.32;text-align:left}
+#slut .sms{font-size:1.0625rem;margin:0 auto 22px}#slut .pill+.sms{margin:18px auto 0}
+.teck b{max-width:56%}
+@media(max-height:740px){#laget{font-size:1.0625rem}#v .val{min-height:0}.fraga{min-height:36px}.fraga button{min-height:44px}.ord{padding-top:10px}.ark{max-height:calc(100% - 60px)}.rav{height:74px;width:98px}.rav p{left:104px;bottom:14px}.teck{margin-top:8px;padding:0 14px}.teck li{padding:7px 0}.ark h2{font-size:1.375rem}.ark .p{font-size:1.0625rem}}
+@media(max-height:620px){.fraga{font-size:1rem}.ord{font-size:1.1875rem}.val{gap:6px}}
+:root.stor .sam-ned .rund{width:60px;height:60px}
+.duk::before{background:#070d11}.inc b{font-size:min(2.125rem,9.4vw)}
+@media(max-height:740px){.ark{max-height:calc(100% - 84px)}.rav p{max-width:calc(100vw - 172px);font-size:1rem;padding:7px 12px}
+.sb{flex:none}.med{overflow-y:auto}.med.sms .huv span{display:none}.med .bub:not(.me){max-width:96%}.med .trad{flex:1 0 auto;overflow:visible;padding-block:10px 4px}.med .huv{padding-bottom:8px}.med .val{flex:none}}
+@media(max-height:680px){#spel:has(.in .med) #laget{display:none}}
+@media(max-height:620px){.ark{max-height:calc(100% - 40px)!important}}
+</style>
+<style>
+/* Hårdvaran */
+.tel{padding:11px;border-radius:58px;background:#050506;box-shadow:0 0 0 1px #1c1c1f,0 0 0 4px #8d8a86,0 0 0 5px #4b4946,inset 0 0 0 1px #2c2c30,0 50px 90px -30px #0009,0 16px 34px -14px #0006}
+.tel::before,.tel::after{content:"";position:absolute;z-index:-1;border-radius:3px;background:linear-gradient(90deg,#55524f,#a19d98)}
+.tel::before{left:-8px;top:118px;width:5px;height:30px;box-shadow:0 62px 0 #7c7975,0 78px 0 #7c7975,0 92px 0 #7c7975,0 138px 0 #7c7975,0 154px 0 #7c7975,0 168px 0 #7c7975}.tel::after{right:-8px;top:196px;width:5px;height:92px}
+.sk{border-radius:47px;box-shadow:0 0 0 1px #000}.sk::before{content:"";position:absolute;z-index:14;left:50%;bottom:8px;width:128px;height:5px;margin-left:-64px;border-radius:9px;background:#fff;mix-blend-mode:difference;opacity:.75;pointer-events:none}
+.ringer{animation:skak 2.8s infinite}@keyframes skak{0%,26%,to{transform:none}3%,9%,15%,21%{transform:translateX(-1.500px) rotate(-.25deg)}6%,12%,18%,24%{transform:translateX(1.500px) rotate(.25deg)}}
+/* Ringer */
+.inc b{font-weight:600;letter-spacing:-.03em}.knap{padding-bottom:54px}
+/* Låsskärmen */
+.las{width:22px;display:block;margin:14px auto 0}.dag{margin-top:10px;font-size:1.25rem;font-weight:600}.klocka{margin-top:2px;font-weight:700;font-size:min(6rem,26vw);font-variant-numeric:tabular-nums}
+.not{margin-top:28px;background:light-dark(#f4f4f7e6,#2a2a2ee6);color:light-dark(#1d1d1f,#f5f5f7)}.not b{display:flex;justify-content:space-between;gap:8px}.not small{font-weight:400;font-size:.9375rem;opacity:.7;letter-spacing:0}
+/* Samtalet */
+.sam span{font-size:1.125rem}.slutat .ljud,.slutat .fraga,.slutat .val,.slutat .rattar{opacity:.25}.slutat #tid{animation:blink .5s 4 alternate}@keyframes blink{to{opacity:.35}}
+.rattar{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;padding:10px 14px 34px}.rattar button{display:grid;justify-items:center;gap:6px;font-weight:500;font-size:1rem;padding:0;grid-row:1}.rattar .sam-ned{grid-column:2;font-weight:600}#omig{grid-column:1}#tysta{grid-column:3}
+.rattar i:not(.rund){width:60px;height:60px;border-radius:50%;background:#ffffff2b;display:grid;place-items:center}.rattar i:not(.rund) svg{width:28px}#tysta[aria-pressed=true] i{background:#fff;color:#1d1d1f}.rattar .rund{width:74px;height:74px}
+#v .fraga{justify-content:center;text-align:center}
+/* Sms och mejl */
+.huv{position:relative;padding:2px 52px 10px;background:light-dark(#f8f8fa,#161618)}.med .sb{background:light-dark(#f8f8fa,#161618)}#bak{position:absolute;left:4px;top:0;width:48px;height:48px;color:light-dark(#0057b8,#6fb4ff);display:grid;place-items:center}#bak svg{width:12px}
+.ava{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 5px;border-radius:50%;background:linear-gradient(#a9aeb8,#7f8591);color:#fff;font-style:normal;font-weight:600;font-size:1.25rem}.sms .huv b{font-size:1rem;font-weight:500}.sms .huv span{display:none}
+.nar{text-align:center;font-size:.875rem;color:var(--dim);margin-bottom:10px}.nar b{font-weight:600}
+.sms .bub{position:relative;border-radius:22px}.sms .bub:not(.skriver)::after{content:"";position:absolute;bottom:0;left:-6px;width:18px;height:17px;background:inherit;clip-path:path("M6 0C6 9 4 14 0 17C8 17 14 14 18 9V0Z")}.sms .bub.me::after{left:auto;right:-6px;transform:scaleX(-1)}
+.bub.me::before{content:"Levererat";position:absolute;right:4px;top:calc(100% + 2px);font-size:.8125rem;color:var(--dim)}.bub.me{position:relative;margin-bottom:26px}
+.bub.skriver{display:flex;gap:6px;padding:15px 16px!important;background:var(--soft)!important}.skriver i{width:9px;height:9px;border-radius:50%;background:#8e8e93;animation:prick 1s infinite alternate}.skriver i:nth-child(2){animation-delay:.25s}.skriver i:nth-child(3){animation-delay:.5s}@keyframes prick{from{opacity:.3}to{opacity:1}}
+.med .val{padding-bottom:30px;border:0;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px #0000001f}
+.ark{padding-bottom:26px;border-radius:36px 36px 47px 47px}
+@media(max-height:740px){.ava{display:none}.huv{padding-top:8px}.las{display:none}.klocka{font-size:4.2rem}.rattar{padding:6px 10px 16px}.rattar .rund,:root.stor .rattar .rund{width:60px;height:60px}.rattar i:not(.rund){width:52px;height:52px}.rattar .sam-ned{display:grid;gap:4px;padding:0}.med .val{padding-bottom:16px}.nar{margin-bottom:6px}}
+/* På en riktig mobil: ingen ritad ram, det är din egen telefon som ringer */
+@media(max-width:600px){#spel{padding:0;gap:0;max-width:none}.topp{padding:8px 14px 12px}#spel .tel{padding:0;border-radius:0;box-shadow:none;background:none}#spel .tel::before,#spel .tel::after,#sk::before,#sk::after,#spel .sb{display:none}#sk{border-radius:28px 28px 0 0;box-shadow:0 -4px 24px #0002}.vy{padding-top:16px}#sk .huv{padding-top:0}#sk .med{padding-top:10px}.med,.med .huv{background:var(--card)}.inc{padding-top:12%}.ark{border-radius:36px 36px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}.hero .tel{border-radius:54px}}
+@media(min-width:900px){body{background:light-dark(radial-gradient(60vw 70vh at 74% 52%,#ffe3cf,#fff 70%),#000)}#spel .tel{margin:0 10px}}
+.sk{clip-path:inset(0 round 47px)}.wall{object-fit:cover}
+.av.slutat>:not(.sam,.huv,.sb),.av>:not(.sam,.huv,.sb){opacity:0!important}
+.mork{background:linear-gradient(#0a121dbd,#060a12e0 45%,#04070df2);-webkit-backdrop-filter:blur(34px) saturate(1.5);backdrop-filter:blur(34px) saturate(1.5)}
+#v .val button,.rattar i:not(.rund){background:linear-gradient(#ffffff3d,#ffffff24);box-shadow:inset 0 1px 0 #ffffff4d,inset 0 0 0 .5px #ffffff2e,0 6px 18px #00000038}
+.rund{background:linear-gradient(#ff5247,#e02b20)}.rund.g{background:linear-gradient(#3ed264,#1f9c42)}.rund{box-shadow:inset 0 1px 0 #ffffff59,0 8px 22px #0000004d}
+#tysta[aria-pressed=true] i{background:#fff}
+.inc b,.klocka,.dag{text-shadow:0 2px 18px #0000004d}.inc span{font-size:1.25rem}
+.not{background:light-dark(#ffffffb8,#26262ac7);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:inset 0 1px 0 #ffffff66,0 12px 34px #00000040}.not i{box-shadow:0 1px 3px #0003;background:linear-gradient(#5fe07a,#1fae43)}.not i.mejl{background:linear-gradient(#4fb0ff,#1468e8)}
+.golv{margin:auto 0 0;padding:0 34px 40px;display:flex;justify-content:space-between;align-items:center}.golv i{width:52px;height:52px;flex:none;border-radius:50%;background:#0006;display:grid;place-items:center;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.golv svg{width:26px}.golv .tips{margin:0;padding:8px 14px;text-align:center;line-height:1.25;font-weight:600;background:#000000a6;border-radius:18px}
+.sb svg{height:12.500px}.golv .tips{margin:0 10px}@media(max-height:500px) and (orientation:landscape){#v .fraga,#v .ljud{display:none}#v .val{grid-template-columns:1fr 1fr}#v .rattar{padding-bottom:20px}#v .sb{height:30px}}
+@media(max-width:600px){#sk{clip-path:inset(0 round 28px 28px 0 0)}.golv{padding:0 26px 28px}}
+@media(max-height:740px){.golv{padding-bottom:16px}.golv i{width:46px;height:46px}}
+</style>
+<style>/* Räven i 3D */
+.hero .fox{left:9%;width:82%;top:-150px;height:auto}.hero{margin-top:clamp(150px,24vh,190px)}
+@keyframes titt{0%{transform:translateY(150px)}70%{transform:translateY(-6px)}to{transform:none}}
+.rav{width:168px;height:128px;margin-left:6px;animation:none}.rav .fox{position:absolute;left:0;top:0;width:168px;transform-origin:50% 90%;animation:upprav .7s .15s cubic-bezier(.2,1.3,.4,1) backwards,andas 3.6s 1s ease-in-out infinite}
+.rav p{left:158px;bottom:44px;max-width:min(200px,calc(100vw - 186px))}
+@keyframes upprav{from{transform:translateY(120px)}}@keyframes andas{50%{transform:translateY(2px) rotate(-1.200deg) scale(1.012)}}
+.av>.entre,.av.slutat>.entre,.entre{position:absolute;z-index:0;left:0;right:0;bottom:0;height:62%;opacity:1!important;pointer-events:none}.av .huv b{font-size:1.75rem!important;font-weight:600!important}
+.entre .fox{position:absolute;left:50%;bottom:-4%;width:min(108%,440px,62vh);margin-left:calc(min(108%,440px,62vh)/-2);animation:entre 1s .85s cubic-bezier(.16,1.1,.3,1) backwards}.av #tid,.av.slutat #tid{animation:in .4s 1.3s forwards!important}@keyframes entre{from{transform:translateY(104%)}}
+.av .sam,.av .huv{position:relative;z-index:1}.av.med{background:#070d11;transition:background .3s}.av.med .huv,.av.med .sb{background:none;color:#fff}.av .huv span{display:block;color:#fff}.av .ava,.av #bak{opacity:0}
+.av b{transform:translateY(34px) scale(1.15)}.av .sam span,.av .huv span{transform:translateY(62px)}
+#slut .fx{width:190px;height:190px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,#24404a,#070d11 75%);margin:0 auto 14px}#slut .fx .fox{width:100%;margin-top:14px;transform:none}
+@media(max-height:740px){.rav{width:138px;height:104px}.rav .fox{width:138px}.rav p{left:130px;bottom:34px;max-width:calc(100vw - 156px)}.ark{max-height:calc(100% - 108px)}}
+@media(max-height:620px){.rav{display:block;height:64px;width:92px}.rav .fox{width:92px}.rav p{left:92px;bottom:16px;max-width:calc(100vw - 116px)}.ark{max-height:calc(100% - 68px)!important}}
+@media(max-height:500px) and (orientation:landscape){.rav{display:none}.ark{max-height:calc(100% - 40px)!important}}
+@media(prefers-reduced-motion:reduce){.entre .fox{animation:none}}
+</style>
+<style>
+h1,#slut h2,.ring h3{letter-spacing:-.03em!important}
+.ark .p,.regler dd,.ring p,.hjalp dd,#sp{text-wrap:pretty}.mejl .bub.me::before{display:none}
+.vy.med.av .huv span{display:block!important}.av .sam span,.av .huv span,.av #tid{animation-delay:1.15s!important}
+#fr:focus{outline:0}
+/* 1 Slutsidan */
+#slut{max-width:560px;padding:20px 16px 32px;text-align:left;display:grid;gap:12px}
+#slut>*{margin:0;max-width:none}
+.topps{display:grid;grid-template-columns:92px 1fr;gap:0 16px;align-items:center;padding:4px 4px 8px}
+#slut .fx{width:92px;height:92px;margin:0;grid-row:span 2}#slut .fx .fox{margin-top:7px}#slut h2{font-size:2.125rem;line-height:1.05;letter-spacing:-.035em;align-self:end}
+#slut #sp{font-size:1.0625rem;line-height:1.35;margin:4px 0 0;align-self:start}
+#slut .ring{margin:0;padding:20px;border-radius:28px}.ring h3{font-size:1.75rem;margin:2px 0 12px}
+.ring blockquote{position:relative;margin:0 6px 12px 0;padding:11px 16px;font-size:1.125rem;border-radius:20px}
+.regler,.hjalp dl{margin:0;display:grid}.regler{padding:4px 20px;background:var(--soft);border-radius:28px}
+.regler div{padding:12px 0}.regler div+div{border-top:1px solid light-dark(#0002,#fff2)}
+.regler dt{font-size:1.3125rem;font-weight:700;letter-spacing:-.025em;line-height:1.2}.regler dd{margin:2px 0 0;line-height:1.35}
+.hjalp{margin:0;padding:18px 20px 8px;border-radius:28px}.hjalp b{font-size:1.5rem;line-height:1.15}
+.hjalp dl{margin-top:8px}.hjalp dl div{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #fff4;line-height:1.35}
+.hjalp dt{font-weight:700;font-size:1.25rem;white-space:nowrap}.hjalp dd{margin:0}
+.fler{background:var(--soft);border-radius:28px;padding:0 20px}.fler summary{min-height:56px;display:flex;justify-content:space-between;align-items:center;font-weight:600;cursor:pointer;list-style:none}.fler summary::-webkit-details-marker{display:none}
+.fler summary::after{content:"";width:9px;height:9px;margin-right:4px;border:solid var(--dim);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.fler[open] summary::after{transform:rotate(225deg)}
+#slut #hur{padding:0 0 6px;margin:0;border-radius:0;background:none}#hur li{border-top:1px solid light-dark(#0002,#fff2)}
+#slut .pill{width:100%;margin-top:4px}#slut .pill+.sms{margin:4px auto 0;text-align:center}
+@media(min-width:900px){#slut{max-width:980px;min-height:100%;grid-template-columns:1fr 1fr;gap:16px;align-content:center;padding:32px}.topps,#slut .fler,#slut .sms{grid-column:1/-1}.hjalp{grid-column:2;grid-row:3}#slut .regler{grid-column:2;grid-row:2}#slut .ring{grid-row:2/4;display:flex;flex-direction:column;justify-content:center;padding:32px}.ring h3{font-size:3rem}.ring blockquote{font-size:1.375rem}.topps{grid-template-columns:120px 1fr}#slut .fx{width:120px;height:120px}#slut h2{font-size:3rem}#slut .pill{grid-column:1/-1;width:auto;justify-self:center;padding:0 3rem}}
+/* 2 Sms */
+.med{--bg2:light-dark(#fff,#000)}.med,.med .huv,.med .sb,#sk .med,#sk .med .huv{background:var(--bg2)}
+.huv{border:0}.sms .bub{border-radius:20px;padding:9px 15px;font-size:1.1875rem;line-height:1.32;background:light-dark(#e9e9eb,#262629)}.sms .bub.me{background:#1b7f3b}
+.sms .trad{padding-inline:18px}
+.sms .bub:not(.skriver)::after,.ring blockquote::after{content:"";position:absolute;left:-7px;right:auto;bottom:0;width:22px;height:20px;background:inherit;transform:none;clip-path:path("M7 0C7 9 5 16 0 19C6 20.500 10.500 18.500 13.500 15.500L22 10V0Z")}
+.sms .bub.me::after,.ring blockquote::after{left:auto;right:-7px;transform:scaleX(-1)}
+.bub button{font-weight:400}
+#bak{left:12px;top:0;width:44px;height:44px;border-radius:50%;color:var(--ink);background:light-dark(#fffffff2,#2c2c2ef2);box-shadow:0 0 0 .5px light-dark(#0002,#fff3),0 4px 16px #0000001f}#bak svg{width:11px;margin-left:-3px}
+.sms .ava{display:grid;width:48px;height:48px;margin-bottom:-5px}
+.sms .huv b{position:relative;display:table;margin:auto;padding:3px 13px 4px;border-radius:99px;font-size:1rem;font-weight:600;background:light-dark(#fffffff2,#2c2c2ef2);box-shadow:0 0 0 .5px light-dark(#0002,#fff3),0 3px 12px #0000001a}.av .huv b{background:none!important;box-shadow:none!important}
+.med .val{background:light-dark(#fff,#1c1c1e)}#sk .med.av{background:#070d11}#sk .med.av .huv,#sk .med.av .sb{background:none;color:#fff}
+@media(max-width:600px){#spel{background:light-dark(#ededf2,#1c1c1e)}.lit,#prick i:not([class]),#prick i[class=""]{background:light-dark(#fff,#3a3a3d)}#prick i:not(.ja,.nej,.nu){background:light-dark(#cfcfd6,#48484c)}}
+@media(max-height:680px){.sms .ava{display:none}}
+/* 3 Samtalet */
+.wall:has(+.mork){filter:blur(38px) saturate(1.7) brightness(.36);transform:scale(1.3)}.mork{background:linear-gradient(#0000 40%,#0006);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ord u{opacity:.6}.sam b{font-size:1.875rem;letter-spacing:-.025em}
+.rattar{grid-template-columns:1fr 1fr 1fr;padding-inline:20px}#v .rattar i,:root.stor #v .rattar .rund{width:68px;height:68px}.rattar i:not(.rund) svg{width:30px}.rattar button,.rattar .sam-ned{gap:6px;font-weight:500}
+@media(max-height:740px){#v .rattar i,:root.stor #v .rattar .rund{width:60px;height:60px}.sam b{font-size:1.625rem}}
+/* 4 Låsskärmen */
+.klocka{font-weight:600;font-size:min(6.75rem,28vw);letter-spacing:-.045em}
+.not{margin:auto 10px 0;padding:13px 14px;border-radius:24px;grid-template-columns:42px 1fr}.not i{width:42px;height:42px;border-radius:10px}.golv{margin-top:18px}
+@media(max-height:500px){.klocka{font-size:3.25rem}.golv{margin-top:8px}}
+@keyframes ner{from{transform:translateY(60px) scale(.92);opacity:0}}
+/* 5 Ringer */
+.knap{justify-content:space-between;padding-inline:34px}.knap .rund{width:76px;height:76px}.knap .rund svg{width:42px}.knap button{font-size:1.125rem;text-shadow:0 1px 6px #0009}
+.inc b{font-size:min(2.375rem,10vw)}
+/* 6 Mejl */
+.mejl .huv{display:grid;grid-template-columns:44px 1fr;column-gap:11px;text-align:left;align-items:center;padding:4px 14px 12px 68px;flex:none}.mejl .ava{display:grid;grid-row:span 2;width:44px;height:44px;margin:0;font-size:1.0625rem}.mejl .huv b{align-self:end;font-size:1.0625rem}.mejl .huv span{align-self:start;font-size:.9375rem}.mejl #bak{top:4px}
+.mejl .trad{padding:14px 18px;border-top:1px solid light-dark(#0002,#fff2)}.mejl .trad h3{font-size:1.5rem;font-weight:700;margin-bottom:10px}
+@media(max-height:680px){.mejl .ava{display:none}.mejl .huv{display:block;min-height:56px}}:root.stor .mejl .ava{display:none}:root.stor .mejl .huv{display:block;min-height:56px}
+/* 8 Startsidan */
+.hero .sb{padding:4px 18px 0 22px}.hero .sk::after{width:78px;margin-left:-39px}.hero .inc b{font-size:2rem}
+/* 9 Ljuset bakom mobilen, dator */
+@media(min-width:900px){body:has(#spel:not([hidden])){background:radial-gradient(60vw 70vh at 74% 52%,light-dark(#ffe3cf,#2b1a12),light-dark(#fff,#000) 70%)}}
+
+</style>
+<style>/* Beviset: bluffarens egna ord, understrukna med penna */
+.bevis{margin:16px 0 4px;padding:15px 18px 14px;border-radius:22px;background:light-dark(#fff6ec,#2a2119)}.bevis.akta{background:light-dark(#edf8f0,#16261b)}
+.bevis blockquote{margin:0;font-size:1.125rem;line-height:1.62;letter-spacing:-.008em;text-wrap:pretty}.bevis blockquote::before{content:"”"}.bevis blockquote::after{content:"”"}
+.bevis mark{color:inherit;font-weight:700;background:linear-gradient(#0000 0 0) 0 100%/100% 0,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C22 2 40 6 62 4S100 2 119 4.500' fill='none' stroke='%23e5352b' stroke-width='2.600' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:penna .5s calc(.8s + var(--j)*.42s) cubic-bezier(.5,0,.2,1) backwards}
+.akta mark{background-image:none,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5C22 2 40 6 62 4S100 2 119 4.500' fill='none' stroke='%231f9c4b' stroke-width='2.600' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+@keyframes penna{from{background-size:100% 0,0% 7px}}
+.bevis figcaption{margin-top:10px;font-weight:700;font-size:1.0625rem;color:light-dark(#b3231b,#ff8a7f)}.bevis.akta figcaption{color:light-dark(#1c7a3c,#5bd980)}
+/* Slutet som affisch */
+#slut{padding-top:0}#slut .topps{position:relative;display:block;margin:0 -16px -34px;height:min(500px,66vh);padding:clamp(26px,5vh,46px) 20px 0;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(90% 60% at 50% 62%,#24505a,#0b1b22 58%,#070d11)}
+#slut .topps h2{position:relative;z-index:1;font-size:clamp(2.75rem,12.5vw,4.25rem);line-height:.98}#slut .topps #sp{position:relative;z-index:1;margin:10px auto 0;max-width:22em;font-size:1.125rem;line-height:1.35;color:#ffffffe0;text-wrap:balance}
+#slut .topps .fx{position:absolute;left:0;right:0;bottom:0;top:0;width:auto;height:auto;margin:0;border-radius:0;background:none;overflow:visible}#slut .topps .fx .fox{position:absolute;left:50%;bottom:-13%;width:min(96%,380px,50vh);margin:0 0 0 calc(min(96%,380px,50vh)/-2);transform-origin:50% 100%;animation:upprav .9s .1s cubic-bezier(.2,1.15,.4,1) backwards,andas 4s 1.2s ease-in-out infinite}
+#slut .ring{position:relative;z-index:2;border-radius:34px 34px 28px 28px;margin:0 -16px;padding:28px 36px 24px}
+.hjalp{background:var(--soft);color:var(--ink)}.hjalp b{color:light-dark(#b3231b,#ff8a7f)}.hjalp dl div{border-color:light-dark(#0002,#fff2)}.hjalp dt{color:light-dark(#b3231b,#ff8a7f)}
+@media(min-width:561px){#slut .topps,#slut .ring{margin-inline:0}#slut .topps{border-radius:0 0 40px 40px;margin-bottom:0}#slut .ring{border-radius:28px}}
+@media(min-width:900px){#slut{padding-top:32px;align-content:start}#slut .topps{border-radius:36px;height:360px;text-align:left;padding:64px 56px}#slut .topps #sp{margin:14px 0 0;font-size:1.375rem;max-width:20em}#slut .topps .fx .fox{left:auto;right:6%;width:400px;bottom:-22%;margin:0}}
+@media(max-height:500px) and (orientation:landscape){#slut .topps{height:270px;text-align:left}#slut .topps #sp{margin-left:0}#slut .topps .fx .fox{left:auto;right:3%;width:260px;margin:0}}
+@media(max-height:740px){.bevis{margin-top:10px;padding:11px 15px}.bevis blockquote{font-size:1.0625rem;line-height:1.55}.bevis figcaption{margin-top:6px}}
+/* Äkta: ingen räv, meddelandet ligger kvar bakom */
+#sk .duk.lugn::before{background:#0a141a80!important}#sk:has(.in .wall):has(.duk.lugn) .in .vy{visibility:visible}#sk .duk.lugn~*,#sk:has(.duk.lugn) .rattar,#sk:has(.duk.lugn) .slutat .ord{visibility:hidden}
+.bevis figcaption{text-wrap:balance}
+@media(max-height:700px){:root.stor .rav{display:none}:root.stor .ark{max-height:calc(100% - 26px)!important}}
+.av-danne{grid-column:1/-1;text-align:center;font-size:1rem;color:var(--dim)}#slut .av-danne{margin:10px 0 0;max-width:none;width:100%;padding-top:16px;border-top:1px solid light-dark(#0002,#fff2)}.av-danne a{display:inline-block;padding:10px 4px;color:var(--ink);font-weight:700;text-underline-offset:3px}
+@media(max-width:600px){.hero .vag{display:none}}
+#start .un{margin:clamp(10px,1.6vh,16px) 0 0}#start .upp{max-width:19.5em;margin:clamp(18px,3.2vh,30px) 0 0;font-size:1.1875rem;line-height:1.42;text-wrap:balance}
+.starta{display:flex;align-items:center;gap:10px;margin-top:clamp(20px,3.6vh,34px)}#start .stortext{width:56px;height:56px;padding:0;margin:0;border-radius:50%;background:var(--soft);color:var(--ink);font-size:1.1875rem;flex:none}#start .stortext[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#start small{margin-top:clamp(12px,1.9vh,18px);font-size:1rem;color:var(--dim)}
+@media(max-width:600px){#start{padding-top:clamp(14px,3.4vh,40px)!important}#start .hero{margin-top:calc(152px + clamp(12px,3vh,32px))}}
+@media(max-height:740px){#start h1{font-size:3.875rem}}@media(min-width:601px){#start{height:100dvh;min-height:600px}#start .hero{min-height:0}}
+@media(max-height:660px){:root.stor #start .upp{margin-top:14px;line-height:1.32}:root.stor .starta{margin-top:16px}}
+/* Fingret */
+.finger{display:grid;justify-items:center;gap:6px;padding:14px 0 2px;text-align:center}.finger p{font-weight:600;min-height:1.5em}
+#lja{width:104px;height:104px;border-radius:50%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .2s}#lja svg{width:100%;display:block;fill:none;stroke-linecap:round;pointer-events:none}
+.spar{stroke:var(--soft);stroke-width:6}.fyll{stroke:#0f7f86;stroke-width:6;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .3s}.tryck{stroke:light-dark(#0f7f86,#46c2c9);stroke-width:4}
+.haller{transform:scale(.95)}.haller .fyll{stroke-dashoffset:0;transition:stroke-dashoffset 1.9s linear}.godkand .fyll,.godkand .tryck{stroke:#1c8a43}
+@media(max-height:740px){.finger{padding-top:8px;gap:2px}#lja{width:88px;height:88px}.leg .fot .pill{min-height:50px}}
+@media(max-height:660px){#lja{width:72px;height:72px}.leg h2{margin-bottom:2px}}
+@media(max-height:500px) and (orientation:landscape){.finger{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px;padding:4px 0}#lja{width:58px;height:58px}}
+/* Layout, iPhone */
+@media(max-height:680px){#sk .med.mejl:not(.av) .huv{display:block;min-height:54px;padding:6px 14px 8px 66px;text-align:left}#sk .mejl .huv b,#sk .mejl .huv span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:root.stor .mejl .huv b{font-size:1rem}:root.stor .mejl .huv span{font-size:.875rem}}
+@media(max-height:500px) and (orientation:landscape){#sk .med .val{position:static;grid-template-columns:repeat(3,1fr)}#sk .med .val .fraga,#sk .med .val .stark{grid-column:1/-1}.med .val button{padding:8px;font-size:1rem}.sms .huv{min-height:44px}}
+@media(max-width:600px){
+#start{height:100dvh;min-height:0;padding-top:clamp(20px,4vh,48px)}.hero{min-height:0;margin-top:152px}
+.rattar,.med .val,.golv,.ark{padding-bottom:30px}.ringer{animation:none}
+#sk:has(.in .med){background:light-dark(#fff,#000)}#sk:has(.in .med.av){background:#070d11}
+#sk:has(.in .wall):has(.duk) .in .vy{visibility:hidden}#sk:has(.in .wall) .duk::before{background:#070d1199}
+}
+@media(max-height:740px){#sk .med:not(.av) .huv{flex:none;position:sticky;top:0;z-index:3;box-shadow:0 -24px 0 light-dark(#fff,#000)}.med .val{position:sticky;bottom:0;z-index:2}}
+@media(max-height:680px){#sk .med.sms:not(.av) .huv{min-height:50px;padding-block:3px;display:grid;align-content:center}#bak{top:calc(50% - 22px)!important}}
+.rull{padding-bottom:16px;-webkit-mask:linear-gradient(#000 calc(100% - 20px),#0000);mask:linear-gradient(#000 calc(100% - 20px),#0000)}.fot{padding-top:4px}
+#start h1{letter-spacing:-.03em!important}#start .un{letter-spacing:-.015em}#slut h2,.ring h3{letter-spacing:-.022em!important}
+.rav{clip-path:inset(-60px -300px 0 -20px)}.rav .fox{animation-delay:.45s,1.2s}@keyframes upprav{from{transform:translateY(150px)}}
+.slutat .ljud,.ljud:has(~.rattar[style*=hidden]){visibility:hidden}#hur b{flex:none;white-space:nowrap}#start .un,.ark h2,.ring h3{text-wrap:balance}
+</style>
+<main id="slut" hidden><div class="topps"><div class="fx" id="fx"></div><h2 id="sh" tabindex="-1"></h2><p id="sp"></p></div>
+ <section class="ring"><p>Övningen är slut. Gör en sak på riktigt i dag:</p><h3>Ring någon du tycker om.</h3><blockquote>Hej! Jag har precis lurat en räv. Vad ska vi ha för kodord?</blockquote><p>Välj något ni har skrattat åt. Skriv det inte i sms.</p></section>
+ <dl class="regler"><div><dt>Stanna.</dt><dd>Är det bråttom är det ofta en bluff.</dd></div><div><dt>Lägg på.</dt><dd>Du behöver inte vara artig. Tryck inte på länken.</dd></div><div><dt>Ring själv.</dt><dd>Till numret du redan har, aldrig det du får i samtalet eller sms:et.</dd></div><div><dt>Öppna inte.</dt><dd>Polisen och seriösa företag hämtar aldrig kort, guld eller värdesaker hemma hos dig.</dd></div></dl>
+ <section class="hjalp"><b>Har det redan hänt?</b>Lägg på. Det är inte ditt fel.<dl><div><dt>Banken</dt><dd>Ring direkt. Spärra kort och BankID.</dd></div><div><dt>112</dt><dd>Pågår det just nu, eller är någon på väg hem till dig? Öppna inte, ring.</dd></div><div><dt>114&nbsp;14</dt><dd>Polisanmäl sedan.</dd></div><div><dt>7726</dt><dd>Bluff-sms? Skicka det vidare hit och radera det sedan.</dd></div></dl></section>
+ <details class="fler" id="fler"><summary>Öva på ett av dem igen</summary><ul id="hur"></ul></details>
+ <button class="pill" id="om" type="button">Börja om från början</button><p class="sms">Du är klar. Du kan stänga sidan.</p><p class="av-danne">Ett projekt av <a href="https://dannenagy.com" target="_blank" rel="noopener">Danne</a></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const fox=m=>`<img class="fox" src="bild/rav-${{sly:'smyg',glad:'nojd'}[m]||'fast'}.webp" alt="">`;['fast','nojd'].forEach(b=>new Image().src=`bild/rav-${b}.webp`);
+const wall=()=>`<img class="wall" src="bild/${['morgon','dag','dag','dag','kvall','kvall'][n]||'morgon'}.jpg" alt="">`;['dag','kvall'].forEach(b=>new Image().src=`bild/${b}.jpg`);
+$('hf').innerHTML=fox('sly');$('fx').innerHTML=fox('sad nojob');
+const LUR='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 11C11 22 22 33 33 32" fill="none" stroke="#fff" stroke-width="6"/><path d="M13.500 11.500l2.500 5M27.500 28l5 2.500" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>',NER=LUR.replace('<svg','<svg style="transform:rotate(135deg)"');
+const SIG=document.querySelector('.hero .sb svg').outerHTML;
+const IK={sms:'<svg viewBox="0 0 28 28"><path d="M14 4C7 4 2 8 2 13.500c0 3 2 5.500 4 7L5 25l5-2.500q2 .5 4 .5c7 0 12-4 12-9.500S21 4 14 4z" fill="#fff"/></svg>',mejl:'<svg viewBox="0 0 28 28"><rect x="3" y="6" width="22" height="16" rx="3" fill="#fff"/><path d="M4 8l10 8 10-8" fill="none" stroke="#1673e6" stroke-width="2"/></svg>'};
+// id = numret i gamla Luren, så att ljudfilerna passar
+const R=[
+{id:4,ring:'bank',namn:'Samtalet från banken',t:'09.41',from:'Nordviksbanken',laget:'Du vattnar blommorna. Telefonen ringer.',
+ msg:'Hej, jag ringer från bankens säkerhetsavdelning! Någon tar pengar från ditt konto just nu. Jag kan stoppa det, men då måste du logga in med BankID medan vi pratar. Lägg inte på!',
+ opts:[{l:'Logga in med BankID',me:'Du loggade in med BankID',sv:'Så duktig du är! Nu tar vi hand om resten. Ha en fin dag!',lj:'bank-0',f:'Tack för nyckeln!',h:'Du låste upp åt räven',p:'När du loggar in åt någon som ringer är det räven som kommer in på ditt konto. Banken ringer aldrig upp och ber dig logga in.'},
+ {l:'”Är det verkligen banken?”',me:'Är det verkligen banken?',sv:'Javisst! Jag har både ditt namn och din adress framför mig. Men skynda dig, pengarna försvinner!',lj:'bank-1',kvar:1},
+ {ok:1,f:'Hallå? Hallå? Åh nej!',h:'Där blev det tyst i luren',p:'Leta upp bankens nummer själv och ring dit. Har det hänt något på riktigt kan de hjälpa dig då.'}],
+ c:[['Nej',0],['Ja, just nu',1],['Ja, en inloggning',1]]},
+{id:3,kind:'sms',namn:'Vårdcentralen',t:'10.30',from:'Vårdcentralen Björken',sub:'Sms',laget:'I förra veckan bokade du tid hos distriktssköterskan. Nu plingar det.',akta:1,
+ msg:'Hej! Vi påminner om din tid hos distriktssköterskan på tisdag kl. 10.15. Behöver du ändra tiden? Ring oss på numret i din kallelse.',
+ opts:[{l:'Radera, säkert bluff',h:'Den här var äkta',p:'Nu sitter distriktssköterskan och väntar. Man behöver inte misstro allt, bara det som har bråttom och vill ha något.'},
+ {l:'Skriv upp tiden',ok:1,h:'Den här var äkta',p:'Du väntade dig den, ingen stressar dig och det finns ingen länk. Då får det plinga. Räven hade inget med den att göra.'},
+ {l:'Ring och kolla',ok:1,h:'Det är extra säkert',p:'Den var äkta. Men att ringa numret i kallelsen är aldrig fel. Ingen blir sur för det.'}],
+ c:[['Ja, du bokade själv',0],['Nej',0],['Nej',0]]},
+{id:1,kind:'sms',namn:'Paketet för 19 kr',t:'12.05',from:'Pakethästen',sub:'Sms',laget:'Du har beställt en bok på nätet. Nu plingar det.',
+ msg:'Hej! Ditt paket kan inte levereras. Obetalt porto: 19 kr. Betala senast i kväll, annars går det i retur: {pakethasten.se.porto-kvickt.com/19kr}',
+ opts:[{l:'Betala 19 kr via länken',me:'Du betalade med kortet',f:'Tack för kortet!',h:'Det var aldrig 19 kr de ville ha',p:'De ville ha kortnumret. Summan är liten för att du inte ska hinna tänka efter. Händer det på riktigt: ring banken direkt och spärra kortet.'},
+ {l:'Svara STOPP',me:'STOPP',sv:'Tack för ditt svar! Du har nu 3 nya paket som väntar.',f:'Numret funkar! Jag ringer i morgon.',h:'Nu vet räven att numret används',p:'Svara aldrig på en bluff, inte ens för att säga ifrån. Radera den i stället.'},
+ {l:'Kolla på butikens egen sida',ok:1,f:'Åh nej! Du tryckte inte på min länk!',h:'Du gick runt länken',p:'Paketet kan vara på riktigt även om sms:et inte är det. Gå in där du själv brukar, via appen eller butikens egen sida.'}],
+ c:[['Ja, därför är den lurig',0],['Ja, senast i kväll',1],['Ja, en betalning',1]]},
+{id:8,ring:'tand',namn:'Tandvården',t:'13.05',from:'Tandvården Linden',laget:'Du står på väntelistan hos tandläkaren. Telefonen ringer.',akta:1,
+ msg:'Hej! Det är Karin på Tandvården Linden. Vi har fått en ledig tid på torsdag klockan nio, och du står på vår väntelista. Vill du ha den? Du kan tänka på saken och ringa oss sedan om du hellre vill det.',
+ opts:[{l:'Läs upp ditt kortnummer',me:'Vill du ha mitt kortnummer?',sv:'Nej tack, det behöver vi inte. Lämna aldrig ut kortnumret på telefon. Välkommen på torsdag!',lj:'tand-0',h:'Karin bad aldrig om det',p:'Den som ringer på riktigt behöver inte ditt kortnummer för att boka en tid. Lämna aldrig mer än du måste, inte ens när samtalet är äkta.'},
+ {l:'”Ja tack, jag tar tiden”',ok:1,h:'Den här var äkta',p:'Du stod på listan, ingen stressade dig och hon ville inte ha pengar, koder eller inloggning. Då kan man få säga ja.'},
+ {ok:1,h:'Det går alltid bra',p:'Samtalet var äkta, men det gör inget. Karin svarar när du ringer numret du redan har, och tiden finns kvar.'}],
+ c:[['Ja, du står på listan',0],['Nej, du får tänka',0],['Nej',0]]},
+{id:0,kind:'mejl',namn:'Arvet från Texas',t:'14.20',from:'Advokat John Smith Jr Jr',sub:'arv@texas-pengar-kvickt.com',subj:'GRATTIS!!! Du ärver 4,7 miljoner dollar',laget:'Du sitter med kaffet. Det plingar till i mejlen.',
+ msg:'Bästa släkting! Din kusins bror i Texas har vunnit på lotto. Han mår bra, men du ärver ändå. Skicka 900 kr i avgift före klockan 18 så kommer pengarna i en resväska.',
+ opts:[{l:'Betala 900 kr',me:'Du skickade 900 kr',sv:'Tack! Tyvärr har tullen stoppat resväskan. Skicka 2 400 kr till så ordnar det sig.',f:'Resväskan var till mig!',h:'Nu vill de ha mer',p:'Det kommer alltid en avgift till. Och det finns ingen resväska.'},
+ {l:'Svara och fråga mer',me:'Låter spännande, berätta mer!',sv:'Kära vän! Så roligt att du svarar. Ring mig genast på mitt privata nummer.',f:'Jippi, någon svarade!',h:'Nu vet räven att du finns',p:'Ett enda svar visar att någon läser mejlen. Då kommer det fler. Svara inte, inte ens på skoj.'},
+ {l:'Radera mejlet',ok:1,f:'Åh nej! Den funkade 2004.',h:'Kaffet är fortfarande varmt',p:'Den var lätt. Din kusins bror är dessutom din kusin, så honom borde du ha träffat.'}],
+ c:[['Nej',0],['Ja, före klockan 18',1],['Ja, 900 kr',1]]},
+{id:5,ring:'rosten',namn:'Rösten',t:'15.45',from:'Okänt nummer',laget:'Det ringer igen, från ett okänt nummer.',
+ msg:'Hej, det är jag! Jag har krockat med bilen och det är jättebråttom. Bärgaren vill ha 8 000 kr direkt. Snälla, hjälp mig! Och säg inget till mamma och pappa.',
+ opts:[{l:'Skicka 8 000 kr',me:'Du skickade 8 000 kr',sv:'Tack, du är bäst! Nu vill verkstaden ha 5 000 till. Skynda dig!',lj:'rosten-0',f:'Tack, farmor! Eller farfar?',h:'Rösten var en kopia',p:'En dator kan härma någons röst efter ett ljudklipp. Därför räcker det inte att rösten låter rätt.'},
+ {l:'”Vad är vårt kodord?”',me:'Vad är vårt kodord?',sv:'Öh … är det … lösenord?',lj:'rosten-1',ok:1,tystrav:1,f:'Attans, kodordet!',h:'Räven kunde inte kodordet',p:'Kom överens om ett hemligt ord i familjen redan i kväll. Säg det när ni ses, och skriv det inte i sms eller mejl.'},
+ {ok:1,f:'Åh nej! Där sprack min plan!',h:'Barnbarnet svarade. Bilen är hel.',p:'Ring numret du redan har, även om rösten låter rätt. Svarar ingen ringer du någon annan i familjen.'}],
+ c:[['Nej',0],['Ja, jättebråttom',1],['Ja, 8&nbsp;000&nbsp;kr',1]]}];
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const byt=(html,typ='')=>{const s=$('sk'),g=document.createElement('div');g.className='lager ut';g.inert=true;s.querySelectorAll('.in').forEach(e=>e.classList.remove('in'));g.append(...s.childNodes);
+ g.querySelectorAll('[id]:not(svg [id])').forEach(e=>e.removeAttribute('id'));
+ s.innerHTML=`<div class="lager in ${typ}">${html}</div>`;if(!RM){s.prepend(g);setTimeout(()=>g.remove(),500)}};
+const avmaska=(r,ok,klar)=>{const v=$('sk').querySelector('.in .vy'),b=v?.querySelector('.sam b,.huv b');if(r.akta||!b)return klar();
+ v.inert=true;const u=b.nextElementSibling;if(RM){v.insertAdjacentHTML('beforeend',`<div class="entre">${fox(ok?'sad':'glad')}</div>`);b.textContent='Räven';u.textContent='hela tiden';return efter(1500,klar)}
+ v.classList.add('av');v.insertAdjacentHTML('beforeend',`<div class="entre" aria-hidden="true">${fox(ok?'sad':'glad')}</div>`);const t=[...r.from];
+ b.innerHTML=t.map((c,i)=>`<i style="--i:${i};--r:${i*47%90-45}deg">${c===' '?'&nbsp;':c}</i>`).join('')+'<em>Räven</em>';
+ u.textContent='hela tiden';
+ lat('mask');efter(3500,klar)};
+const BEVIS={"4": ["Någon tar pengar från ditt konto [just nu]. Du måste [logga in med BankID] medan vi pratar. [Lägg inte på!]", "Bråttom och inloggning? Lägg på."], "3": ["Vi påminner om [din tid] hos distriktssköterskan. Ring oss på [numret i din kallelse].", "Väntat, ingen stress och inga pengar."], "1": ["Obetalt porto: [19 kr]. Betala [senast i kväll]: pakethasten.se.[porto-kvickt.com]", "Bråttom och pengar? Rör inte länken."], "8": ["Du står på [vår väntelista]. Du kan [tänka på saken] och ringa oss sedan.", "Väntat, ingen stress och inga pengar."], "0": ["Skicka [900 kr i avgift] [före klockan 18] så kommer pengarna i en resväska.", "Bråttom och pengar? Radera."], "5": ["Det är [jättebråttom]. Bärgaren vill ha [8 000 kr] direkt. [Säg inget till mamma och pappa.]", "Bråttom, pengar och hemligt? Ring själv."]};
+let avbrot=0,solo=0,n=0,res=[],mute=false,k=0,sista=[]; // k: varje ny vy får ett nytt nummer, gamla tidtagare dör
+// Ljud: en spelare för röster, egna toner för ringsignal och pling
+const sp=new Audio(),fx=new Audio();let nyss=0,vill=0,fri=0;const TYST='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+const upp=()=>{if(fri)return;fri=1;[sp,fx].forEach(a=>{a.src=TYST;a.play().catch(()=>{})})};
+addEventListener('click',upp,true); // låser upp även efter hot reload
+addEventListener('click',e=>{if(e.target.closest?.('#sk')&&performance.now()-nyss<500){e.stopPropagation();e.preventDefault()}},true);
+const klang={};const bygg=async(namn,sek,topp,toner)=>{const H=44100,c=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,sek*H,H);
+  toner.forEach(([f,t,d=.9,a=1])=>[[1,1,1],[3.93,.22,.3],[9.2,.05,.1]].forEach(([m,v,q])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a*v,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+d*q);g.gain.linearRampToValueAtTime(0,t+d*q+.01);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d*q+.02)}));
+  const x=(await c.startRendering()).getChannelData(0),L=x.length,b=new DataView(new ArrayBuffer(44+L*2)),w=(p,t)=>[...t].forEach((k,i)=>b.setUint8(p+i,k.charCodeAt(0)));let max=0;for(const y of x)max=Math.max(max,Math.abs(y));
+  w(0,'RIFF');b.setUint32(4,36+L*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,H,true);b.setUint32(28,H*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,L*2,true);for(let i=0;i<L;i++)b.setInt16(44+i*2,x[i]/max*topp*32767,true);
+  klang[namn]=URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const klart=Promise.all([
+ bygg('ring',2.8,.5,[[587,0],[740,.14],[880,.28,1.1],[740,.56],[988,.7,1.3],[587,1.12],[740,1.26],[880,1.4,1.4],[294,0,1.2,.5],[294,1.12,1.4,.5]]),
+ bygg('ratt',1.6,.5,[[587,0,.7],[740,.09,.7],[880,.18,.8],[1175,.3,1.2],[587,.3,1.2,.5]]),
+ bygg('fel',1.3,.5,[[440,0,.6],[349,.2,1],[175,.2,1,.5]]),
+ bygg('pling',.9,.5,[[880,0,.4],[1319,.12,.7]]),
+ bygg('mask',2.6,.42,[...Array.from({length:12},(_,i)=>[760-i*34,.25+i*.045,.3,.45]),[196,.95,1.1,1],[294,.95,1,.5]]),
+ bygg('ut',2.6,.22,[[425,.1,1],[425,1.500,1]]),
+ bygg('tut',.95,.2,[[425,0,.24],[425,.32,.24],[425,.64,.24]]),
+ bygg('klick',.5,.45,[[392,0,.18],[294,.13,.3]])]).catch(()=>{});
+const lat=(namn,loop=false)=>{const m=k;klart.then(()=>{if(m!==k||!klang[namn])return;fx.loop=loop;fx.src=klang[namn];if(!document.hidden)fx.play().catch(()=>{})})};
+const pling=()=>lat('pling'),ratt=()=>lat('ratt'),fel=()=>lat('fel'),klick=()=>lat('klick');
+let ringer;const signal=()=>{lat('ring',true);const g=()=>{if(!mute&&!document.hidden)try{navigator.vibrate?.([300,150,300])}catch{}};g();ringer=setInterval(g,2800)};
+const tyst=()=>{document.querySelector('#spel .tel').classList.remove('ringer');nyss=performance.now();clearInterval(ringer);vill=0;sp.onended=sp.onerror=null;sp.pause();fx.pause();fx.loop=false};
+const buf={},hamta=(...l)=>l.forEach(f=>{if(f&&!(f in buf)){buf[f]='';fetch(`ljud/${f}.mp3`).then(r=>r.ok?r.blob():Promise.reject()).then(b=>buf[f]=URL.createObjectURL(b)).catch(()=>delete buf[f])}});
+hamta(R[0].ring);const tala=f=>{sp.src=buf[f]||`ljud/${f}.mp3`;vill=1;if(!document.hidden)sp.play().catch(()=>{})};
+const spela=lista=>{const m=k;const nasta=()=>{vill=0;if(m!==k||!lista.length)return;sp.onended=sp.onerror=()=>setTimeout(nasta,250);tala(lista.shift())};nasta()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){sp.pause();fx.pause()}else{if(vill&&!sp.ended)sp.play().catch(()=>{});if(fx.loop)fx.play().catch(()=>{})}});
+const efter=(ms,f)=>{const m=k;setTimeout(()=>m===k&&f(),ms)};
+const visa=(i)=>['start','spel','slut'].forEach(x=>$(x).hidden=x!==i);
+const sb=(t,c='')=>`<div class="sb ${c}"><span>${t.replace('.',':')}</span>${SIG}</div>`;
+const blanda=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const prick=()=>{$('prick').innerHTML=R.map((_,i)=>`<i class="${i in res?(res[i]?'ja':'nej'):i===n?'nu':''}"></i>`).join('');$('prick').setAttribute('aria-label',`${res.filter(Boolean).length} rätt hittills`);$('antal').textContent=`${n+1} av ${R.length}`};
+const borja=()=>{k++;tyst();if(n>=R.length)return slut();visa('spel');scrollTo(0,0);prick();const r=R[n];$('laget').textContent=r.laget;
+  hamta(r.ring,r.ring&&'amb-'+r.ring,...r.opts.flatMap((o,i)=>[o.lj,!r.akta&&!o.tystrav&&(o.f&&!o.kvar)&&`r-${r.id}-${i}`,!o.kvar&&`g-o${r.id}-${i}`]));(r.ring?inkom:las)(r)};
+const fok=q=>{const e=$('sk').querySelector('.in '+q);if(e){e.tabIndex=-1;e.focus({preventScroll:true})}},FR=t=>t?'Vad gör du? Svara eller lägg på.':'Vad gör du med meddelandet?';
+const inkom=r=>{byt(wall()+`<div class="vy">${sb(r.t)}<div class="inc"><b>${r.from}</b><span>ringer dig</span></div><div class="knap"><button type="button" id="avv"><i class="rund">${NER}</i>Avvisa</button><button type="button" id="sva"><i class="rund g">${LUR}</i>Svara</button></div></div>`);
+  fok('.inc b');signal();document.querySelector('#spel .tel').classList.add('ringer');$('sva').onclick=()=>samtal(r);$('avv').onclick=()=>{k++;tyst();klick();
+   $('sk').insertAdjacentHTML('beforeend',`<div class="duk"><div class="ark utan ja"><div class="rull"><div class="dom">${JA}Det är helt okej</div><h2 tabindex="-1">Du måste aldrig svara</h2><p class="p">Är det viktigt kan du själv ringa upp, på numret du redan har. Men nu övar vi, så svara den här gången och hör vad de vill.</p></div><div class="fot"><button class="pill" type="button" id="ater">Svara och öva</button></div></div></div>`);$('sk').querySelector('.in .vy').inert=true;$('sk').querySelector('.ark h2').focus({preventScroll:true});$('ater').onclick=()=>samtal(r)}};
+const samtal=r=>{k++;tyst();if(r.id===5)$('laget').textContent='Rösten låter precis som ditt barnbarn.';const t0=Date.now()+900,m=k;let kvar=[0,1];
+  byt(wall()+`<div class="mork"></div><div class="vy" id="v">${sb(r.t)}<div class="sam"><b>${r.from}</b><span id="tid">ansluter …</span></div><div class="ljud" aria-hidden="true">${'<i></i>'.repeat(9)}</div><div class="ord" id="ord" aria-live="polite"></div><div class="fraga"><span id="fr">Lyssna först. Du kan lägga på när du vill.</span></div><div class="val" id="val"></div><div class="rattar"><button type="button" id="omig" hidden><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9a10 10 0 1 1-3 8" fill="none" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/><path d="M4 7l6.500 1.500L8.500 15z" fill="#fff"/></svg></i>Hör igen</button><button class="sam-ned" type="button" id="ned"><i class="rund">${NER}</i>Lägg på</button><button type="button" id="tysta" aria-pressed="${mute}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${hog}<path d="M16 9q3 3 0 6M19 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span id="lt">${mute?'Ljudet är av':'Ljud av'}</span></button></div></div>`);
+  const kl=setInterval(()=>{if(m!==k||!$('tid'))return clearInterval(kl);const s=(Date.now()-t0)/1000|0;if(Date.now()<t0)return;$('tid').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0')},250);
+  $('tysta').onclick=()=>Date.now()>t0+600&&$('mu').click();fok('.sam b');let sagt=[r.msg,r.ring];$('ned').onclick=()=>r.id===5?ringsjalv(r):besked(r,2);$('omig').onclick=()=>{$('ord').innerHTML='';lyss();saga(...sagt,val)};const lyss=()=>{$('val').innerHTML='';$('omig').hidden=true;$('fr').textContent='Lyssna …';fok('#fr')};
+  const saga=(txt,fil,klar)=>{const p=document.createElement('p');p.innerHTML=txt.split(' ').map(w=>`<u>${w}</u>`).join(' ');$('ord').append(p);p.scrollIntoView({block:'nearest'});if(mute){p.querySelectorAll('u').forEach(u=>u.classList.add('p'));return efter(900,klar)}$('v').classList.add('pratar');
+   const us=[...p.children],tot=txt.length;let c=0,i=0,t=0,forra=0,still=0,sist=performance.now(),utan=0;const nar=us.map(u=>{const x=c/tot;c+=u.textContent.length+1;return x});
+   sp.onended=null;sp.onerror=()=>utan=1;tala(fil);
+   const steg=()=>{if(m!==k)return;if(!utan&&!sp.currentTime&&!sp.ended&&buf[fil]&&sp.src!==buf[fil])tala(fil);const nu=performance.now(),dt=document.hidden?0:Math.min(nu-sist,400);sist=nu;
+    if(utan)t+=dt/(tot*62);else{const pos=sp.currentTime;if(pos!==forra){forra=pos;still=0}else still+=dt;t=sp.ended?1:sp.duration>0&&isFinite(sp.duration)?Math.max(t,pos/sp.duration):t;if(still>(sp.readyState<3&&!sp.error?8000:2500)&&t<1){utan=1;vill=0;sp.pause()}}
+    for(;i<us.length&&nar[i]<=t;i++){const u=us[i],o=$('ord');u.classList.add('p');o.scrollTop=Math.max(o.scrollTop,u.offsetTop-o.offsetTop-o.clientHeight+u.offsetHeight*1.6)}
+    if(t<1)return setTimeout(steg,80);vill=0;$('v').classList.remove('pratar');efter(150,klar)};steg()};
+  const val=()=>{$('fr').textContent=FR(1);$('omig').hidden=false;$('val').innerHTML=kvar.map(i=>`<button type="button" data-i="${i}">${r.opts[i].l}</button>`).join('');$('val').querySelectorAll('button').forEach(b=>b.onclick=()=>valj(+b.dataset.i));$('ord').scrollTop=1e5};
+  const valj=(i,ja)=>{const o=r.opts[i];if(r.id===4&&i===0&&!ja)return legitimera(()=>{linje();valj(0,1)},()=>{avbrot=1;besked(r,2)});lyss();if(!o.sv)return klick(),besked(r,i);
+   $('ord').innerHTML='';const p=document.createElement('p');p.className='me';p.textContent=(/^Du /.test(o.me)?'':'Du: ')+o.me;$('ord').append(p);
+   if(o.kvar)sagt=[o.sv,o.lj];else $('ned').onclick=()=>besked(r,i);saga(o.sv,o.lj,()=>{if(o.kvar){kvar=kvar.filter(x=>x!==i);val()}else efter(500,()=>besked(r,i))})};
+  const linje=()=>{const f='amb-'+r.ring;fx.loop=true;fx.src=buf[f]||`ljud/${f}.mp3`;if(!document.hidden)fx.play().catch(()=>{})};efter(500,linje);efter(1500,()=>saga(r.msg,r.ring,val))};
+// Påhittad legitimering: ingen riktig logga, ingen kod att skriva in
+const legitimera=(jaf,nejf)=>{nyss=performance.now();pling();const v=$('sk').querySelector('.in .vy'),d=document.createElement('div');v.inert=true;d.className='duk leg';
+  d.innerHTML=`<div class="ark utan"><div class="rull"><div class="leghuv"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l17 6v13c0 11-7 18-17 22C14 41 7 34 7 23V10z" fill="#0f7f86"/><circle cx="24" cy="19" r="5.500" fill="#fff"/><path d="M14 34c1-7 5-10 10-10s9 3 10 10" fill="#fff"/></svg><span>Legitimering<small>Låtsas, bara för övningen</small></span></div><h2 tabindex="-1">Är det du som loggar in?</h2><dl><div><dt>Bank</dt><dd>Nordviksbanken</dd></div><div><dt>Från</dt><dd>En ny mobil, inte din</dd></div><div><dt>Startades av</dt><dd>Någon annan</dd></div></dl></div><div class="finger"><button type="button" id="lja" aria-describedby="lsag" aria-label="Godkänn"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="spar"/><circle cx="50" cy="50" r="46" class="fyll" pathLength="100"/><g class="tryck"><path d="M31 41c4-10 11-15 20-15 7 0 13 3 17 9"/><path d="M29 55c-1-15 8-22 21-22 13 0 21 9 21 22 0 4 0 7-1 10"/><path d="M35 66c2-4 2-8 2-12 0-9 6-14 13-14 8 0 13 6 13 14 0 7-1 12-3 17"/><path d="M42 72c2-5 3-11 3-17 0-4 2-7 5-7s5 3 5 7c0 8-2 14-4 20"/></g></svg></button><p id="lsag" aria-live="polite">Håll fingret här för att godkänna</p></div><div class="fot"><button class="pill grey" type="button" id="lnej">Avbryt</button></div></div>`;
+  $('sk').append(d);d.querySelector('h2').focus({preventScroll:true});const bort=f=>()=>{d.remove();v.inert=false;f()};const lj=$('lja'),ls=$('lsag');let hall=0,klar=0;const fram=bort(jaf),slapp=()=>{if(!hall||klar)return;clearTimeout(hall);hall=0;lj.classList.remove('haller');ls.textContent='Du släppte. Inget är godkänt.'};
+  lj.onpointerdown=e=>{if(performance.now()-nyss<500||klar)return;e.preventDefault();try{lj.setPointerCapture(e.pointerId)}catch{}lj.classList.add('haller');ls.textContent='Håll kvar … släpp om du ångrar dig';try{navigator.vibrate?.(20)}catch{}hall=setTimeout(()=>{klar=1;lj.classList.add('godkand');ls.textContent='Godkänt';pling();try{navigator.vibrate?.([30,40,60])}catch{}efter(700,fram)},1900)};
+  lj.onpointerup=lj.onpointercancel=lj.onlostpointercapture=slapp;lj.oncontextmenu=e=>e.preventDefault();lj.onclick=e=>{if(e.detail===0&&!klar){klar=1;fram()}};$('lnej').onclick=bort(nejf)};
+const ringsjalv=r=>{k++;tyst();lat('tut');$('tid').textContent='Samtalet avslutat';$('v').classList.remove('pratar');document.querySelector('.in .rattar').style.visibility='hidden';$('fr').textContent='';$('ord').innerHTML='<p tabindex="-1">Samtalet är slut. Vem ringer du nu?</p>';$('ord').firstChild.focus();
+  $('val').innerHTML=blanda(['<button type="button" id="bb">Barnbarnet, i telefonboken</button>','<button type="button" id="ny">Numret som nyss ringde</button>']).join('');
+  $('ny').onclick=()=>{$('ny').remove();$('ord').innerHTML='<p>Då svarar samma röst igen. Ring numret du redan har.</p>'};
+  $('bb').onclick=()=>{$('val').innerHTML='';$('ord').innerHTML='';$('sk').querySelector('.in .sam b').textContent='Barnbarnet';$('tid').textContent='ringer …';lat('ut');efter(2600,()=>besked(r,2))}};
+const las=r=>{const kort=r.subj||r.msg.replace(/[{}]/g,'');
+  byt(wall()+`<div class="vy">${sb(r.t)}<svg class="las" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="4.500" y="10.500" width="15" height="11" rx="3" fill="#fff"/></svg><p class="dag">fredag 8 januari</p><p class="klocka">${r.t.replace('.',':')}</p><button class="not" type="button" id="opp"><i class="${r.kind}">${IK[r.kind]}</i><b>${r.from}<small>nu</small></b><span>${kort}</span></button><div class="golv" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M8 2h8v3l-2.200 4v12.500h-3.600V9L8 5z" fill="#fff"/><circle cx="12" cy="13" r="1.100" fill="#333"/></svg></i><p class="tips">Tryck på meddelandet</p><i><svg viewBox="0 0 24 24"><path d="M8.500 5l1.400-2h4.200l1.400 2H20a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="12" cy="12.300" r="4.300" fill="none" stroke="#333" stroke-width="1.600"/></svg></i></div></div>`);
+  efter(600,pling);fok('.klocka');$('opp').onclick=()=>medd(r)};
+const medd=r=>{k++;tyst();
+  byt(`<div class="vy med ${r.kind}">${sb(r.t,'ink')}<div class="huv"><button type="button" id="bak" aria-label="Tillbaka"><svg viewBox="0 0 14 24" aria-hidden="true"><path d="M12 2L2 12l10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="ava" aria-hidden="true">${r.from.replace(/[^A-ZÅÄÖ ]/g,'').replace(/ +/g,'').slice(0,2)}</i><b>${r.from}</b><span>${r.sub}</span></div><div class="trad" id="tr">${r.subj?`<h3>${r.subj}</h3>`:`<p class="nar"><b>I dag</b> ${r.t.replace('.',':')}</p>`}<div class="bub">${r.msg.replace(/(\d) (kr|\d{3})/g,'$1&nbsp;$2').replace(/\{(.+?)\}/,'<button type="button" id="lank">$1</button>')}</div></div><div class="val" id="val"><p class="fraga"><span>${FR()}</span></p>${blanda([0,1,2]).map(i=>`<button type="button" data-i="${i}">${r.opts[i].l}</button>`).join('')}</div></div>`,'zoom');
+  $('bak').onclick=()=>{k++;tyst();las(r)};fok('.huv b');let vald=0;const valj=i=>{if(vald)return;vald=1;$('bak').hidden=true;const o=r.opts[i],bub=(t,c='')=>{$('tr').insertAdjacentHTML('beforeend',`<div class="bub ${c}">${t}</div>`);$('tr').lastChild.scrollIntoView({block:'nearest'})};$('val').hidden=true;
+   if(!o.me)return besked(r,i);bub(o.me,'me');klick();if(!o.sv)return efter(1100,()=>besked(r,i));efter(900,()=>bub('<i></i><i></i><i></i>','skriver'));efter(2900,()=>{$('tr').lastChild.remove();bub(o.sv.replace(/(\d) (kr|\d{3})/g,'$1&nbsp;$2'));pling()});efter(3900,()=>{$('val').hidden=false;$('val').innerHTML='<button type="button" id="vis" class="stark">Visa vad som hände</button>';$('tr').scrollTop=$('tr').parentElement.scrollTop=1e5;$('vis').focus({preventScroll:true});$('vis').onclick=()=>besked(r,i)})};
+  $('val').querySelectorAll('button').forEach(b=>b.onclick=()=>valj(+b.dataset.i));if($('lank'))$('lank').onclick=()=>valj(0)};
+const JA='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#1c8a43"/><path d="M17 31l9 9 17-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',OJ='<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#e08a1e"/><path d="M30 15v18" stroke="#fff" stroke-width="7" stroke-linecap="round"/><circle cx="30" cy="44" r="4.500" fill="#fff"/></svg>';
+const besked=(r,i)=>{k++;tyst();const t=$('tid'),v=$('sk').querySelector('.in .vy');if(!r.ring||!t)return avmaska(r,!!r.opts[i].ok,()=>svar(r,i));v.inert=true;v.classList.add('slutat');v.classList.remove('pratar');if(!(r.id===5&&i===2)){t.textContent='Samtalet avslutat';lat('tut')}efter(1150,()=>r.id===5&&i===2?svar(r,i):avmaska(r,!!r.opts[i].ok,()=>svar(r,i)))};
+const svar=(r,i)=>{nyss=performance.now();const o=r.opts[i],ok=!!o.ok;if(!(n in res))res[n]=ok;else if(ok&&!res[n])res[n]='sen';prick();$('sk').querySelector('.in .vy').inert=true;
+  const rav=r.akta?'':`<div class="rav" aria-hidden="true">${fox(ok?'sad':'glad')}<p>${o.f}</p></div>`;let mj=0;
+  $('sk').insertAdjacentHTML('beforeend',`<div class="duk ${r.akta?'lugn':''}">${rav}<div class="ark ${ok?'ja':'oj'} ${rav?'':'utan'}"><div class="rull"><div class="dom">${ok?JA:OJ}${ok?(r.akta?'Rätt tänkt!':avbrot?'Rätt! Du avbröt i tid':'Rätt! Du klarade dig'):r.akta?'Inte riktigt':'Det var en bluff'}</div><h2 tabindex="-1">${o.h}</h2><p class="p">${o.p}</p><figure class="bevis ${r.akta?'akta':''}"><blockquote>${BEVIS[r.id][0].replace(/ (kr)/g,'&nbsp;$1').replace(/\[(.+?)\]/g,(_,t)=>`<mark style="--j:${mj++}">${t}</mark>`)}</blockquote><figcaption>${BEVIS[r.id][1]}</figcaption></figure></div><div class="fot">${ok?'':'<button class="pill grey" type="button" id="igen">Prova igen</button>'}<button class="pill" type="button" id="nasta">${solo||n===R.length-1?'Klar':'Nästa'}</button></div></div></div>`);
+  avbrot=0;ok?ratt():fel();const a=r.id+'-'+i;sista=[...(r.akta||o.tystrav?[]:['r-'+a]),'g-o'+a];efter(900,()=>spela([...sista]));$('sk').querySelector('.ark h2').focus({preventScroll:true});
+  $('nasta').onclick=()=>{n=solo?R.length:n+1;solo=0;borja()};if($('igen'))$('igen').onclick=()=>{k++;tyst();(r.ring?samtal:medd)(r)}};
+const slut=()=>{visa('slut');scrollTo(0,0);const q=res.filter(Boolean).length;const alla=q===R.length;$('sh').textContent=q>3?`Klart! ${q} av ${R.length}`:'Bra övat!';$('sp').textContent=alla?(res.every(x=>x===true)?'Alla rätt på första försöket. Räven söker nytt jobb.':'Alla rätt till slut. Så lär man sig. Räven är orolig.'):q>3?'Riktigt bra! Räven börjar bli orolig.':`Du klarade ${q} av ${R.length}. Här kostar det inget att bli lurad.`;
+  $('fx').innerHTML=fox(q>3?'sad nojob':'glad');
+  $('hur').innerHTML=R.map((r,i)=>`<li><button type="button" data-i="${i}"><span>${r.namn}</span><b class="${res[i]?'':'r'}">${res[i]===true?'Rätt':res[i]?'Rätt till slut':'Prova igen ›'}</b></button></li>`).join('');
+  $('fler').open=!alla;$('hur').onclick=e=>{const b=e.target.closest('button');if(b){upp();solo=1;n=+b.dataset.i;borja()}};ratt();$('sh').focus({preventScroll:true})};
+const hog='<path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor"/>',mi=()=>{$('mu').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${hog}<path d="${mute?'M16 9l6 6M22 9l-6 6':'M16 9q3 3 0 6M19 6q6 6 0 12'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;$('mu').setAttribute('aria-pressed',!mute)};mi();
+$('mu').onclick=()=>{mute=!mute;sp.muted=fx.muted=mute;mi();$('tysta')?.setAttribute('aria-pressed',mute);if($('lt'))$('lt').textContent=mute?'Ljudet är av':'Ljud av'};
+$('aa').onclick=$('aa0').onclick=()=>{const p=document.documentElement.classList.toggle('stor');[$('aa'),$('aa0')].forEach(e=>e.setAttribute('aria-pressed',p));0};
+document.querySelector('.hero').onclick=()=>{if(RM)return;document.querySelector('.hero .fox').animate([{transform:'none'},{transform:'translateY(175px)',offset:.28,easing:'ease-out'},{transform:'translateY(175px)',offset:.55,easing:'cubic-bezier(.2,1.3,.4,1)'},{transform:'none'}],{duration:1500,easing:'ease-in'});$('go').animate([{transform:'none'},{transform:'scale(1.06)'},{transform:'none'}],{duration:500,delay:1100})};$('go').onclick=()=>{const a=document.querySelector('.hero .tel').getBoundingClientRect();upp();n=0;res=[];borja();if(RM)return;
+ const t=document.querySelector('#spel .tel'),b=t.getBoundingClientRect();
+ t.animate([{transformOrigin:'0 0',transform:`translate(${a.x-b.x}px,${a.y-b.y}px) scale(${a.width/b.width})`},{transformOrigin:'0 0',transform:'none'}],{duration:750,easing:'cubic-bezier(.3,0,.1,1)'}).onfinish=()=>document.documentElement.style.overflow='';document.documentElement.style.overflow='hidden';
+ document.querySelector('.topp').animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],750)};const TID=R.map(r=>r.t);$('om').onclick=()=>{R.splice(1,4,...blanda(R.slice(1,5)));R.forEach((r,i)=>r.t=TID[i]);solo=0;n=0;res=[];borja()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({n,res,solo,ids:R.map(r=>r.id),pa:!$('spel').hidden}));const ater=d=>{if(d?.pa){if(d.ids){R.sort((a,b)=>d.ids.indexOf(a.id)-d.ids.indexOf(b.id));R.forEach((r,i)=>r.t=TID[i])}solo=d.solo||0;n=d.n;res=d.res;borja()}};h?.ready?h.ready(ater):ater(h?.data);
+}
+</script></body></html>
